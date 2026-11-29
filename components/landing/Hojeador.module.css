@@ -91,19 +91,37 @@
 
 @media (min-width: 1024px) {
   .interior {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: var(--space-10);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-8);
     align-items: center;
   }
 }
 
 .foto {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  max-height: 60vh;
+}
+
+@media (min-width: 1024px) {
+  .foto {
+    aspect-ratio: 4 / 5;
+    max-height: 70vh;
+    align-self: start;
+  }
+
+  .destacado {
+    margin-top: var(--space-9);
+  }
 }
 
 @media (max-width: 1023px) {
-  .foto {
-    margin-inline: calc(-1 * var(--container-padding));
+  .texto {
+    padding-top: var(--space-4);
+  }
+
+  .numero {
+    margin-top: var(--space-2);
   }
 }
 

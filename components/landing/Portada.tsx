@@ -51,8 +51,8 @@ export default function Portada({ titulo, entradilla, producto }: PortadaProps) 
 
             {/* Título grande con "Peache" como imagen horizontal (logo) */}
             <h1 id="portada-titulo" className={styles.titulo}>
-  {titulo}
-  <img
+            {titulo}
+                <img
     src="/identidadvisual/peache-titulo.png"
     alt="Peache"
     className={styles.logoPeache}
@@ -64,7 +64,7 @@ export default function Portada({ titulo, entradilla, producto }: PortadaProps) 
 
             {/* Frase creativa estilo revista */}
             <p className={styles.lema}>
-              «Elige tu aroma. Sin sorpresas en el precio.»
+              «Elige tu aroma. Reserva aquí. Asesoría personalizada.»
             </p>
 
             <Boton variante="secundario" tamano="lg" href="/catalogo">
