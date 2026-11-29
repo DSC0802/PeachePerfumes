@@ -11,10 +11,17 @@
 
 /* Logo horizontal (imagotipo + wordmark "Peache") */
 .logo {
-  width: 200px;
+  width: 160px;
   height: auto;
   flex-shrink: 0;
   display: block;
+}
+
+/* En móvil, logo más pequeño para no empujar el carrito */
+@media (max-width: 767px) {
+  .logo {
+    width: 120px;
+  }
 }
 
 /* Tamaños para diferentes contextos */

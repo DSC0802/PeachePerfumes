@@ -28,6 +28,13 @@
   border-radius: var(--radius);
   text-decoration: none;
   transition: opacity var(--duration-fast) var(--ease-in-out);
+  width: auto;
+  max-width: 180px;
+}
+
+.logo img {
+  max-width: 100%;
+  height: auto;
 }
 
 .logo:hover {
