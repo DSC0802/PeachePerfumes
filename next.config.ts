@@ -10,6 +10,18 @@ const nextConfig: NextConfig = {
     // de Fase 2 son provisionales. Si se añaden dominios remotos, hacerlo aquí
     // de forma explícita (nunca `remotePatterns` abierto).
     formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "*.vercel.app",
+        pathname: "/api/imagenes/**",
+      },
+      {
+        protocol: "http",
+        hostname: "localhost",
+        pathname: "/api/imagenes/**",
+      },
+    ],
   },
 
   // `pg` solo existe en el servidor (Node runtime). Evitar que Turbopack intente
