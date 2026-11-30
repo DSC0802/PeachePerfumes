@@ -157,9 +157,27 @@
 }
 
 .foto {
+  position: relative;
   display: grid;
   gap: var(--space-2);
   margin: 0;
+}
+
+/* «Selección del mes»: la única pieza rosa de la portada junto al botón. */
+.etiquetaOferta {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  line-height: var(--line-height-label);
+  text-transform: uppercase;
 }
 
 /* La foto ocupa todo el ancho de la columna y se ve entera, centrada. */

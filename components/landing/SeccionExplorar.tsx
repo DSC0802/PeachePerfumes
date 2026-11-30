@@ -44,9 +44,6 @@ export default function SeccionExplorar({ familias, categorias }: SeccionExplora
                 </span>
                 <span className={styles.nombre}>{familia.nombre}</span>
                 <span className={styles.notas}>{familia.notas.join(", ")}</span>
-                <span className={`${styles.total} cifras`}>
-                  {familia.total} {familia.total === 1 ? "perfume" : "perfumes"}
-                </span>
                 <svg className={styles.flecha} viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
                   <path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

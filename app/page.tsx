@@ -4,12 +4,13 @@ import Hojeador from "@/components/landing/Hojeador";
 import PasosPedido from "@/components/landing/PasosPedido";
 import Portada from "@/components/landing/Portada";
 import SeccionExplorar, { type FilaFamilia } from "@/components/landing/SeccionExplorar";
+import SeccionMarcas, { type FilaMarca } from "@/components/landing/SeccionMarcas";
 import { FAMILIAS } from "@/components/landing/familias";
 
 /**
  * Portada (mundo «revista de perfumes», 2026-11-07): portada con el perfume
  * destacado → «En este número», un perfume por página que se hojea →
- * índice por familias → cómo comprar. Datos desde `@/lib/catalogo`.
+ * índice por familias → por marcas → cómo comprar. Datos desde `@/lib/catalogo`.
  */
 
 const LIMITE_PAGINAS = 8;
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     "Peache Perfumes: perfumes originales en Cuba con precio publicado y pago en efectivo al recibir.",
 };
 
-/** Perfume con más stock disponible (para la portada, a la derecha). */
+/** Perfume que la portada presenta como «Selección del mes» (el de más stock). */
 async function productoConMasStock(): Promise<Producto | null> {
   return catalogo.obtenerProductoConMasStock();
 }
@@ -43,6 +44,32 @@ function indiceFamilias(productos: Producto[]): FilaFamilia[] {
   });
 }
 
+/** «ARMAF» y «Armaf» son la misma marca: se agrupa por slug sin tildes ni mayúsculas. */
+function slugMarca(marca: string): string {
+  return marca
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/** Marcas del catálogo real, de más a menos perfumes (y por orden alfabético). */
+function indiceMarcas(productos: Producto[]): FilaMarca[] {
+  const marcas = new Map<string, FilaMarca>();
+  for (const p of productos) {
+    const slug = slugMarca(p.marca);
+    if (!slug) continue;
+    const fila = marcas.get(slug);
+    if (fila) fila.total += 1;
+    else marcas.set(slug, { slug, nombre: p.marca.trim(), total: 1 });
+  }
+  return [...marcas.values()].sort(
+    (a, b) => b.total - a.total || a.nombre.localeCompare(b.nombre, "es"),
+  );
+}
+
 export default async function PaginaInicio() {
   const [todos, categorias] = await Promise.all([
     catalogo.listarProductos(),
@@ -60,6 +87,8 @@ export default async function PaginaInicio() {
       <Hojeador productos={paginas} />
 
       <SeccionExplorar familias={indiceFamilias(todos)} categorias={categorias} />
+
+      <SeccionMarcas marcas={indiceMarcas(todos)} />
 
       <PasosPedido />
     </>

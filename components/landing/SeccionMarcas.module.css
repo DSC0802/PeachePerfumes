@@ -1,0 +1,108 @@
+/* «Por marcas»: cuadrícula de filas con filete, como el índice por familias
+   pero en columnas. Nombre en Bodoni, flecha a la derecha, sin cantidades. */
+
+.seccion {
+  padding-block: var(--space-9);
+  border-top: var(--rule-width-strong) solid var(--color-rule);
+}
+
+@media (min-width: 1024px) {
+  .seccion {
+    padding-block: var(--space-10);
+  }
+}
+
+.cabecera {
+  display: grid;
+  gap: var(--space-3);
+  padding-bottom: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+  .cabecera {
+    grid-template-columns: auto minmax(0, 26rem);
+    justify-content: space-between;
+    align-items: end;
+  }
+}
+
+.titulo {
+  font-size: var(--font-size-h1);
+}
+
+.intro {
+  max-width: 44ch;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule-width) solid var(--color-rule);
+}
+
+@media (min-width: 768px) {
+  .lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .lista {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.enlace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  padding-block: var(--space-4);
+  border-bottom: var(--rule-width) solid var(--color-border);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.nombre {
+  min-width: 0;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .nombre {
+    font-size: var(--font-size-h3);
+  }
+}
+
+.flecha {
+  flex: none;
+  color: var(--color-text-subtle);
+  transition: transform var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.enlace:hover .flecha,
+.enlace:focus-visible .flecha {
+  color: var(--color-text);
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flecha {
+    transition: none;
+  }
+}

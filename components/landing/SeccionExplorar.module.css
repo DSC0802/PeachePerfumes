@@ -38,10 +38,10 @@
 
 .fila {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
   grid-template-areas:
-    "orden nombre total"
-    ". notas notas";
+    "orden nombre"
+    ". notas";
   align-items: baseline;
   column-gap: var(--space-4);
   row-gap: var(--space-1);
@@ -53,8 +53,8 @@
 
 @media (min-width: 768px) {
   .fila {
-    grid-template-columns: 3rem minmax(10rem, 0.9fr) minmax(0, 1.5fr) auto auto;
-    grid-template-areas: "orden nombre notas total flecha";
+    grid-template-columns: 3rem minmax(10rem, 1fr) minmax(0, 1fr) auto;
+    grid-template-areas: "orden nombre notas flecha";
     padding-block: var(--space-5);
   }
 }
@@ -85,13 +85,6 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.total {
-  grid-area: total;
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-  white-space: nowrap;
 }
 
 .flecha {

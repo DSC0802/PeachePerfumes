@@ -18,16 +18,15 @@ function edicion(): string {
   }).format(new Date());
 }
 
-/** Eslogan por defecto: qué hace especial a la tienda (sin repetir el pago al recibir). */
-const ESLOGAN =
-  "Las grandes casas del mundo, elegidas una a una para que encuentres la que ya huele a ti.";
+/** Eslogan por defecto (sin repetir el pago al recibir ni la asesoría del lema). */
+const ESLOGAN = "Un aroma para cada persona y cada ocasión, siempre original.";
 
 export interface PortadaProps {
   /** Título principal de la sección Inicio (el logotipo «Peache» se añade detrás). */
   titulo: string;
   /** Eslogan bajo el título. Si no se pasa, se usa el eslogan de la tienda. */
   entradilla?: string;
-  /** Perfume con más stock (escaparate de la derecha). */
+  /** Perfume que se presenta como «Selección del mes» (escaparate de la derecha). */
   producto: Producto | null;
 }
 
@@ -54,7 +53,7 @@ export default function Portada({ titulo, entradilla = ESLOGAN, producto }: Port
           style={{ position: "relative", aspectRatio: "1672 / 941" }}
         >
           <Image
-            src="/identidadvisual/portada-movil.png"
+            src="/identidadvisual/portada-movil.webp"
             alt="Selección de perfumes originales sobre pedestales blancos, con el logotipo de Peache Perfumes"
             fill
             sizes="(max-width: 1023px) 100vw, 1px"
@@ -91,6 +90,7 @@ export default function Portada({ titulo, entradilla = ESLOGAN, producto }: Port
           {producto ? (
             <div className={styles.escaparate}>
               <figure className={styles.foto}>
+                <p className={styles.etiquetaOferta}>Selección del mes</p>
                 <MarcoImagen
                   variante="ficha"
                   imagen={producto.imagen}
@@ -99,7 +99,7 @@ export default function Portada({ titulo, entradilla = ESLOGAN, producto }: Port
                   className={styles.marco}
                 />
                 <figcaption className={styles.pie}>
-                  Más stock disponible: {producto.nombre}, de {producto.marca}
+                  {producto.nombre}, de {producto.marca}
                 </figcaption>
               </figure>
 
@@ -111,8 +111,7 @@ export default function Portada({ titulo, entradilla = ESLOGAN, producto }: Port
                   </h2>
                   <p className={styles.meta}>
                     {nombreFamilia(producto.familia)} ·{" "}
-                    <span className="cifras">{producto.tamano}</span> ·{" "}
-                    <span className="cifras">{producto.stock} unidades disponibles</span>
+                    <span className="cifras">{producto.tamano}</span>
                     {notas ? <> · {notas}</> : null}
                   </p>
                 </div>
