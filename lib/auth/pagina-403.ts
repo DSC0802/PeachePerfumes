@@ -11,9 +11,9 @@ const DARK_TOKENS = `
       --color-text: #f2eee8;
       --color-text-muted: #aba299;
       --color-border: #332e29;
-      --color-accent: #e79aa8;
-      --color-accent-hover: #f2afbb;
-      --color-on-accent: #241a1d;
+      --color-accent: #2182FD;
+      --color-accent-hover: #3a94ff;
+      --color-on-accent: #ffffff;
       color-scheme: dark;`;
 
 export function pagina403(): string {
@@ -36,8 +36,8 @@ export function pagina403(): string {
       --color-text: #1b1714;
       --color-text-muted: #5c554e;
       --color-border: #e7e2dc;
-      --color-accent: #b0485c;
-      --color-accent-hover: #98394d;
+      --color-accent: #2182FD;
+      --color-accent-hover: #3a94ff;
       --color-on-accent: #ffffff;
       --radius: 4px;
       --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;

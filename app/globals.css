@@ -26,7 +26,7 @@
 
   /* Superficies */
   /* Mundo «la revista de perfumes» (2026-11-07): papel couché blanco, una
-     sola tinta negra, gris de pie de foto y el rosa de marca sólo en la
+     sola tinta negra, gris de pie de foto y el azul de marca sólo en la
      acción principal y en «nuevo». */
   --color-bg: #ffffff;
   --color-surface: #ffffff;
@@ -50,13 +50,13 @@
   /* Filete de revista: la línea negra que separa cabecera, portada y secciones */
   --color-rule: #141414;
 
-  /* Acento (derivado del rosa de marca, oscurecido hasta AA) */
-  --color-accent: #b0485c;
-  --color-accent-hover: #98394d;
-  --color-accent-active: #7f2f41;
-  --color-accent-subtle: #f7eaed;
+  /* Acento (derivado del azul de marca, oscurecido hasta AA) */
+  --color-accent: #2182FD;
+  --color-accent-hover: #1a6be8;
+  --color-accent-active: #155ab8;
+  --color-accent-subtle: #e3f0fd;
   --color-on-accent: #ffffff;
-  --color-focus: #b0485c;
+  --color-focus: #2182FD;
 
   /* Estados funcionales */
   --color-success: #1f7a4d;
@@ -70,7 +70,7 @@
 
   /* Carga y marca provisional */
   --color-skeleton: #e8e8e6;
-  --color-brand-provisional: #c9788a;
+  --color-brand-provisional: #2182FD;
 
   /* ============================================================
      TIPOGRAFÍA — Bodoni Moda y Archivo autoalojadas (OFL, app/fonts)
@@ -220,14 +220,14 @@
   --color-border-disabled: #2c2c2b;
   --color-rule: #f2f2f0;
 
-  /* Acento aclarado para mantener AA sobre fondos oscuros;
-     on-accent se invierte a oscuro */
-  --color-accent: #e79aa8;
-  --color-accent-hover: #f2afbb;
-  --color-accent-active: #f7c3cc;
-  --color-accent-subtle: #2e2126;
-  --color-on-accent: #241a1d;
-  --color-focus: #e79aa8;
+  /* Acento azul para mantener AA sobre fondos oscuros;
+     on-accent se invierte a blanco sobre azul oscuro */
+  --color-accent: #2182FD;
+  --color-accent-hover: #3a94ff;
+  --color-accent-active: #4da2ff;
+  --color-accent-subtle: #1a2b4c;
+  --color-on-accent: #ffffff;
+  --color-focus: #2182FD;
 
   /* Estados funcionales */
   --color-success: #7bcf9e;
@@ -241,7 +241,7 @@
 
   /* Carga y marca provisional */
   --color-skeleton: #222221;
-  --color-brand-provisional: #d98c99;
+  --color-brand-provisional: #2182FD;
 
   /* Sombras: aquí solo sostienen; la separación real la dan las superficies */
   --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
