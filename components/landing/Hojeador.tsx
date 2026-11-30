@@ -12,8 +12,9 @@ import styles from "./Hojeador.module.css";
 
 /**
  * «En este número»: cada perfume es una página entera que se pasa deslizando
- * (o con las flechas). La página que entra levanta su texto; es el único
- * movimiento de autor de la tienda (--duration-page).
+ * (o con las flechas). En móvil cada página es una card: foto y ficha caben
+ * juntas en una pantalla, sin scroll vertical. La página que entra levanta su
+ * texto; es el único movimiento de autor de la tienda (--duration-page).
  */
 function dosCifras(n: number): string {
   return String(n).padStart(2, "0");
@@ -112,6 +113,7 @@ export default function Hojeador({ productos }: { productos: Producto[] }) {
                 variante="ficha"
                 imagen={producto.imagen}
                 sizes="(max-width: 1024px) 100vw, 50vw"
+                prioridad={i < 2}
                 className={styles.foto}
               />
               <div className={styles.texto}>
@@ -139,8 +141,10 @@ export default function Hojeador({ productos }: { productos: Producto[] }) {
                     </div>
                   ) : null}
                 </dl>
-                <Precio valor={producto.precio} moneda={producto.moneda} variante="ficha" />
-                <BotonAnadir producto={producto} />
+                <div className={styles.compra}>
+                  <Precio valor={producto.precio} moneda={producto.moneda} variante="ficha" />
+                  <BotonAnadir producto={producto} />
+                </div>
               </div>
             </div>
           </li>

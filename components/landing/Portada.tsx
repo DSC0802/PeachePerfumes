@@ -18,11 +18,11 @@ function edicion(): string {
 }
 
 export interface PortadaProps {
-  /** Título principal de la sección Inicio. */
+  /** Título principal de la sección Inicio (el logotipo «Peache» se añade detrás). */
   titulo: string;
-  /** Entradilla con dirección y método de pago. */
+  /** Eslogan bajo el título: qué hace especial a la tienda. */
   entradilla: string;
-  /** Perfume con más stock (se muestra a la derecha, a sangre). */
+  /** Perfume con más stock (escaparate de la derecha). */
   producto: Producto | null;
 }
 
@@ -35,66 +35,39 @@ export default function Portada({ titulo, entradilla, producto }: PortadaProps) 
     <section className={styles.portada} aria-labelledby="portada-titulo">
       <Contenedor ancho="ancho">
         {/* ---------- Cabecera de la revista ---------- */}
-        <div className={styles.cabecera}>
-          <p className={styles.edicion}>
-            <span>Perfumes originales en Cuba</span>
-            <span>Edición de {edicion()}</span>
-            <span>Pagas en efectivo al recibir</span>
-          </p>
-        </div>
+        <p className={styles.edicion}>
+          <span>Perfumes originales en Cuba</span>
+          <span>Edición de {edicion()}</span>
+          <span>Pagas en efectivo al recibir</span>
+        </p>
 
-        {/* ---------- Cuerpo: texto izquierda, foto derecha ---------- */}
         <div className={producto ? styles.rejilla : styles.rejillaSola}>
+          {/* ---------- Izquierda: titular y eslogan ---------- */}
           <div className={styles.texto}>
-            {/* Kicker / sección (estilo revista) */}
             <p className={styles.kicker}>Número de este mes</p>
 
-            {/* Título grande con "Peache" como imagen horizontal (logo) */}
             <h1 id="portada-titulo" className={styles.titulo}>
               {titulo}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/identidadvisual/Peache Versión Horizontal-11.png"
+                src="/identidadvisual/peache-titulo.png"
                 alt="Peache"
                 className={styles.logoPeache}
               />
             </h1>
 
-            {/* Entradilla con dirección y pago */}
             <p className={styles.entradilla}>{entradilla}</p>
 
-            {/* Frase creativa estilo revista */}
-            <p className={styles.lema}>
-              «Huele, elige, reserva. Asesoría incluida.»
-            </p>
+            <p className={styles.lema}>«Huele, elige, reserva. Asesoría incluida.»</p>
 
             <Boton variante="secundario" tamano="lg" href="/catalogo">
               Ver el catálogo
             </Boton>
           </div>
 
-          {/* ---------- Perfume con más stock, a la derecha ---------- */}
+          {/* ---------- Derecha: escaparate (foto grande + ficha) ---------- */}
           {producto ? (
-            <>
-              <article className={styles.destacado} aria-labelledby="portada-producto">
-                <p className={styles.marca}>{producto.marca}</p>
-                <h2 id="portada-producto" className={styles.nombre}>
-                  <Link href={`/producto/${producto.slug}`}>{producto.nombre}</Link>
-                </h2>
-                <p className={styles.meta}>
-                  {nombreFamilia(producto.familia)} ·
-                  <span className="cifras">{producto.tamano}</span> ·
-                  <span className="cifras">{producto.stock} unidades disponibles</span>
-                  {notas ? <> · {notas}</> : null}
-                </p>
-                <Precio
-                  valor={producto.precio}
-                  moneda={producto.moneda}
-                  variante="ficha"
-                  className={styles.precio}
-                />
-                <BotonAnadir producto={producto} />
-              </article>
-
+            <div className={styles.escaparate}>
               <figure className={styles.foto}>
                 <MarcoImagen
                   variante="ficha"
@@ -107,7 +80,31 @@ export default function Portada({ titulo, entradilla, producto }: PortadaProps) 
                   Más stock disponible: {producto.nombre}, de {producto.marca}
                 </figcaption>
               </figure>
-            </>
+
+              <article className={styles.destacado} aria-labelledby="portada-producto">
+                <div className={styles.ficha}>
+                  <p className={styles.marca}>{producto.marca}</p>
+                  <h2 id="portada-producto" className={styles.nombre}>
+                    <Link href={`/producto/${producto.slug}`}>{producto.nombre}</Link>
+                  </h2>
+                  <p className={styles.meta}>
+                    {nombreFamilia(producto.familia)} ·{" "}
+                    <span className="cifras">{producto.tamano}</span> ·{" "}
+                    <span className="cifras">{producto.stock} unidades disponibles</span>
+                    {notas ? <> · {notas}</> : null}
+                  </p>
+                </div>
+                <div className={styles.compra}>
+                  <Precio
+                    valor={producto.precio}
+                    moneda={producto.moneda}
+                    variante="ficha"
+                    className={styles.precio}
+                  />
+                  <BotonAnadir producto={producto} />
+                </div>
+              </article>
+            </div>
           ) : null}
         </div>
       </Contenedor>

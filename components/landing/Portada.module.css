@@ -1,254 +1,196 @@
-/* Portada de la revista — Peache Perfumes (2026-11-28).
-   Cabecera con logo, línea de edición entre filetes, texto a la izquierda
-   y perfume con más stock a la derecha (≥1024px), apilado en móvil.
-   Estilo revista: tipografía Acumin para titulares, filetes de tinta,
-   esquinas rectas, movimiento discreto. */
+/* Portada: titular y eslogan a la izquierda; a la derecha un escaparate con la
+   foto del perfume en grande (centrada, sin recortar) y su ficha debajo.
+   Mobile-first: una columna; desde 1024px, dos columnas iguales. */
 
 .portada {
-  padding-block: var(--space-5) var(--space-10);
+  padding-block: var(--space-5) var(--space-9);
 }
 
 /* ---------- Cabecera de la revista ---------- */
-.cabecera {
-  border-bottom: var(--rule-width-strong) solid var(--color-rule);
-  padding-bottom: var(--space-6);
-  margin-bottom: var(--space-8);
-}
-
-.marcaLogo {
-  margin-bottom: var(--space-4);
-}
-
 .edicion {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-1) var(--space-5);
+  display: grid;
+  gap: var(--space-1);
+  justify-items: center;
   padding-block: var(--space-3);
-  border-top: var(--rule-width) solid var(--color-rule);
-  border-bottom: var(--rule-width) solid var(--color-rule);
+  border-block: var(--rule-width) solid var(--color-rule);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
-  color: var(--color-text);
+  text-align: center;
 }
 
 @media (min-width: 768px) {
   .edicion {
+    grid-auto-flow: column;
     justify-content: space-between;
+    justify-items: start;
   }
 }
 
-/* ---------- Cuerpo ---------- */
+/* ---------- Rejilla ---------- */
 .rejilla,
 .rejillaSola {
   display: grid;
-  gap: var(--space-10);
-  padding-top: var(--space-6);
-}
-
-.rejilla {
-  grid-template-areas:
-    "texto"
-    "foto"
-    "destacado";
+  gap: var(--space-7);
+  padding-top: var(--space-7);
 }
 
 @media (min-width: 1024px) {
   .rejilla {
-    grid-template-columns: 1fr minmax(0, 1fr);
-    grid-template-rows: auto;
-    grid-template-areas: "texto foto";
-    column-gap: var(--space-12);
-    row-gap: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-9);
+    align-items: center;
     padding-top: var(--space-9);
-    align-items: start;
   }
 }
 
-/* ---------- Texto (izquierda) ---------- */
+/* ---------- Izquierda: texto ---------- */
 .texto {
-  grid-area: texto;
   display: grid;
-  gap: var(--space-5);
-  align-content: start;
+  gap: var(--space-4);
   justify-items: start;
+  align-content: center;
 }
 
-/* Kicker / sección (estilo revista, encima del título) */
 .kicker {
-  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-brand);
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin: 0;
-}
-
-/* Título grande (Acumin Pro) */
-.titulo {
-  font-family: var(--font-display-acumin);
-  font-size: var(--font-size-display);
-  font-weight: 500;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  max-width: 14ch;
-  text-wrap: balance;
-  color: var(--color-text);
-  margin: 0;
-  /* sin flex: el logo fluye en la misma frase */
-}
-
-/* Logo "Peache" inline, a la altura de las mayúsculas del titular */
-.logoPeache {
-  display: inline-block;
-  height: 0.72em;          /* ajusta entre 0.7 y 0.85 según el look */
-  width: auto;
-  vertical-align: baseline;
-  margin-left: 0.15em;
-  /* el logo trae un pequeño descenso en la "P": lo bajamos un pelo */
-  position: relative;
-  top: 0.04em;
-}
-
-/* Entradilla con dirección y pago */
-.entradilla {
-  max-width: 48ch;
-  font-size: var(--font-size-body-lg);
-  line-height: var(--line-height-body);
-  color: var(--color-text-muted);
-  margin: 0;
-}
-
-/* Lema / frase creativa estilo revista */
-.lema {
-  max-width: 42ch;
-  font-family: var(--font-serif);
-  font-size: var(--font-size-body-lg);
-  font-style: italic;
-  line-height: var(--line-height-body);
-  color: var(--color-text);
-  margin: 0;
-  border-left: var(--rule-width-strong) solid var(--color-accent);
-  padding-left: var(--space-4);
-}
-
-/* ---------- El perfume con más stock (derecha) ---------- */
-.destacado {
-  grid-area: destacado;
-  display: grid;
-  gap: var(--space-2);
-  justify-items: start;
-  align-content: start;
-  width: 100%;
-  padding-top: var(--space-5);
-  border-top: var(--rule-width) solid var(--color-rule);
-}
-
-.marca {
-  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.titulo {
+  font-size: var(--font-size-display);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* El logotipo cierra el titular y se escala con él. */
+.logoPeache {
+  display: inline-block;
+  height: 0.78em;
+  width: auto;
+  margin-left: 0.12em;
+  vertical-align: -0.04em;
+}
+
+.entradilla {
+  max-width: 34ch;
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body);
   color: var(--color-text-muted);
 }
 
-.nombre {
-  font-size: var(--font-size-h1);
-  line-height: 1.05;
-  font-family: var(--font-display-acumin);
+.lema {
+  max-width: 36ch;
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-accent);
+  font-family: var(--font-display);
+  font-size: var(--font-size-h4);
+  font-style: italic;
+  line-height: var(--line-height-heading);
+}
+
+/* ---------- Derecha: escaparate ---------- */
+.escaparate {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.foto {
+  display: grid;
+  gap: var(--space-2);
   margin: 0;
+}
+
+/* La foto ocupa todo el ancho de la columna y se ve entera, centrada. */
+.marco {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 68svh;
+  background-color: var(--color-photo);
+}
+
+.marco :global(img) {
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (min-width: 1024px) {
+  .marco {
+    aspect-ratio: 5 / 6;
+    max-height: 74svh;
+  }
+}
+
+.pie {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-subtle);
+  text-align: center;
+}
+
+/* ---------- Ficha del perfume ---------- */
+.destacado {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--rule-width) solid var(--color-rule);
+}
+
+@media (min-width: 640px) {
+  .destacado {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--space-6);
+  }
+}
+
+.ficha {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.marca {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.nombre {
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-tight);
 }
 
 .nombre a {
   color: inherit;
   text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  transition: background-size var(--duration-slow) var(--ease-out);
 }
 
 .nombre a:hover,
 .nombre a:focus-visible {
-  background-size: 100% 1px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
 }
 
 .meta {
-  max-width: 48ch;
-  color: var(--color-text-muted);
   font-size: var(--font-size-sm);
-  line-height: var(--line-height-body);
-  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Precio y botón en una misma fila. */
+.compra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
 }
 
 .precio {
-  margin-block: var(--space-2) var(--space-3);
-}
-
-/* ---------- Foto a sangre (derecha) ---------- */
-.foto {
-  grid-area: foto;
-  margin: 0;
-  display: grid;
-  gap: var(--space-2);
-  align-content: start;
-  justify-items: center;
-}
-
-.marco {
-  aspect-ratio: 4 / 5;
-  width: 100%;
-  max-height: 80vh;
-  min-height: 550px;
-  min-width: 400px;
-  object-fit: contain;
-}
-
-.pie {
-  font-size: var(--font-size-xs);
-  line-height: var(--line-height-label);
-  color: var(--color-text-muted);
-  margin: 0;
-}
-
-/* En móvil la foto va tras el titular y llega hasta los bordes. */
-@media (max-width: 1023px) {
-  .foto {
-    margin-inline: calc(-1 * var(--container-padding));
-  }
-
-  .pie {
-    padding-inline: var(--container-padding);
-  }
-
-  .lema {
-    padding-left: var(--space-2);
-  }
-}
-
-@media (min-width: 1024px) {
-  .foto {
-    align-self: start;
-  }
-
-  .marco {
-    aspect-ratio: 4 / 5;
-    width: 100%;
-    max-height: 85vh;
-    min-height: 600px;
-    min-width: 450px;
-    object-fit: contain;
-  }
-
-  .destacado {
-    margin-top: var(--space-9);
-  }
-}
-
-/* Movimiento reducido */
-@media (prefers-reduced-motion: reduce) {
-  .nombre a {
-    transition: none;
-  }
+  font-size: var(--font-size-price);
 }
