@@ -92,7 +92,7 @@
   font-family: var(--font-display-acumin);
   font-size: var(--font-size-display);
   font-weight: 500;
-  line-height: 1;
+  line-height: 0.95;
   letter-spacing: -0.02em;
   max-width: 14ch;
   text-wrap: balance;
@@ -193,10 +193,16 @@
   display: grid;
   gap: var(--space-2);
   align-content: start;
+  justify-items: center;
 }
 
 .marco {
   aspect-ratio: 4 / 5;
+  width: 100%;
+  max-height: 80vh;
+  min-height: 550px;
+  min-width: 400px;
+  object-fit: contain;
 }
 
 .pie {
@@ -229,9 +235,10 @@
   .marco {
     aspect-ratio: 4 / 5;
     width: 100%;
-    max-height: 75vh;
-    min-height: 500px;
-    min-width: 350px;
+    max-height: 85vh;
+    min-height: 600px;
+    min-width: 450px;
+    object-fit: contain;
   }
 
   .destacado {
