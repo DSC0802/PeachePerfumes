@@ -231,6 +231,7 @@
     width: 100%;
     max-height: 75vh;
     min-height: 500px;
+    min-width: 350px;
   }
 
   .destacado {
