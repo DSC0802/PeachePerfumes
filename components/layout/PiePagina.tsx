@@ -33,16 +33,33 @@ const ENLACES_LEGALES = [
   { href: "/privacidad", etiqueta: "Privacidad" },
 ];
 
-// Redes del administrador. Las que no tengan URL no se muestran (sin enlaces
-// muertos): basta con rellenar la URL para que aparezcan.
+// Redes de la perfumería: rellena sólo estos tres datos.
+// Las que se dejen vacías no se muestran (así nunca hay un icono que no lleva
+// a ninguna parte).
+const INSTAGRAM_USUARIO = "peache_perfumes"; // sin @
+const FACEBOOK_PAGINA = ""; // aún sin crear: lo que va tras facebook.com/ (p. ej. "peacheperfumes")
+const WHATSAPP_TELEFONO = "53724241"; // con código de país y sin signos
+
 const REDES_SOCIALES: {
   nombre: string;
   icono: "instagram" | "facebook" | "whatsapp";
   url: string;
 }[] = [
-  { nombre: "WhatsApp", icono: "whatsapp", url: "" },
-  { nombre: "Instagram", icono: "instagram", url: "" },
-  { nombre: "Facebook", icono: "facebook", url: "" },
+  {
+    nombre: "WhatsApp",
+    icono: "whatsapp",
+    url: WHATSAPP_TELEFONO ? `https://wa.me/${WHATSAPP_TELEFONO}` : "",
+  },
+  {
+    nombre: "Instagram",
+    icono: "instagram",
+    url: INSTAGRAM_USUARIO ? `https://www.instagram.com/${INSTAGRAM_USUARIO}/` : "",
+  },
+  {
+    nombre: "Facebook",
+    icono: "facebook",
+    url: FACEBOOK_PAGINA ? `https://www.facebook.com/${FACEBOOK_PAGINA}` : "",
+  },
 ];
 
 export default function PiePagina() {
@@ -98,21 +115,24 @@ export default function PiePagina() {
           </p>
 
           {redes.length > 0 ? (
-            <ul className={styles.redes} aria-label="Redes sociales">
-              {redes.map((red) => (
-                <li key={red.nombre}>
-                  <a
-                    href={red.url}
-                    className={styles.red}
-                    aria-label={red.nombre}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <IconoRedSocial red={red.icono} />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className={styles.siguenos}>
+              <span className={styles.etiqueta}>Síguenos</span>
+              <ul className={styles.redes} aria-label="Redes sociales">
+                {redes.map((red) => (
+                  <li key={red.nombre}>
+                    <a
+                      href={red.url}
+                      className={styles.red}
+                      aria-label={`${red.nombre} de Peache Perfumes (se abre en una pestaña nueva)`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <IconoRedSocial red={red.icono} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : null}
         </div>
       </Contenedor>

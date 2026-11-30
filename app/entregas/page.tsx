@@ -20,7 +20,7 @@ const PASOS = [
   {
     titulo: "Haces tu pedido",
     texto:
-      "Añade tus perfumes al carrito y deja tu nombre y tu teléfono de WhatsApp.",
+      "Añade tus perfumes al carrito y deja tu nombre y logeate.",
   },
   {
     titulo: "Te escribimos",
@@ -40,7 +40,7 @@ const PASOS = [
 ];
 
 const RECOMENDACIONES = [
-  "Pon un número de WhatsApp que uses a diario: por ahí te escribimos.",
+  "Logeate y mandanos el mensaje para asi reservarle el perfume antes de que se agote.",
   "Responde el mensaje de confirmación para que reservemos tu pedido.",
   "Ten el efectivo listo para el momento de la entrega.",
 ];

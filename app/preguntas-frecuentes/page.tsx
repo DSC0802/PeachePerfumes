@@ -34,7 +34,7 @@ const GRUPOS: Grupo[] = [
       {
         pregunta: "¿Cómo hago un pedido?",
         respuesta:
-          "Añade los perfumes que quieras al carrito y deja tu nombre y tu teléfono de WhatsApp. Te escribimos para confirmar el pedido y acordar la entrega.",
+          "Añade los perfumes que quieras al carrito y logeate, confirma pedido y mandael vale. Te escribimos  y acordar la entrega.",
       },
       {
         pregunta: "¿Cómo sé si un perfume está disponible?",

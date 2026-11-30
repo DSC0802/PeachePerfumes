@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Producto } from "@/lib/catalogo";
 import { nombreFamilia } from "@/components/landing/familias";
@@ -17,16 +18,20 @@ function edicion(): string {
   }).format(new Date());
 }
 
+/** Eslogan por defecto: qué hace especial a la tienda (sin repetir el pago al recibir). */
+const ESLOGAN =
+  "Las grandes casas del mundo, elegidas una a una para que encuentres la que ya huele a ti.";
+
 export interface PortadaProps {
   /** Título principal de la sección Inicio (el logotipo «Peache» se añade detrás). */
   titulo: string;
-  /** Eslogan bajo el título: qué hace especial a la tienda. */
-  entradilla: string;
+  /** Eslogan bajo el título. Si no se pasa, se usa el eslogan de la tienda. */
+  entradilla?: string;
   /** Perfume con más stock (escaparate de la derecha). */
   producto: Producto | null;
 }
 
-export default function Portada({ titulo, entradilla, producto }: PortadaProps) {
+export default function Portada({ titulo, entradilla = ESLOGAN, producto }: PortadaProps) {
   const notas = producto
     ? [...producto.notas.salida, ...producto.notas.corazon].slice(0, 3).join(", ")
     : "";
@@ -40,6 +45,23 @@ export default function Portada({ titulo, entradilla, producto }: PortadaProps) 
           <span>Edición de {edicion()}</span>
           <span>Pagas en efectivo al recibir</span>
         </p>
+
+        {/* ---------- Sólo móvil: banner a sangre, el titular va debajo ---------- */}
+        <div
+          className={styles.bannerMovil}
+          // Mínimos en línea: la proporción y el recorte no dependen de la hoja
+          // de estilos, así la imagen no se deforma nunca.
+          style={{ position: "relative", aspectRatio: "1672 / 941" }}
+        >
+          <Image
+            src="/identidadvisual/portada-movil.png"
+            alt="Selección de perfumes originales sobre pedestales blancos, con el logotipo de Peache Perfumes"
+            fill
+            sizes="(max-width: 1023px) 100vw, 1px"
+            className={styles.bannerImagen}
+            style={{ objectFit: "cover", objectPosition: "center" }}
+          />
+        </div>
 
         <div className={producto ? styles.rejilla : styles.rejillaSola}>
           {/* ---------- Izquierda: titular y eslogan ---------- */}

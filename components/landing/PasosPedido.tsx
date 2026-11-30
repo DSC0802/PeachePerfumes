@@ -8,7 +8,7 @@ import styles from "./PasosPedido.module.css";
 const PASOS = [
   {
     titulo: "Eliges y pides",
-    texto: "Añade tus perfumes al carrito y deja tu nombre y tu teléfono de WhatsApp.",
+    texto: "Añade tus perfumes al carrito y create una cuenta con nosotros o inicia sesion si ya estas registrado.",
   },
   {
     titulo: "Coordinamos la entrega",

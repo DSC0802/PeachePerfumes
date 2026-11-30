@@ -54,11 +54,8 @@ export default async function PaginaInicio() {
 
   return (
     <>
-      <Portada
-        titulo="Perfumes originales en "
-        entradilla="1"
-        producto={enPortada}
-      />
+      {/* El eslogan sale del propio componente (ESLOGAN en Portada.tsx). */}
+      <Portada titulo="Perfumes originales en " producto={enPortada} />
 
       <Hojeador productos={paginas} />
 

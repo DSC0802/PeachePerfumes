@@ -20,11 +20,44 @@
   text-align: center;
 }
 
+.edicion span:first-child {
+  display: none;
+}
+
 @media (min-width: 768px) {
+  .edicion span:first-child {
+    display: inline;
+  }
+
   .edicion {
     grid-auto-flow: column;
     justify-content: space-between;
     justify-items: start;
+  }
+}
+
+/* ---------- Banner (sólo móvil y tablet) ----------
+   Imagen a sangre bajo la cabecera, pequeña y apaisada, como en una portada
+   de revista. La caja tiene la proporción exacta de la imagen (1672×941), así
+   que no se recorta ni se deforma. El titular va debajo.
+   Desde 1024px se oculta: allí manda el escaparate de la derecha. */
+.bannerMovil {
+  position: relative;
+  aspect-ratio: 1672 / 941;
+  margin-top: var(--space-4);
+  margin-inline: calc(-1 * var(--container-padding));
+  overflow: hidden;
+  background-color: var(--color-photo);
+}
+
+.bannerImagen {
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (min-width: 1024px) {
+  .bannerMovil {
+    display: none;
   }
 }
 
@@ -33,7 +66,7 @@
 .rejillaSola {
   display: grid;
   gap: var(--space-7);
-  padding-top: var(--space-7);
+  padding-top: var(--space-6);
 }
 
 @media (min-width: 1024px) {
@@ -62,10 +95,16 @@
 }
 
 .titulo {
-  font-size: var(--font-size-display);
+  font-size: clamp(2.5rem, 11vw, 3.25rem);
   line-height: 0.98;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  .titulo {
+    font-size: var(--font-size-display);
+  }
 }
 
 /* El logotipo cierra el titular y se escala con él. */
@@ -85,6 +124,7 @@
 }
 
 .lema {
+  display: none;
   max-width: 36ch;
   padding-left: var(--space-4);
   border-left: 2px solid var(--color-accent);
@@ -92,6 +132,21 @@
   font-size: var(--font-size-h4);
   font-style: italic;
   line-height: var(--line-height-heading);
+}
+
+@media (min-width: 1024px) {
+  .lema {
+    display: block;
+  }
+}
+
+/* En móvil el botón ocupa todo el ancho, como en la guía. */
+@media (max-width: 1023px) {
+  .texto > :last-child {
+    justify-self: stretch;
+    justify-content: center;
+    text-align: center;
+  }
 }
 
 /* ---------- Derecha: escaparate ---------- */
