@@ -1,200 +1,261 @@
-/* Pie de página profesional — Peache Perfumes.
-   Reglas del sistema de diseño: filetes en vez de cajas, esquinas rectas,
-   tipografía Archivo para texto, versalitas espaciadas para rótulos. */
+/* Pie de página — Peache Perfumes.
+   Colofón de revista: filete de tinta arriba, columnas de enlaces, y una
+   franja final con copyright, avisos legales y crédito.
+   Mobile-first. Sólo tokens del sistema (nada de colores sueltos). */
 
-/* Revista: el colofón, sobre el mismo papel y tras un filete de tinta. */
 .pie {
   background-color: var(--color-bg);
-  border-top: var(--rule-width) solid var(--color-rule);
+  border-top: var(--rule-width-strong) solid var(--color-rule);
+}
+
+/* ---------- Cuerpo ---------- */
+.interior {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-7) var(--space-5);
   padding-block: var(--space-8);
 }
 
-.interior {
-  display: grid;
-  gap: var(--space-8);
-}
-
-/* Cada bloque es una columna independiente en desktop. */
-.bloque {
-  display: grid;
-  gap: var(--space-4);
+/* En móvil la marca y «Visítanos» ocupan todo el ancho; Tienda y Ayuda van
+   en dos columnas para no alargar la página. */
+.marca,
+.interior > div.bloque {
+  grid-column: 1 / -1;
 }
 
 .marca {
   display: grid;
   gap: var(--space-3);
   justify-items: start;
+  align-content: start;
 }
 
 .descripcion {
+  max-width: 36ch;
   font-size: var(--font-size-sm);
   line-height: var(--line-height-body);
   color: var(--color-text-muted);
-  max-width: 42ch;
 }
 
-/* Rótulos de bloque: versalitas espaciadas, como en el sistema de diseño. */
-.tituloBloque {
+.bloque {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  min-width: 0;
+}
+
+/* Rótulos de columna: versalitas espaciadas, como los pies de foto. */
+.rotulo {
+  margin: 0;
+  padding-bottom: var(--space-2);
+  border-bottom: var(--rule-width) solid var(--color-rule);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  line-height: var(--line-height-label);
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+/* ---------- Enlaces ---------- */
+.enlaces,
+.legales {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.enlaces a,
+.legales a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border-bottom: var(--rule-width) solid transparent;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.enlaces a:hover,
+.enlaces a:focus-visible,
+.legales a:hover,
+.legales a:focus-visible {
+  color: var(--color-text);
+  border-bottom-color: var(--color-text);
+}
+
+/* ---------- Visítanos ---------- */
+.direccion {
+  margin: 0;
+  font-style: normal;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+}
+
+.horario {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  color: var(--color-text-muted);
+}
+
+.etiqueta {
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
   color: var(--color-text);
-  margin: 0;
 }
 
-/* Dirección y horario */
-.direccion {
-  font-style: normal;
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-body);
-  color: var(--color-text);
-  margin: 0;
-}
-
-.horario {
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-body);
-  color: var(--color-text-muted);
-  margin: 0;
-}
-
-.etiqueta {
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text);
-}
-
-/* Enlaces de navegación */
-.enlaces {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.enlaces a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch-target);
-  font-size: var(--font-size-sm);
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  text-decoration: none;
-  border-bottom: var(--rule-width) solid transparent;
-  transition: border-color var(--duration-fast) var(--ease-out);
-}
-
-.enlaces a:hover,
-.enlaces a:focus-visible {
-  color: var(--color-text);
-  border-bottom-color: var(--color-text);
-}
-
-/* Redes sociales con iconos SVG */
+/* Redes: fila de iconos con el mismo filete que las flechas del carrusel.
+   Sólo se pintan las que tienen URL. */
 .redes {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin: 0;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.enlaceRed {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: var(--touch-target);
-  font-size: var(--font-size-sm);
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+.red {
+  display: inline-grid;
+  place-items: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: var(--rule-width) solid var(--color-rule);
+  color: var(--color-text);
   text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
-.enlaceRed:hover,
-.enlaceRed:focus-visible {
-  color: var(--color-accent);
+.red:hover,
+.red:focus-visible {
+  background-color: var(--color-text);
+  color: var(--color-bg);
 }
 
-.enlaceRed svg {
+.red svg {
   width: 20px;
   height: 20px;
-  flex-shrink: 0;
 }
 
-/* Si no hay URL configurada, mostrar como texto sin enlace (placeholder). */
-.enlaceRed[href="#"] {
-  color: var(--color-text-desactivated);
-  pointer-events: none;
+/* ---------- Colofón ---------- */
+.colofon {
+  border-top: var(--rule-width) solid var(--color-rule);
 }
 
-/* Crédito Sueiro Dev */
-.credito {
+.colofonInterior {
+  display: grid;
+  gap: var(--space-2) var(--space-5);
+  align-items: center;
+  padding-block: var(--space-4);
+}
+
+.copyright,
+.credito,
+.subir {
+  margin: 0;
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
   color: var(--color-text-subtle);
-  margin: 0;
 }
 
 .credito strong {
   color: var(--color-text);
 }
 
-/* Colofón: ancho completo, filete superior, copyright y aviso. */
-.colofon {
-  border-top: var(--rule-width) solid var(--color-rule);
-  padding-block: var(--space-5);
-  margin-top: var(--space-8);
+.legales {
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: var(--space-5);
 }
 
-.colofonInterior {
-  display: grid;
-  gap: var(--space-3);
-  align-items: start;
-}
-
-.copyright {
+.legales a {
+  min-height: var(--touch-target);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
-  color: var(--color-text-subtle);
-  margin: 0;
 }
 
-.avisoDemo {
-  font-size: var(--font-size-xs);
-  line-height: var(--line-height-body);
-  color: var(--color-text-desactivated);
-  margin: 0;
-  max-width: 60ch;
+.subir {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  justify-self: start;
+  text-decoration: none;
+  border-bottom: var(--rule-width) solid transparent;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
-/* Responsive: 4 columnas desde 768px. */
+.subir:hover,
+.subir:focus-visible {
+  color: var(--color-text);
+  border-bottom-color: var(--color-text);
+}
+
+/* ---------- Tablet ---------- */
 @media (min-width: 768px) {
   .interior {
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-8);
-    align-items: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-6);
+    padding-block: var(--space-9);
+  }
+
+  .marca {
+    grid-column: 1 / -1;
+  }
+
+  .interior > div.bloque {
+    grid-column: auto;
+  }
+
+  .enlaces a,
+  .legales a,
+  .subir {
+    min-height: 32px;
   }
 
   .colofonInterior {
-    grid-template-columns: auto auto;
-    justify-content: space-between;
-    align-items: baseline;
+    grid-template-columns: 1fr auto auto auto;
+    padding-block: var(--space-5);
   }
 }
 
-/* Movimiento reducido: eliminar transiciones. */
+/* ---------- Escritorio ---------- */
+@media (min-width: 1024px) {
+  .interior {
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+    gap: var(--space-9);
+  }
+
+  .marca {
+    grid-column: auto;
+    padding-right: var(--space-6);
+  }
+}
+
+/* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   .enlaces a,
-  .enlaceRed {
+  .legales a,
+  .red,
+  .subir {
     transition: none;
   }
 }

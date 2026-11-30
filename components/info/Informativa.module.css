@@ -1,0 +1,237 @@
+/* Páginas informativas (Preguntas frecuentes, Entregas).
+   Mismo lenguaje que el resto: filetes, esquinas rectas, Bodoni para titulares,
+   Archivo para texto. Mobile-first. Sólo tokens del sistema. */
+
+.pagina {
+  padding-block: var(--space-7) var(--space-10);
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  display: grid;
+  gap: var(--space-4);
+  padding-bottom: var(--space-7);
+  border-bottom: var(--rule-width-strong) solid var(--color-rule);
+}
+
+.titulo {
+  font-size: var(--font-size-display);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.intro {
+  max-width: 48ch;
+  font-size: var(--font-size-body-lg);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Cuerpo: índice + contenido ---------- */
+.cuerpo {
+  display: grid;
+  gap: var(--space-7);
+  padding-top: var(--space-7);
+}
+
+@media (min-width: 1024px) {
+  .cuerpo {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: var(--space-9);
+    padding-top: var(--space-9);
+  }
+}
+
+/* Índice de grupos */
+.indice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1024px) {
+  .indice {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-5));
+    display: grid;
+    align-self: start;
+    gap: 0;
+  }
+}
+
+.indice a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border-bottom: var(--rule-width) solid transparent;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.indice a:hover,
+.indice a:focus-visible {
+  color: var(--color-text);
+  border-bottom-color: var(--color-text);
+}
+
+/* ---------- Grupos y preguntas ---------- */
+.contenido {
+  display: grid;
+  gap: var(--space-9);
+  min-width: 0;
+}
+
+.grupo {
+  display: grid;
+  gap: var(--space-4);
+  scroll-margin-top: calc(var(--header-height) + var(--space-5));
+}
+
+.grupoTitulo {
+  font-size: var(--font-size-h2);
+}
+
+.preguntas {
+  border-top: var(--rule-width) solid var(--color-rule);
+}
+
+.pregunta {
+  border-bottom: var(--rule-width) solid var(--color-border);
+}
+
+.pregunta summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--touch-target);
+  padding-block: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-heading);
+  cursor: pointer;
+  list-style: none;
+}
+
+.pregunta summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Más / menos dibujado con filetes. */
+.pregunta summary::after {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+}
+
+.pregunta[open] summary::after {
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat;
+}
+
+.pregunta summary:hover {
+  color: var(--color-text-muted);
+}
+
+.respuesta {
+  max-width: 62ch;
+  padding-bottom: var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.respuesta a {
+  color: var(--color-text);
+}
+
+/* ---------- Entregas: pasos (aquí sí hay secuencia) ---------- */
+.pasos {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule-width) solid var(--color-rule);
+}
+
+.paso {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+  border-bottom: var(--rule-width) solid var(--color-border);
+}
+
+.pasoNumero {
+  font-family: var(--font-display);
+  font-size: var(--font-size-h2);
+  line-height: 1;
+  color: var(--color-text-subtle);
+}
+
+.pasoTitulo {
+  font-size: var(--font-size-h4);
+  margin-bottom: var(--space-1);
+}
+
+.pasoTexto {
+  max-width: 56ch;
+  color: var(--color-text-muted);
+}
+
+/* Bloques de texto con filete superior */
+.bloque {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 62ch;
+}
+
+.lista {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista li {
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-accent);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Cierre ---------- */
+.cierre {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  margin-top: var(--space-9);
+  padding-top: var(--space-6);
+  border-top: var(--rule-width-strong) solid var(--color-rule);
+}
+
+.cierreTitulo {
+  font-size: var(--font-size-h3);
+}
+
+.cierreTexto {
+  max-width: 48ch;
+  color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indice a {
+    transition: none;
+  }
+}
