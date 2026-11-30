@@ -58,34 +58,15 @@ export default function MarcoImagen({
   return (
     <div className={clases}>
       {hayFoto ? (
-        <>
-          {/* Las imágenes de /api/imagenes/ se sirven desde la BD (bytea).
-              Usamos <img> nativo en lugar de <Image> de Next.js porque
-              next/image no puede optimizar respuestas de serverless routes. */}
-          {imagen?.src.startsWith("/api/imagenes/") ? (
-            <img
-              className={styles.foto}
-              src={imagen.src}
-              alt={imagen?.alt ?? ""}
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-              }}
-              onError={() => setFalla(true)}
-            />
-          ) : (
-            <Image
-              className={styles.foto}
-              src={imagen?.src ?? ""}
-              alt={imagen?.alt ?? ""}
-              fill
-              sizes={sizes ?? SIZES[variante]}
-              priority={prioridad}
-              onError={() => setFalla(true)}
-            />
-          )}
-        </>
+        <Image
+          className={styles.foto}
+          src={imagen?.src ?? ""}
+          alt={imagen?.alt ?? ""}
+          fill
+          sizes={sizes ?? SIZES[variante]}
+          priority={prioridad}
+          onError={() => setFalla(true)}
+        />
       ) : (
         <span className={styles.placeholder} aria-hidden="true">
           <Imagotipo />
