@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Producto } from "@/lib/catalogo";
 import { nombreFamilia } from "@/components/landing/familias";
@@ -17,6 +16,13 @@ function edicion(): string {
     timeZone: "America/Havana",
   }).format(new Date());
 }
+
+/**
+ * Banner de móvil (archivo en `public/`). Debe coincidir EXACTAMENTE con el
+ * nombre y la extensión del archivo subido (Vercel distingue mayúsculas).
+ * Alternativa más ligera con buena calidad: "/identidadvisual/portada-movil.webp".
+ */
+const BANNER_MOVIL = "/identidadvisual/portada-movil.webp";
 
 /** Eslogan por defecto (sin repetir el pago al recibir ni la asesoría del lema). */
 const ESLOGAN = "Un aroma para cada persona y cada ocasión, siempre original.";
@@ -52,13 +58,26 @@ export default function Portada({ titulo, entradilla = ESLOGAN, producto }: Port
           // de estilos, así la imagen no se deforma nunca.
           style={{ position: "relative", aspectRatio: "1672 / 941" }}
         >
-          <Image
-            src="/identidadvisual/portada-movil.webp"
+          {/* <img> plano (como el logotipo del titular): no depende del optimizador
+              de next/image. loading="lazy" evita descargarla en escritorio,
+              donde el banner está oculto. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={BANNER_MOVIL}
             alt="Selección de perfumes originales sobre pedestales blancos, con el logotipo de Peache Perfumes"
-            fill
-            sizes="(max-width: 1023px) 100vw, 1px"
+            width={1672}
+            height={941}
+            loading="lazy"
+            decoding="async"
             className={styles.bannerImagen}
-            style={{ objectFit: "cover", objectPosition: "center" }}
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center",
+            }}
           />
         </div>
 
