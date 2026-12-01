@@ -107,13 +107,18 @@
   }
 }
 
-/* El logotipo cierra el titular y se escala con él. */
+/* El logotipo cierra el titular. Su PNG trae aire alrededor, así que se
+   agranda por encima de 1em para que las letras igualen a las del texto.
+   Ajusta sólo --logo-escala (1.1 = 10 % más alto) si hay que afinar. */
 .logoPeache {
+  --logo-escala: 1.35;
   display: inline-block;
-  height: 0.78em;
+  height: calc(1em * var(--logo-escala));
   width: auto;
-  margin-left: 0.12em;
-  vertical-align: -0.04em;
+  margin-left: 0.08em;
+  /* Márgenes negativos: el logo crece sin ensanchar la interlínea. */
+  margin-block: calc(-0.2em * var(--logo-escala));
+  vertical-align: calc(-0.16em * var(--logo-escala));
 }
 
 .entradilla {
