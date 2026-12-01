@@ -37,8 +37,10 @@ const archivo = localFont({
   display: "swap",
   declarations: [{ prop: "font-stretch", value: "62% 125%" }]});
 
+const urlBase = "https://peache-perfumes.vercel.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://peache-perfumes.vercel.app"),
+  metadataBase: new URL(urlBase),
   title: { default: "Peache Perfumes", template: "%s | Peache Perfumes" },
   description:
     "Perfumes originales en Cuba con precio publicado y pago en efectivo al recibir.",
@@ -46,8 +48,26 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Peache Perfumes",
     locale: "es_LA",
+    url: urlBase,
+    images: [
+      {
+        url: "/opengraph-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Peache Perfumes — perfumes originales en Cuba",
+      },
+    ],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    site: "@peacheperfumes",
+    creator: "@peacheperfumes",
+    images: ["/twitter-image.jpg"],
+  },
+  icons: {
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
+  },
 };
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   // Leer sesión para la navbar (convierte TODAS las rutas en dinámicas - esperado D-F3B-DINAMICO)

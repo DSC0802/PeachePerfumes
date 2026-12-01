@@ -26,6 +26,26 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Catálogo",
     description:
       "Todo el catálogo de Peache Perfumes: busca por nombre, filtra por familia olfativa, marca y categoría, y ordénalo por precio o nombre.",
+    openGraph: {
+      type: "website",
+      title: "Catálogo | Peache Perfumes",
+      description:
+        "Descubre todos nuestros perfumes originales con precio publicado y pago en efectivo al recibir.",
+      images: [
+        {
+          url: "/opengraph-image.jpg",
+          width: 1200,
+          height: 630,
+          alt: "Catálogo Peache Perfumes",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Catálogo | Peache Perfumes",
+      description: "Perfumes originales en Cuba con precio publicado y pago al recibir.",
+      images: ["/twitter-image.jpg"],
+    },
   };
 }
 

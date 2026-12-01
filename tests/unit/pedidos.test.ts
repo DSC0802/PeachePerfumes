@@ -106,7 +106,7 @@ describe("vale de WhatsApp", () => {
     expect(validarNumero("").ok).toBe(false);
   });
 
-  it("escribe el vale con número, líneas, total y equivalencia CUP", () => {
+  it("escribe el vale con número, líneas, total y equivalencia CUP (formato WhatsApp)", () => {
     const texto = textoVale({
       numeroPedido: 7,
       cliente: "Ana Pérez",
@@ -119,17 +119,25 @@ describe("vale de WhatsApp", () => {
       urlPedido: "http://localhost:3000/pedidos/7",
     });
     expect(formatearNumeroPedido(7)).toBe("Nº 0007");
-    expect(texto).toContain("Nº 0007");
-    expect(texto).toContain("2 × Brisa de Coco (100 ml)");
+    expect(texto).toContain("¡Hola, Peache Perfumes! 👋");
+    expect(texto).toContain("Soy Ana y quiero confirmar mi pedido:");
+    expect(texto).toContain("🧾 *Pedido Nº 0007*");
+    expect(texto).toContain("• 1 × Sauvage (100 ml) — 60,00 USD");
+    expect(texto).toContain("• 2 × Brisa de Coco (100 ml) — 94,00 USD");
     // Formato propio (lib/moneda/formato.ts): espacio duro de miles, coma decimal.
-    expect(texto).toContain("Total: 154,00 USD (≈ 50 050 CUP al cambio de hoy)");
-    expect(texto).toContain("2 × Brisa de Coco (100 ml) — 94,00 USD");
-    expect(texto).toContain("Pago en efectivo al recibir.");
+    expect(texto).toContain("💰 *Total: 154,00 USD* (≈ 50 050 CUP al cambio de hoy)");
+    expect(texto).toContain("💵 Pago en efectivo al recibir");
+    expect(texto).toContain("🚚 ¿Cuándo y dónde coordinamos la entrega?");
+    expect(texto).toContain("Mi pedido: http://localhost:3000/pedidos/7");
+    expect(texto).toContain("Mi cuenta: Ana Pérez");
+    expect(texto).toContain("¡Gracias! ✨");
   });
 
-  it("sin tasa no menciona CUP; el enlace va a wa.me con el texto codificado", () => {
+  it("sin tasa no menciona CUP; con email (sin nombre) no añade 'Mi cuenta'", () => {
     const texto = textoVale({ numeroPedido: 1, cliente: "x@y.cu", lineas: [], totalUsd: 10, tasa: null, urlPedido: "u" });
     expect(texto).not.toContain("CUP");
+    expect(texto).toContain("Soy x@y.cu");
+    expect(texto).not.toContain("Mi cuenta:");
     const enlace = enlaceWhatsApp("+53 5555 1234", "Hola & adiós");
     expect(enlace).toBe("https://wa.me/5355551234?text=Hola%20%26%20adi%C3%B3s");
   });

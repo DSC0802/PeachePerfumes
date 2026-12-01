@@ -39,9 +39,41 @@ export async function generateMetadata({
   const producto = await catalogo.obtenerProductoPorSlug(slug);
   if (!producto) notFound();
 
+  const url = `https://peache-perfumes.vercel.app/producto/${slug}`;
+  const imagenProducto = producto.imagen?.src;
+
   return {
     title: `${producto.marca} ${producto.nombre}`,
     description: producto.descripcion,
+    openGraph: {
+      type: "website",
+      title: `${producto.marca} ${producto.nombre}`,
+      description: producto.descripcion,
+      url,
+      images: imagenProducto
+        ? [
+            {
+              url: imagenProducto,
+              width: 1200,
+              height: 630,
+              alt: `${producto.marca} ${producto.nombre}`,
+            },
+          ]
+        : [
+            {
+              url: "/opengraph-image.jpg",
+              width: 1200,
+              height: 630,
+              alt: "Peache Perfumes",
+            },
+          ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${producto.marca} ${producto.nombre}`,
+      description: producto.descripcion,
+      images: imagenProducto ? [imagenProducto] : ["/twitter-image.jpg"],
+    },
   };
 }
 

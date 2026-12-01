@@ -40,19 +40,41 @@ export function formatearNumeroPedido(numero: number): string {
   return `Nº ${String(numero).padStart(4, "0")}`;
 }
 
-/** Texto del vale tal y como llega al WhatsApp de la tienda. */
+/** Texto del vale tal y como llega al WhatsApp de la tienda (formato WhatsApp con *negrita*). */
 export function textoVale(datos: DatosVale): string {
+  // cliente puede ser "Nombre Apellido" o "email@dominio.com"
+  const esEmail = datos.cliente?.includes("@") ?? false;
+  const primerNombre = esEmail ? null : datos.cliente?.trim().split(/\s+/)[0] ?? null;
+  const presentacion = primerNombre ? `Soy ${primerNombre}` : `Soy ${datos.cliente}`;
+
   const lineas = datos.lineas.map(
-    (l) => `${l.cantidad} × ${l.nombre} (${l.tamano}) — ${formatearImporte(l.precioUsd * l.cantidad, "USD")}`,
+    (l) =>
+      `• ${l.cantidad} × ${l.nombre}${l.tamano ? ` (${l.tamano})` : ""} — ${formatearImporte(l.precioUsd * l.cantidad, "USD")}`,
   );
-  const equivalente =
-    datos.tasa !== null ? ` (≈ ${formatearImporte(usdACup(datos.totalUsd, datos.tasa), "CUP")} al cambio de hoy)` : "";
+
+  const totalCup = datos.tasa !== null ? formatearImporte(usdACup(datos.totalUsd, datos.tasa), "CUP") : null;
+  const total = totalCup
+    ? `💰 *Total: ${formatearImporte(datos.totalUsd, "USD")}* (≈ ${totalCup} al cambio de hoy)`
+    : `💰 *Total: ${formatearImporte(datos.totalUsd, "USD")}*`;
+
   return [
-    `Hola, soy ${datos.cliente}. Te envío mi pedido ${formatearNumeroPedido(datos.numeroPedido)} de Peache Perfumes:`,
+    "¡Hola, Peache Perfumes! 👋",
+    `${presentacion} y quiero confirmar mi pedido:`,
+    "",
+    `🧾 *Pedido ${formatearNumeroPedido(datos.numeroPedido)}*`,
     ...lineas,
-    `Total: ${formatearImporte(datos.totalUsd, "USD")}${equivalente}`,
-    "Pago en efectivo al recibir.",
-    `Ver el pedido: ${datos.urlPedido}`,
+    "",
+    total,
+    "💵 Pago en efectivo al recibir",
+    "",
+    "🚚 ¿Cuándo y dónde coordinamos la entrega?",
+    "",
+    `Mi pedido: ${datos.urlPedido}`,
+    // Si tenía nombre (no email), añadir la línea "Mi cuenta: email"
+    // Como no tenemos el email separado aquí, solo lo añadimos si NO era email
+    ...(!esEmail && primerNombre ? [`Mi cuenta: ${datos.cliente}`] : []),
+    "",
+    "¡Gracias! ✨",
   ].join("\n");
 }
 

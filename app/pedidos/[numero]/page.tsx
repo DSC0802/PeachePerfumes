@@ -15,9 +15,30 @@ import { EXPLICACION_ESTADO, NOMBRE_ESTADO_PEDIDO } from "@/lib/pedidos/estados"
 import { obtenerPedidoDeUsuario } from "@/lib/pedidos/repositorio";
 import { enlaceWhatsApp, formatearNumeroPedido, textoVale } from "@/lib/pedidos/whatsapp";
 
-export const metadata: Metadata = {
-  title: "Tu pedido",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ numero: string }>;
+}): Promise<Metadata> {
+  const { numero } = await params;
+  return {
+    title: `Pedido ${numero}`,
+    description: `Seguimiento de tu pedido ${numero} en Peache Perfumes`,
+    openGraph: {
+      type: "website",
+      title: `Pedido ${numero} | Peache Perfumes`,
+      description: `Consulta el estado y detalles de tu pedido ${numero}`,
+      images: ["/opengraph-image.jpg"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `Pedido ${numero} | Peache Perfumes`,
+      description: `Seguimiento de tu pedido ${numero}`,
+      images: ["/twitter-image.jpg"],
+    },
+    robots: { index: false, follow: false }, // Página privada, no indexar
+  };
+}
 
 const fecha = new Intl.DateTimeFormat("es-CU", { dateStyle: "medium", timeStyle: "short" });
 

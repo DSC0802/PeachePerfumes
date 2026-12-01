@@ -18,6 +18,26 @@ const LIMITE_PAGINAS = 8;
 export const metadata: Metadata = {
   description:
     "Peache Perfumes: perfumes originales en Cuba con precio publicado y pago en efectivo al recibir.",
+  openGraph: {
+    type: "website",
+    title: "Peache Perfumes — Perfumes originales en Cuba",
+    description:
+      "Descubre perfumes auténticos con precio publicado y pago en efectivo al recibir.",
+    images: [
+      {
+        url: "/opengraph-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Peache Perfumes — Perfumes originales en Cuba",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Peache Perfumes — Perfumes originales en Cuba",
+    description: "Perfumes auténticos, precio publicado, pago al recibir.",
+    images: ["/twitter-image.jpg"],
+  },
 };
 
 /** Perfume que la portada presenta como «Selección del mes» (el de más stock). */
