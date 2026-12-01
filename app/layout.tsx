@@ -38,14 +38,17 @@ const archivo = localFont({
   declarations: [{ prop: "font-stretch", value: "62% 125%" }]});
 
 export const metadata: Metadata = {
-  metadataBase: new URL("http://localhost:3000"),
-  title: {
-    default: "Peache Perfumes",
-    template: "%s · Peache Perfumes",
+  metadataBase: new URL("https://peache-perfumes.vercel.app"),
+  title: { default: "Peache Perfumes", template: "%s | Peache Perfumes" },
+  description:
+    "Perfumes originales en Cuba con precio publicado y pago en efectivo al recibir.",
+  openGraph: {
+    type: "website",
+    siteName: "Peache Perfumes",
+    locale: "es_LA",
   },
-  description: "Perfumes seleccionados con cuidado. Catálogo de perfumería Peache Perfumes.",
+  twitter: { card: "summary_large_image" },
 };
-
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   // Leer sesión para la navbar (convierte TODAS las rutas en dinámicas - esperado D-F3B-DINAMICO)
   const [usuario, tasaVigente, almacenCookies] = await Promise.all([
