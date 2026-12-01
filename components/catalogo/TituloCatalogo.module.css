@@ -4,7 +4,7 @@
 .titulo {
   padding-bottom: var(--space-4);
   border-bottom: var(--rule-width-strong) solid var(--color-rule);
-  font-size: var(--font-size-display);
+  font-size: var(--font-size-h1);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;

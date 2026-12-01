@@ -8,16 +8,16 @@ import RejillaCatalogo from "@/components/catalogo/RejillaCatalogo";
 import TarjetaProducto from "@/components/catalogo/TarjetaProducto";
 import { aDatosTarjeta } from "@/components/catalogo/datosTarjeta";
 import VistaCatalogo from "@/components/catalogo/VistaCatalogo";
+import { opcionesMarcas, slugMarca } from "@/components/catalogo/marcas";
 import { ORDEN_DEFECTO, esOrdenVisible } from "@/components/catalogo/ordenes";
 import Contenedor from "@/components/ui/Contenedor";
 import { FAMILIAS } from "@/components/landing/familias";
 
 /**
- * `/catalogo` (estados §2): Server Component. Lee `searchParams`, los
- * normaliza contra los tipos del contrato (api-contracto §2.3) y consulta
- * SÓLO `catalogo` de `@/lib/catalogo` — sin `@/data/*`, sin `fetch`, sin
- * `app/api/` (checklist §6.4). Los resultados se pasan ya filtrados al panel
- * cliente; la URL es el único estado.
+ * `/catalogo`: Server Component. Lee `searchParams`, los normaliza y consulta
+ * sólo `catalogo` de `@/lib/catalogo`. Sin parámetros se muestra el catálogo
+ * COMPLETO (orden A→Z); `?q=`, `?familia=`, `?marca=`, `?categoria=` y
+ * `?orden=` lo acotan. La URL es el único estado.
  */
 
 /** Título con template del layout («Catálogo · Peache Perfumes»). */
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "Catálogo",
     description:
-      "Todo el catálogo de Peache Perfumes: busca por nombre, filtra por familia olfativa y categoría, y ordénalo por precio o nombre.",
+      "Todo el catálogo de Peache Perfumes: busca por nombre, filtra por familia olfativa, marca y categoría, y ordénalo por precio o nombre.",
   };
 }
 
@@ -35,11 +35,10 @@ function primero(valor: string | string[] | undefined): string {
   return typeof suelto === "string" ? suelto : "";
 }
 
-/** Las 7 familias de `FamiliaOlfativa` (D-DATOS-1), validadas por su rótulo. */
+/** Las familias de `FamiliaOlfativa`, validadas por su slug. */
 function esFamilia(valor: string): valor is FamiliaOlfativa {
   return FAMILIAS.some((entrada) => entrada.slug === valor);
 }
-
 
 export default async function PaginaCatalogo({
   searchParams,
@@ -48,39 +47,48 @@ export default async function PaginaCatalogo({
 }) {
   const params = await searchParams;
 
-  // Normalización defensiva de la URL: valores desconocidos o fuera de rango
-  // se ignoran (la API devolvería 400/[] — §2.3—, la pantalla no: muestra el
-  // listado por defecto en lugar de un estado vacío sin chip activo visible).
+  // Normalización defensiva de la URL: lo desconocido o fuera de rango se
+  // ignora y se muestra el listado por defecto.
   const qCruda = primero(params.q).trim();
   const q = qCruda.length >= 2 && qCruda.length <= 60 ? qCruda : "";
 
   const familiaCruda = primero(params.familia);
-  const familia: FamiliaOlfativa | null = esFamilia(familiaCruda)
-    ? familiaCruda
-    : null;
+  const familia: FamiliaOlfativa | null = esFamilia(familiaCruda) ? familiaCruda : null;
 
-  // `?orden=` ausente o no representable por el selector → orden por defecto.
   const ordenCrudo = primero(params.orden);
-  const orden: OrdenCatalogo = esOrdenVisible(ordenCrudo)
-    ? ordenCrudo
-    : ORDEN_DEFECTO;
+  const orden: OrdenCatalogo = esOrdenVisible(ordenCrudo) ? ordenCrudo : ORDEN_DEFECTO;
 
-  const categorias = await catalogo.listarCategorias();
+  // Categorías y marcas disponibles (la lista de marcas sale del catálogo
+  // completo, sin filtros, para que las opciones no cambien al filtrar).
+  const [categorias, todos] = await Promise.all([
+    catalogo.listarCategorias(),
+    catalogo.listarProductos({ orden: ORDEN_DEFECTO }),
+  ]);
+  const marcas = opcionesMarcas(todos);
+
   const categoriaCruda = primero(params.categoria);
   const categoria: string | null =
-    categoriaCruda &&
-    categorias.some((entrada) => entrada.slug === categoriaCruda)
+    categoriaCruda && categorias.some((entrada) => entrada.slug === categoriaCruda)
       ? categoriaCruda
       : null;
 
-  const productos = await catalogo.listarProductos({
-    // `orden` SIEMPRE explícito: así la pantalla no depende del defecto del
-    // endpoint (contrato y repositorio no coinciden en él — ver devolución).
+  const marcaCruda = primero(params.marca);
+  const marca: string | null = marcas.some((entrada) => entrada.id === marcaCruda)
+    ? marcaCruda
+    : null;
+
+  const filtrados = await catalogo.listarProductos({
+    // `orden` SIEMPRE explícito: la pantalla no depende del defecto del endpoint.
     orden,
     busqueda: q || undefined,
     familia: familia ?? undefined,
     categoria: categoria ?? undefined,
   });
+
+  // La marca se filtra aquí: el repositorio no la recibe como parámetro.
+  const productos = marca
+    ? filtrados.filter((producto) => slugMarca(producto.marca) === marca)
+    : filtrados;
 
   return (
     <Contenedor ancho="ancho">
@@ -88,6 +96,8 @@ export default async function PaginaCatalogo({
         q={q}
         orden={orden}
         familia={familia}
+        marca={marca}
+        marcas={marcas}
         categoria={categoria}
         categorias={categorias.map((entrada) => ({
           id: entrada.slug,
@@ -98,10 +108,7 @@ export default async function PaginaCatalogo({
         {productos.length > 0 ? (
           <RejillaCatalogo>
             {productos.map((producto) => (
-              <TarjetaProducto
-                key={producto.id}
-                producto={aDatosTarjeta(producto)}
-              />
+              <TarjetaProducto key={producto.id} producto={aDatosTarjeta(producto)} />
             ))}
           </RejillaCatalogo>
         ) : null}

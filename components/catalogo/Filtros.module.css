@@ -1,60 +1,7 @@
-/* §2.1/§2.3 de estados-y-responsividad.md — Chips de familia y categoría +
-   trigger móvil.
-   Chip inactivo: papel + filete; activo: relleno de tinta. */
+/* Filtros del catálogo, plegados por defecto. Opciones de texto con un
+   cuadradito (como una casilla): sin cajas ni mayúsculas. */
 
-.filtros {
-  display: block;
-}
-
-.escritorio {
-  display: none;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch-target);
-  padding: 0 var(--space-4);
-  background-color: var(--color-surface);
-  border: var(--border-width) solid var(--color-border-strong);
-  border-radius: var(--radius);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) ease,
-    border-color var(--duration-fast) ease,
-    color var(--duration-fast) ease,
-    transform 160ms var(--ease-out);
-}
-
-.chip:hover {
-  background-color: var(--color-surface-alt);
-}
-
-/* Elemento no crítico: escala mínima permitida por identidad §12 */
-.chip:active {
-  transform: scale(0.97);
-}
-
-/* Filtro activo: relleno de tinta. */
-.chip--activa,
-.chip--activa:hover {
-  background-color: var(--color-text);
-  border-color: var(--color-text);
-  color: var(--color-bg);
-}
-
+/* ---------- Trigger (siempre visible en la barra de herramientas) ---------- */
 .trigger {
   display: inline-flex;
   align-items: center;
@@ -69,57 +16,115 @@
   font-size: var(--font-size-body);
   font-weight: var(--font-weight-medium);
   cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-in-out),
-    border-color var(--duration-fast) var(--ease-in-out);
+  transition: background-color var(--duration-fast) var(--ease-in-out);
 }
 
 .trigger:hover {
   background-color: var(--color-surface-alt);
 }
 
-.trigger:active {
-  background-color: var(--color-bg-disabled);
+.trigger[aria-expanded="true"] {
+  border-color: var(--color-text);
+}
+
+/* ---------- Grupos y opciones (panel y hoja) ---------- */
+.grupo + .grupo {
+  margin-top: var(--space-6);
 }
 
 .grupoTitulo {
   margin-bottom: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--rule-width) solid var(--color-rule);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
   line-height: var(--line-height-label);
-  color: var(--color-text-muted);
+  text-transform: uppercase;
+  color: var(--color-text);
 }
 
-/* Segundo grupo (Categoría) bajo Familia: escritorio y hoja, mismos hermanos */
-.grupo + .grupo {
+.opciones {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.opcion::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: var(--border-width) solid var(--color-border-strong);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.opcion:hover {
+  color: var(--color-text);
+}
+
+.opcion[aria-pressed="true"] {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Marcada: cuadrado de tinta con un anillo de papel dentro. */
+.opcion[aria-pressed="true"]::before {
+  background-color: var(--color-text);
+  border-color: var(--color-text);
+  box-shadow: inset 0 0 0 2px var(--color-bg);
+}
+
+/* ---------- Panel en línea (escritorio) ---------- */
+.panel {
+  padding-block: var(--space-6);
+  border-bottom: var(--rule-width) solid var(--color-border);
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.columnas .grupo + .grupo {
+  margin-top: 0;
+}
+
+.panel .opcion {
+  min-height: 32px;
+}
+
+.pie {
+  display: flex;
+  justify-content: flex-end;
   margin-top: var(--space-4);
 }
 
-/* «Limpiar filtros» (escritorio) bajo los chips */
-.limpiar {
-  margin-top: var(--space-3);
-}
-
-@media (min-width: 768px) {
-  .escritorio {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: var(--space-4) var(--space-8);
-  }
-
-  .escritorio .grupo + .grupo {
-    margin-top: 0;
-  }
-
-  .escritorio .limpiar {
-    align-self: flex-end;
-    margin-top: 0;
-  }
-
+@media (prefers-reduced-motion: reduce) {
+  .opcion,
+  .opcion::before,
   .trigger {
-    display: none;
+    transition: none;
   }
 }

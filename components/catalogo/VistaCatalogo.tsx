@@ -8,16 +8,18 @@ import Boton from "@/components/ui/Boton";
 import EstadoVacio from "@/components/ui/EstadoVacio";
 import { FAMILIAS } from "@/components/landing/familias";
 import Buscador from "./Buscador";
-import Filtros from "./Filtros";
+import Filtros, { BotonFiltros, type GrupoFiltro } from "./Filtros";
 import SelectorOrden from "./SelectorOrden";
 import TituloCatalogo from "./TituloCatalogo";
 import { ORDEN_DEFECTO } from "./ordenes";
+import type { OpcionMarca } from "./marcas";
 import styles from "./VistaCatalogo.module.css";
 
-/** Estado en URL de `/catalogo` (estados §2.1): la URL es la única fuente. */
+/** Estado en URL de `/catalogo`: la URL es la única fuente. */
 interface EstadoUrl {
   q?: string;
   familia?: FamiliaOlfativa | null;
+  marca?: string | null;
   categoria?: string | null;
   orden?: OrdenCatalogo;
 }
@@ -25,32 +27,36 @@ interface EstadoUrl {
 export interface VistaCatalogoProps {
   /** `?q=` aplicado (normalizado en la página: 2–60 caracteres). */
   q: string;
-  /** `?orden=` aplicado (siempre normalizado; ver `ordenes.ts`). */
   orden: OrdenCatalogo;
   familia: FamiliaOlfativa | null;
+  /** Slug de `?marca=` (ya validado contra `marcas`). */
+  marca: string | null;
+  marcas: OpcionMarca[];
   /** Slug de `?categoria=`. */
   categoria: string | null;
   categorias: { id: string; nombre: string }[];
-  /** Resultados ya filtrados en el servidor (server component). */
+  /** Resultados ya filtrados en el servidor. */
   conteo: number;
   /** Rejilla de resultados (Server Component) o `null` si no hay. */
   children: ReactNode;
 }
 
-/** Espera del debounce de búsqueda: la URL no late por tecla (§2.1). */
+/** Espera del debounce de búsqueda: la URL no late por tecla. */
 const ESPERA_BUSQUEDA_MS = 300;
 
 /**
- * Pantalla de `/catalogo` (estados §2): h1 → buscador → barra de resultados →
- * chips → rejilla/estado. Cliente sólo aquí: cada control escribe la URL
- * (`replace` para búsqueda, `push` para filtros y orden §2.1) y los resultados
- * los vuelve a calcular el servidor — sin estado local duplicado: los props
- * que llegan **son** el estado de la URL.
+ * Pantalla de `/catalogo`: título → herramientas (buscar · Filtros · ordenar)
+ * → filtros plegados → resumen → rejilla a todo el ancho. Sin filtros se ve el
+ * catálogo completo; «Filtros» abre un panel (escritorio) o una hoja (móvil).
+ * Cliente sólo aquí: cada control escribe la URL (`replace` para búsqueda,
+ * `push` para filtros y orden) y los resultados los recalcula el servidor.
  */
 export default function VistaCatalogo({
   q,
   orden,
   familia,
+  marca,
+  marcas,
   categoria,
   categorias,
   conteo,
@@ -58,18 +64,15 @@ export default function VistaCatalogo({
 }: VistaCatalogoProps) {
   const router = useRouter();
   const [pendiente, lanzarTransicion] = useTransition();
+  const [filtrosAbiertos, setFiltrosAbiertos] = useState(false);
 
   // Buffer de lo tecleado (no es estado de resultados: eso es `?q=`).
   const [busqueda, setBusqueda] = useState(q);
   const [qPrevia, setQPrevia] = useState(q);
-  // Última `q` escrita por nosotros: si llega una `q` distinta de la URL es
-  // externa (Atrás/Adelante) y hay que adoptarla en el buffer.
+  // Última `q` escrita por nosotros: una `q` distinta es externa (Atrás/Adelante).
   const [qNuestra, setQNuestra] = useState<string | null>(null);
   const relojBusqueda = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Ajuste de estado al cambiar las props (patrón de React): sólo cuando la
-  // URL cambia sin que lo pidamos nosotros; si lo escribimos nosotros, el
-  // buffer —que puede llevar letras adicionales tecleadas— se conserva.
   if (qPrevia !== q) {
     setQPrevia(q);
     if (q !== qNuestra) setBusqueda(q);
@@ -82,59 +85,33 @@ export default function VistaCatalogo({
     [],
   );
 
-  const estadoActual: EstadoUrl = {
-    q: q || undefined,
-    familia,
-    categoria,
-    orden,
-  };
+  const estadoActual: EstadoUrl = { q: q || undefined, familia, marca, categoria, orden };
 
   function construirUrl(siguiente: EstadoUrl): string {
     const params = new URLSearchParams();
     if (siguiente.q) params.set("q", siguiente.q);
     if (siguiente.categoria) params.set("categoria", siguiente.categoria);
     if (siguiente.familia) params.set("familia", siguiente.familia);
-    // El orden por defecto se omiten para URLs limpias: ausente ≡ ORDEN_DEFECTO.
-    if (siguiente.orden && siguiente.orden !== ORDEN_DEFECTO) {
-      params.set("orden", siguiente.orden);
-    }
+    if (siguiente.marca) params.set("marca", siguiente.marca);
+    // El orden por defecto se omite: ausente ≡ ORDEN_DEFECTO.
+    if (siguiente.orden && siguiente.orden !== ORDEN_DEFECTO) params.set("orden", siguiente.orden);
     const consulta = params.toString();
     return consulta ? `/catalogo?${consulta}` : "/catalogo";
   }
 
   function navegar(siguiente: EstadoUrl, metodo: "push" | "replace") {
     const href = construirUrl(siguiente);
-    // Transición: la rejilla actual se mantiene visible y `scroll: false`
-    // replica el comportamiento del `history.pushState`/`replaceState` de §2.1
-    // (sin salto de scroll; el foco del chip pulsado se conserva).
+    // Transición: la rejilla actual sigue visible; sin salto de scroll.
     lanzarTransicion(() => {
       if (metodo === "push") router.push(href, { scroll: false });
       else router.replace(href, { scroll: false });
     });
   }
 
-  /** §2.2: al limpiar, el foco va al campo de búsqueda. */
-  function fochearBusqueda() {
-    document.getElementById("q")?.focus();
-  }
-
-  function alternarFamilia(id: string) {
-    // Los ids vienen de FAMILIAS: slugs tipados de FamiliaOlfativa.
-    const siguiente = familia === id ? null : (id as FamiliaOlfativa);
-    navegar({ ...estadoActual, familia: siguiente }, "push");
-  }
-
-  function alternarCategoria(id: string) {
-    const siguiente = categoria === id ? null : id;
-    navegar({ ...estadoActual, categoria: siguiente }, "push");
-  }
-
-  function cambiarOrden(siguiente: OrdenCatalogo) {
-    navegar({ ...estadoActual, orden: siguiente }, "push");
-  }
+  const fochearBusqueda = () => document.getElementById("q")?.focus();
 
   function limpiarFiltros(llevaFocoAlBuscador: boolean) {
-    navegar({ ...estadoActual, familia: null, categoria: null }, "push");
+    navegar({ ...estadoActual, familia: null, marca: null, categoria: null }, "push");
     if (llevaFocoAlBuscador) fochearBusqueda();
   }
 
@@ -150,10 +127,7 @@ export default function VistaCatalogo({
     if (relojBusqueda.current) clearTimeout(relojBusqueda.current);
     setBusqueda("");
     setQNuestra(null);
-    navegar(
-      { ...estadoActual, q: undefined, familia: null, categoria: null },
-      "push",
-    );
+    navegar({ ...estadoActual, q: undefined, familia: null, marca: null, categoria: null }, "push");
     fochearBusqueda();
   }
 
@@ -161,30 +135,59 @@ export default function VistaCatalogo({
     setBusqueda(texto);
     if (relojBusqueda.current) clearTimeout(relojBusqueda.current);
     const limpio = texto.trim();
-    // 1 carácter: error junto al campo (§4.3), sin tocar la URL
-    // (api-contracto §2.3: q de 2–60).
+    // 1 carácter: error junto al campo, sin tocar la URL (q de 2–60).
     if (limpio.length === 1) return;
     relojBusqueda.current = setTimeout(() => {
       relojBusqueda.current = null;
       if (limpio === q) return;
       const siguiente = limpio.length > 0 ? limpio : undefined;
       setQNuestra(siguiente ?? null);
-      // Búsqueda: `replace` (§2.1, no llena el historial).
       navegar({ ...estadoActual, q: siguiente }, "replace");
     }, ESPERA_BUSQUEDA_MS);
   }
 
-  const hayQ = q.length > 0;
-  const hayFiltros = familia !== null || categoria !== null;
-  const errorBusqueda =
-    busqueda.trim().length === 1
-      ? "Escribe al menos 2 letras para buscar."
-      : undefined;
+  // Grupos de filtro (selección única; pulsar la activa la quita).
+  const grupos: GrupoFiltro[] = [
+    {
+      id: "familia",
+      titulo: "Familia",
+      opciones: FAMILIAS.map((f) => ({ id: f.slug, nombre: f.nombre })),
+      activa: familia,
+      onToggle: (id) =>
+        navegar({ ...estadoActual, familia: familia === id ? null : (id as FamiliaOlfativa) }, "push"),
+    },
+    {
+      id: "marca",
+      titulo: "Marca",
+      opciones: marcas,
+      activa: marca,
+      onToggle: (id) => navegar({ ...estadoActual, marca: marca === id ? null : id }, "push"),
+    },
+    {
+      id: "categoria",
+      titulo: "Categoría",
+      opciones: categorias,
+      activa: categoria,
+      onToggle: (id) => navegar({ ...estadoActual, categoria: categoria === id ? null : id }, "push"),
+    },
+  ];
 
-  const chipsFamilias = FAMILIAS.map((entrada) => ({
-    id: entrada.slug,
-    nombre: entrada.nombre,
-  }));
+  // Filtros activos, como etiquetas que se quitan de una en una.
+  const activos: { id: string; nombre: string; quitar: () => void }[] = [];
+  for (const grupo of grupos) {
+    const activa = grupo.activa;
+    if (!activa) continue;
+    activos.push({
+      id: grupo.id,
+      nombre: grupo.opciones.find((o) => o.id === activa)?.nombre ?? activa,
+      quitar: () => grupo.onToggle(activa),
+    });
+  }
+
+  const hayQ = q.length > 0;
+  const hayFiltros = activos.length > 0;
+  const errorBusqueda =
+    busqueda.trim().length === 1 ? "Escribe al menos 2 letras para buscar." : undefined;
 
   function pintarEstadoVacio(): ReactNode {
     if (!hayQ && !hayFiltros) {
@@ -197,10 +200,7 @@ export default function VistaCatalogo({
     }
     if (hayQ && !hayFiltros) {
       return (
-        <EstadoVacio
-          titulo={`No encontramos perfumes para «${q}».`}
-          variante="inline"
-        >
+        <EstadoVacio titulo={`No encontramos perfumes para «${q}».`} variante="inline">
           <Boton variante="terciario" onClick={limpiarBusqueda}>
             Limpiar búsqueda
           </Boton>
@@ -209,10 +209,7 @@ export default function VistaCatalogo({
     }
     if (!hayQ && hayFiltros) {
       return (
-        <EstadoVacio
-          titulo="Ningún perfume coincide con los filtros seleccionados."
-          variante="inline"
-        >
+        <EstadoVacio titulo="Ningún perfume coincide con los filtros seleccionados." variante="inline">
           <Boton variante="terciario" onClick={() => limpiarFiltros(true)}>
             Quitar filtros
           </Boton>
@@ -235,34 +232,52 @@ export default function VistaCatalogo({
     <div className={styles.vista}>
       <TituloCatalogo />
 
-      <Buscador
-        valor={busqueda}
-        onCambio={escribirBusqueda}
-        ayuda={errorBusqueda ? undefined : "Escribe al menos 2 letras."}
-        error={errorBusqueda}
-      />
-
-      {/* Barra de resultados (§2.1.3): conteo `aria-live` + «Ordenar» */}
-      <div className={styles.barra}>
-        <p className={styles.conteo} aria-live="polite" aria-atomic="true">
-          {conteo === 1 ? "1 perfume" : `${conteo} perfumes`}
-        </p>
-        <SelectorOrden valor={orden} onChange={cambiarOrden} />
+      {/* Herramientas: buscar · Filtros · ordenar */}
+      <div className={styles.herramientas}>
+        <Buscador valor={busqueda} onCambio={escribirBusqueda} error={errorBusqueda} className={styles.buscador} />
+        <BotonFiltros
+          abierto={filtrosAbiertos}
+          activos={activos.length}
+          onClick={() => setFiltrosAbiertos((abierto) => !abierto)}
+        />
+        <SelectorOrden valor={orden} onChange={(o) => navegar({ ...estadoActual, orden: o }, "push")} />
       </div>
 
       <Filtros
-        familias={chipsFamilias}
-        familiasActivas={familia ? [familia] : []}
-        categorias={categorias}
-        categoriasActivas={categoria ? [categoria] : []}
-        onToggleFamilia={alternarFamilia}
-        onToggleCategoria={alternarCategoria}
-        onLimpiar={limpiarFiltros}
+        grupos={grupos}
+        abierto={filtrosAbiertos}
+        onCerrar={() => setFiltrosAbiertos(false)}
+        onLimpiar={() => limpiarFiltros(false)}
         totalResultados={conteo}
       />
 
-      {/* Fuera del `aria-busy` (§11): si no, el aviso live se difiere hasta
-          terminar y el usuario no oye «Cargando…» (§4.1). */}
+      {/* Resumen: conteo + filtros activos, que se quitan de uno en uno */}
+      <div className={styles.resumen}>
+        <p className={styles.conteo} aria-live="polite" aria-atomic="true">
+          {conteo === 1 ? "1 perfume" : `${conteo} perfumes`}
+        </p>
+        {hayFiltros ? (
+          <ul className={styles.activos} aria-label="Filtros aplicados">
+            {activos.map((activo) => (
+              <li key={activo.id}>
+                <button
+                  type="button"
+                  className={styles.etiqueta}
+                  onClick={activo.quitar}
+                  aria-label={`Quitar filtro ${activo.nombre}`}
+                >
+                  {activo.nombre}
+                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                    <path d="M1 1l8 8M9 1L1 9" stroke="currentColor" strokeWidth="1.4" />
+                  </svg>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+
+      {/* Fuera del `aria-busy`: si no, el aviso live se difiere hasta terminar. */}
       {pendiente ? (
         <p className="solo-lectura" role="status">
           Cargando…
