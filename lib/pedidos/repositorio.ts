@@ -13,7 +13,7 @@ import {
 } from "../../db/schema";
 import { obtenerBase } from "../auth/base";
 import { estaDisponible } from "../catalogo/disponibilidad";
-import { esTransicionValida, reservaStock, type EstadoPedido } from "./estados";
+import { esTransicionValida, type EstadoPedido } from "./estados";
 import {
   PENDIENTES_MAXIMOS,
   revisarCarrito,
@@ -146,8 +146,6 @@ export async function crearPedido(entrada: {
           usuarioId: entrada.usuarioId,
           totalUsd: vale.totalUsd.toFixed(2),
           claveIdempotencia: entrada.clave,
-          // Reserva temporal: 30 minutos para que el admin cambie el estado.
-          stockReservadoHasta: new Date(Date.now() + 30 * 60 * 1000),
         })
         .returning({ id: pedidos.id, numero: pedidos.numero });
 
@@ -164,14 +162,6 @@ export async function crearPedido(entrada: {
           cantidad: l.cantidad,
         })),
       );
-
-      // Reserva de stock (decisión del cliente §1.2).
-      for (const l of incluidas) {
-        await tx
-          .update(productos)
-          .set({ stock: sql`${productos.stock} - ${l.cantidad}` })
-          .where(eq(productos.slug, l.slug));
-      }
 
       await tx.insert(pedidoHistorial).values({ pedidoId: pedido.id, estado: "pendiente", usuarioId: entrada.usuarioId });
       await tx.insert(notificaciones).values({ tipo: "pedido_nuevo", pedidoId: pedido.id });
@@ -320,8 +310,19 @@ export async function contarPedidos(estado: EstadoPedido, usuarioId?: string): P
 /* ---------------------------------------------------------- cambio estado */
 
 /**
- * Cambia el estado (sólo transiciones válidas, spec §3). Cancelar un pedido
- * que reservaba stock lo devuelve (decisión del cliente §1.2).
+ * Estados para los cuales se descuenta el stock del catálogo.
+ * El stock solo se descuenta cuando el admin avanza el pedido desde el panel.
+ */
+const ESTADOS_DESCUENTAN_STOCK: EstadoPedido[] = [
+  "en_preparacion",
+  "en_camino",
+  "entregado",
+];
+
+/**
+ * Cambia el estado (sólo transiciones válidas, spec §3).
+ * El stock se descuenta al pasar a en_preparacion / en_camino / entregado.
+ * Cancelar no devuelve stock porque nunca se reservó al crear el pedido.
  */
 export async function cambiarEstadoPedido(numero: number, hacia: EstadoPedido, adminId: string): Promise<void> {
   await obtenerBase().transaction(async (tx) => {
@@ -329,57 +330,20 @@ export async function cambiarEstadoPedido(numero: number, hacia: EstadoPedido, a
     if (!pedido) throw new ErrorPedido("no_encontrado");
     if (!esTransicionValida(pedido.estado, hacia)) throw new ErrorPedido("transicion_invalida");
 
-    if (hacia === "cancelado" && reservaStock(pedido.estado)) {
+    // Descontar stock al avanzar a estados de entrega.
+    if (ESTADOS_DESCUENTAN_STOCK.includes(hacia)) {
       const lineas = await tx.select().from(pedidoLineas).where(eq(pedidoLineas.pedidoId, pedido.id));
       for (const l of lineas) {
         if (!l.productoId) continue;
         await tx
           .update(productos)
-          .set({ stock: sql`${productos.stock} + ${l.cantidad}` })
+          .set({ stock: sql`${productos.stock} - ${l.cantidad}` })
           .where(eq(productos.id, l.productoId));
       }
     }
 
-    await tx.update(pedidos).set({ estado: hacia, actualizadoEn: new Date(), stockReservadoHasta: null }).where(eq(pedidos.id, pedido.id));
+    await tx.update(pedidos).set({ estado: hacia, actualizadoEn: new Date() }).where(eq(pedidos.id, pedido.id));
     await tx.insert(pedidoHistorial).values({ pedidoId: pedido.id, estado: hacia, usuarioId: adminId });
-  });
-}
-
-/**
- * Libera el stock de pedidos pendientes cuya reserva temporal expiró (>30 min
- * sin que el admin cambie el estado). Devuelve el stock al catálogo y limpia
- * la reserva, pero NO cancela el pedido: queda en «pendiente» para que el
-   admin lo gestione desde el panel.
- */
-export async function liberarStockExpirado(): Promise<number> {
-  const ahora = new Date();
-  return await obtenerBase().transaction(async (tx) => {
-    const expirados = await tx
-      .select({ id: pedidos.id, numero: pedidos.numero })
-      .from(pedidos)
-      .where(
-        and(
-          eq(pedidos.estado, "pendiente"),
-          lt(pedidos.stockReservadoHasta, ahora),
-        ),
-      );
-
-    let liberados = 0;
-    for (const p of expirados) {
-      const lineas = await tx.select().from(pedidoLineas).where(eq(pedidoLineas.pedidoId, p.id));
-      for (const l of lineas) {
-        if (!l.productoId) continue;
-        await tx
-          .update(productos)
-          .set({ stock: sql`${productos.stock} + ${l.cantidad}` })
-          .where(eq(productos.id, l.productoId));
-      }
-      await tx.update(pedidos)
-        .set({ actualizadoEn: ahora, stockReservadoHasta: null })
-        .where(eq(pedidos.id, p.id));
-      liberados++;
-    }
-    return liberados;
   });
 }
 
