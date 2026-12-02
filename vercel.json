@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/liberar-stock",
+      "schedule": "*/5 * * * *"
+    }
+  ]
+}
