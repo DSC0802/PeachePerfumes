@@ -146,6 +146,8 @@ export async function crearPedido(entrada: {
           usuarioId: entrada.usuarioId,
           totalUsd: vale.totalUsd.toFixed(2),
           claveIdempotencia: entrada.clave,
+          // Reserva temporal: 30 minutos para que el admin cambie el estado.
+          stockReservadoHasta: new Date(Date.now() + 30 * 60 * 1000),
         })
         .returning({ id: pedidos.id, numero: pedidos.numero });
 
