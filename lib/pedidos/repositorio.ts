@@ -345,6 +345,44 @@ export async function cambiarEstadoPedido(numero: number, hacia: EstadoPedido, a
   });
 }
 
+/**
+ * Libera el stock de pedidos pendientes cuya reserva temporal expiró (>30 min
+ * sin que el admin cambie el estado). Devuelve el stock al catálogo y cancela
+ * el pedido automáticamente.
+ */
+export async function liberarStockExpirado(): Promise<number> {
+  const ahora = new Date();
+  return await obtenerBase().transaction(async (tx) => {
+    const expirados = await tx
+      .select({ id: pedidos.id, numero: pedidos.numero })
+      .from(pedidos)
+      .where(
+        and(
+          eq(pedidos.estado, "pendiente"),
+          lt(pedidos.stockReservadoHasta, ahora),
+        ),
+      );
+
+    let liberados = 0;
+    for (const p of expirados) {
+      const lineas = await tx.select().from(pedidoLineas).where(eq(pedidoLineas.pedidoId, p.id));
+      for (const l of lineas) {
+        if (!l.productoId) continue;
+        await tx
+          .update(productos)
+          .set({ stock: sql`${productos.stock} + ${l.cantidad}` })
+          .where(eq(productos.id, l.productoId));
+      }
+      await tx.update(pedidos)
+        .set({ estado: "cancelado", actualizadoEn: ahora, stockReservadoHasta: null })
+        .where(eq(pedidos.id, p.id));
+      await tx.insert(pedidoHistorial).values({ pedidoId: p.id, estado: "cancelado", usuarioId: null });
+      liberados++;
+    }
+    return liberados;
+  });
+}
+
 /* --------------------------------------------------------- notificaciones */
 
 export interface Notificacion {
