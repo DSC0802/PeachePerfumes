@@ -340,7 +340,7 @@ export async function cambiarEstadoPedido(numero: number, hacia: EstadoPedido, a
       }
     }
 
-    await tx.update(pedidos).set({ estado: hacia, actualizadoEn: new Date() }).where(eq(pedidos.id, pedido.id));
+    await tx.update(pedidos).set({ estado: hacia, actualizadoEn: new Date(), stockReservadoHasta: null }).where(eq(pedidos.id, pedido.id));
     await tx.insert(pedidoHistorial).values({ pedidoId: pedido.id, estado: hacia, usuarioId: adminId });
   });
 }
