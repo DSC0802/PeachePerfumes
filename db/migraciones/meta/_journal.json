@@ -36,6 +36,13 @@
       "when": 1793886467724,
       "tag": "0004_friendly_silvermane",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796184852106,
+      "tag": "0005_bright_red_skull",
+      "breakpoints": true
     }
   ]
 }
