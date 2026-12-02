@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { esTransicionValida, reservaStock, transicionesValidas } from "@/lib/pedidos/estados";
 import { CANTIDAD_MAXIMA, normalizarLineas, revisarCarrito, type ProductoActual } from "@/lib/pedidos/revision";
 import { enlaceWhatsApp, formatearNumeroPedido, textoVale, validarNumero } from "@/lib/pedidos/whatsapp";
+import { liberarStockExpirado } from "@/lib/pedidos/repositorio";
 
 /** Suite F3-D · pedidos (puro: sin BD). */
 
@@ -140,5 +141,11 @@ describe("vale de WhatsApp", () => {
     expect(texto).not.toContain("Mi cuenta:");
     const enlace = enlaceWhatsApp("+53 5555 1234", "Hola & adiós");
     expect(enlace).toBe("https://wa.me/5355551234?text=Hola%20%26%20adi%C3%B3s");
+  });
+});
+
+describe("reserva temporal de stock", () => {
+  it("liberarStockExpirado está exportada como función", () => {
+    expect(typeof liberarStockExpirado).toBe("function");
   });
 });
