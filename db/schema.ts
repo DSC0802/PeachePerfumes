@@ -211,6 +211,8 @@ export const pedidos = pgTable(
     totalUsd: numeric("total_usd", { precision: 12, scale: 2 }).notNull(),
     // Un intento de compra = una clave: repetir el envío no duplica el pedido.
     claveIdempotencia: text("clave_idempotencia").notNull(),
+    // Reserva temporal de stock: expira a los 30 min si el admin no cambia el estado.
+    stockReservadoHasta: timestamp("stock_reservado_hasta", { withTimezone: true }),
     creadoEn: timestamp("creado_en", { withTimezone: true }).notNull().defaultNow(),
     actualizadoEn: timestamp("actualizado_en", { withTimezone: true }).notNull().defaultNow(),
   },

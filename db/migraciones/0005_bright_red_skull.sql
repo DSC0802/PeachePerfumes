@@ -1,0 +1,1 @@
+ALTER TABLE "pedidos" ADD COLUMN "stock_reservado_hasta" timestamp with time zone;
