@@ -347,8 +347,9 @@ export async function cambiarEstadoPedido(numero: number, hacia: EstadoPedido, a
 
 /**
  * Libera el stock de pedidos pendientes cuya reserva temporal expiró (>30 min
- * sin que el admin cambie el estado). Devuelve el stock al catálogo y cancela
- * el pedido automáticamente.
+ * sin que el admin cambie el estado). Devuelve el stock al catálogo y limpia
+ * la reserva, pero NO cancela el pedido: queda en «pendiente» para que el
+   admin lo gestione desde el panel.
  */
 export async function liberarStockExpirado(): Promise<number> {
   const ahora = new Date();
@@ -374,9 +375,8 @@ export async function liberarStockExpirado(): Promise<number> {
           .where(eq(productos.id, l.productoId));
       }
       await tx.update(pedidos)
-        .set({ estado: "cancelado", actualizadoEn: ahora, stockReservadoHasta: null })
+        .set({ actualizadoEn: ahora, stockReservadoHasta: null })
         .where(eq(pedidos.id, p.id));
-      await tx.insert(pedidoHistorial).values({ pedidoId: p.id, estado: "cancelado", usuarioId: null });
       liberados++;
     }
     return liberados;
