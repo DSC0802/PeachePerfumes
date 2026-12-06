@@ -53,7 +53,24 @@ export function esEstadoPedido(valor: unknown): valor is EstadoPedido {
   return typeof valor === "string" && (ESTADOS_PEDIDO as readonly string[]).includes(valor);
 }
 
-/** Estados que siguen reservando stock (todo lo que no está cancelado). */
-export function reservaStock(estado: EstadoPedido): boolean {
-  return estado !== "cancelado";
+/**
+ * Estados en los que el stock del pedido ya está descontado del catálogo.
+ * Crear el pedido no reserva nada: se descuenta cuando el admin lo pasa a
+ * preparación (o salta directamente a en camino / entregado).
+ */
+export function stockDescontado(estado: EstadoPedido): boolean {
+  return estado === "en_preparacion" || estado === "en_camino" || estado === "entregado";
+}
+
+/**
+ * Movimiento de stock al cambiar de estado: -1 descuenta, +1 devuelve, 0 nada.
+ * Se descuenta UNA sola vez (al entrar en un estado con stock descontado) y se
+ * devuelve si un pedido ya descontado se cancela.
+ */
+export function movimientoStock(desde: EstadoPedido, hacia: EstadoPedido): -1 | 0 | 1 {
+  const antes = stockDescontado(desde);
+  const despues = stockDescontado(hacia);
+  if (!antes && despues) return -1;
+  if (antes && !despues) return 1;
+  return 0;
 }

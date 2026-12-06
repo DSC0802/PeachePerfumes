@@ -13,7 +13,7 @@ import {
 } from "../../db/schema";
 import { obtenerBase } from "../auth/base";
 import { estaDisponible } from "../catalogo/disponibilidad";
-import { esTransicionValida, type EstadoPedido } from "./estados";
+import { esTransicionValida, movimientoStock, type EstadoPedido } from "./estados";
 import {
   PENDIENTES_MAXIMOS,
   revisarCarrito,
@@ -310,19 +310,9 @@ export async function contarPedidos(estado: EstadoPedido, usuarioId?: string): P
 /* ---------------------------------------------------------- cambio estado */
 
 /**
- * Estados para los cuales se descuenta el stock del catálogo.
- * El stock solo se descuenta cuando el admin avanza el pedido desde el panel.
- */
-const ESTADOS_DESCUENTAN_STOCK: EstadoPedido[] = [
-  "en_preparacion",
-  "en_camino",
-  "entregado",
-];
-
-/**
  * Cambia el estado (sólo transiciones válidas, spec §3).
- * El stock se descuenta al pasar a en_preparacion / en_camino / entregado.
- * Cancelar no devuelve stock porque nunca se reservó al crear el pedido.
+ * El stock se descuenta UNA vez, al entrar en en_preparacion / en_camino /
+ * entregado (ver `movimientoStock`), y se devuelve si ese pedido se cancela.
  */
 export async function cambiarEstadoPedido(numero: number, hacia: EstadoPedido, adminId: string): Promise<void> {
   await obtenerBase().transaction(async (tx) => {
@@ -330,15 +320,17 @@ export async function cambiarEstadoPedido(numero: number, hacia: EstadoPedido, a
     if (!pedido) throw new ErrorPedido("no_encontrado");
     if (!esTransicionValida(pedido.estado, hacia)) throw new ErrorPedido("transicion_invalida");
 
-    // Descontar stock al avanzar a estados de entrega.
-    if (ESTADOS_DESCUENTAN_STOCK.includes(hacia)) {
+    const signo = movimientoStock(pedido.estado, hacia);
+    if (signo !== 0) {
       const lineas = await tx.select().from(pedidoLineas).where(eq(pedidoLineas.pedidoId, pedido.id));
       for (const l of lineas) {
         if (!l.productoId) continue;
-        await tx
-          .update(productos)
-          .set({ stock: sql`${productos.stock} - ${l.cantidad}` })
-          .where(eq(productos.id, l.productoId));
+        // Sin reserva al crear, dos pedidos pueden competir por la última
+        // unidad: el stock se queda en 0 en vez de romper el CHECK >= 0.
+        const nuevo = signo < 0
+          ? sql`greatest(${productos.stock} - ${l.cantidad}, 0)`
+          : sql`${productos.stock} + ${l.cantidad}`;
+        await tx.update(productos).set({ stock: nuevo }).where(eq(productos.id, l.productoId));
       }
     }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { esTransicionValida, reservaStock, transicionesValidas } from "@/lib/pedidos/estados";
+import { esTransicionValida, movimientoStock, stockDescontado, transicionesValidas } from "@/lib/pedidos/estados";
 import { CANTIDAD_MAXIMA, normalizarLineas, revisarCarrito, type ProductoActual } from "@/lib/pedidos/revision";
 import { enlaceWhatsApp, formatearNumeroPedido, textoVale, validarNumero } from "@/lib/pedidos/whatsapp";
 
@@ -31,9 +31,26 @@ describe("máquina de estados", () => {
   });
 
   it("todo lo no cancelado reserva stock", () => {
-    expect(reservaStock("pendiente")).toBe(true);
-    expect(reservaStock("entregado")).toBe(true);
-    expect(reservaStock("cancelado")).toBe(false);
+    expect(stockDescontado("pendiente")).toBe(false);
+    expect(stockDescontado("confirmado")).toBe(false);
+    expect(stockDescontado("en_preparacion")).toBe(true);
+    expect(stockDescontado("entregado")).toBe(true);
+    expect(stockDescontado("cancelado")).toBe(false);
+  });
+
+  it("el stock se descuenta una sola vez en todo el recorrido", () => {
+    const recorrido = ["pendiente", "confirmado", "en_preparacion", "en_camino", "entregado"] as const;
+    let total = 0;
+    for (let i = 1; i < recorrido.length; i++) total += movimientoStock(recorrido[i - 1], recorrido[i]);
+    expect(total).toBe(-1);
+    expect(movimientoStock("pendiente", "entregado")).toBe(-1);
+  });
+
+  it("cancelar devuelve stock solo si ya se había descontado", () => {
+    expect(movimientoStock("pendiente", "cancelado")).toBe(0);
+    expect(movimientoStock("confirmado", "cancelado")).toBe(0);
+    expect(movimientoStock("en_preparacion", "cancelado")).toBe(1);
+    expect(movimientoStock("en_camino", "cancelado")).toBe(1);
   });
 });
 
