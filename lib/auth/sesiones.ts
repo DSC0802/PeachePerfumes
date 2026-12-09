@@ -23,7 +23,7 @@ export function hashearToken(token: string): string {
 }
 
 /** Fila → Usuario (solo campos públicos). */
-function aUsuario(fila: typeof tablaUsuarios.$inferSelect): Usuario {
+function aUsuario(fila: Usuario): Usuario {
   return {
     id: fila.id,
     email: fila.email,
@@ -74,7 +74,14 @@ export async function buscarSesionValida(
 
   const [fila] = await db
     .select({
-      usuario: tablaUsuarios,
+      // Columnas explícitas: la sesión no depende de columnas nuevas del perfil.
+      usuario: {
+        id: tablaUsuarios.id,
+        email: tablaUsuarios.email,
+        nombre: tablaUsuarios.nombre,
+        telefono: tablaUsuarios.telefono,
+        rol: tablaUsuarios.rol,
+      },
     })
     .from(tablaSesiones)
     .innerJoin(tablaUsuarios, eq(tablaSesiones.usuarioId, tablaUsuarios.id))

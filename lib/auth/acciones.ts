@@ -4,7 +4,6 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import {
   buscarCredencialPorEmail,
-  actualizarPerfilUsuario,
   crearUsuario,
 } from "./repositorio-usuarios";
 import {
@@ -17,7 +16,7 @@ import {
   emailValido,
   validarNext,
 } from "./validadores";
-import { crearSesion, borrarSesion, buscarSesionValida } from "./sesiones";
+import { crearSesion, borrarSesion } from "./sesiones";
 import { NOMBRE_COOKIE, SEGUNDOS_SESION } from "./constantes";
 
 async function fijarCookieSesion(token: string): Promise<void> {
@@ -113,25 +112,4 @@ export async function cerrarSesion(): Promise<void> {
   }
   cookieStore.delete(NOMBRE_COOKIE);
   redirect("/");
-}
-
-export async function actualizarPerfil(formData: FormData): Promise<void> {
-  const cookieStore = await cookies();
-  const cookie = await cookieStore.get(NOMBRE_COOKIE);
-  if (!cookie?.value) {
-    redirect("/login?next=/perfil");
-  }
-  const usuario = await buscarSesionValida(cookie.value);
-  if (!usuario) {
-    redirect("/login?next=/perfil&aviso=expirada");
-  }
-
-  const nombreRaw = formData.get("nombre")?.toString() ?? "";
-  const telefonoRaw = formData.get("telefono")?.toString() ?? "";
-
-  const nombre = nombreRaw.trim().substring(0, 80);
-  const telefono = telefonoRaw.trim().substring(0, 30) || null;
-
-  await actualizarPerfilUsuario(usuario.id, { nombre: nombre || null, telefono });
-  redirect("/perfil?guardado=1");
 }
