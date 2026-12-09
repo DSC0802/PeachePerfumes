@@ -27,6 +27,7 @@ const CAMPOS_TEXTO = [
   "marca",
   "slug",
   "precioUsd",
+  "costoUsd",
   "tamanoMl",
   "stock",
   "categoriaId",

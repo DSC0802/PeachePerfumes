@@ -89,6 +89,16 @@ const ENLACES: EnlacePanel[] = [
     ),
   },
   {
+    href: "/dashboard/ganancias",
+    etiqueta: "Ganancias",
+    icono: (
+      <svg viewBox="0 0 24 24" {...trazo}>
+        <path d="M3.5 17.5l5.5-5.5 4 4 7.5-7.5" />
+        <path d="M15.5 8.5h5v5" />
+      </svg>
+    ),
+  },
+  {
     href: "/dashboard/clientes",
     etiqueta: "Clientes",
     icono: (

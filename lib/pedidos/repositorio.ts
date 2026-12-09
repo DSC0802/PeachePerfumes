@@ -150,6 +150,8 @@ export async function crearPedido(entrada: {
         .returning({ id: pedidos.id, numero: pedidos.numero });
 
       const idPorSlug = new Map(filas.map((f) => [f.slug, f.id]));
+      // Instantánea del costo: cambiarlo después no altera las ganancias ya hechas.
+      const costoPorSlug = new Map(filas.map((f) => [f.slug, f.costoUsd]));
       await tx.insert(pedidoLineas).values(
         incluidas.map((l) => ({
           pedidoId: pedido.id,
@@ -159,6 +161,7 @@ export async function crearPedido(entrada: {
           marca: l.marca,
           tamano: l.tamano,
           precioUsd: l.precioUsd.toFixed(2),
+          costoUsd: costoPorSlug.get(l.slug) ?? null,
           cantidad: l.cantidad,
         })),
       );

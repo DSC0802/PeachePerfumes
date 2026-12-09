@@ -152,10 +152,14 @@ export function ventasDelPeriodo(ventas: Venta[], periodo: Periodo): Venta[] {
   });
 }
 
+/** Clave del cubo al que pertenece un día: el día, su lunes o «AAAA-MM». */
+export function claveCubo(dia: string, agrupacion: Agrupacion): string {
+  return agrupacion === "dia" ? dia : agrupacion === "semana" ? lunesDe(dia) : dia.slice(0, 7);
+}
+
 /** Cubos del período con los huecos a 0. */
 export function agruparVentas(ventas: Venta[], periodo: Periodo, agrupacion: Agrupacion): Cubo[] {
-  const claveDe = (dia: string) =>
-    agrupacion === "dia" ? dia : agrupacion === "semana" ? lunesDe(dia) : dia.slice(0, 7);
+  const claveDe = (dia: string) => claveCubo(dia, agrupacion);
 
   const cubos = new Map<string, Cubo>();
   for (let dia = periodo.desde; dia <= periodo.hasta; dia = sumarDias(dia, 1)) {

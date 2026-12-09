@@ -3,7 +3,7 @@ import { Pool } from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { cambiarEstadoPedido, crearPedido } from "@/lib/pedidos/repositorio";
 import { claveDia, rangoConsulta, ventasDelPeriodo } from "@/lib/reportes/agregados";
-import { recuentoPorEstado, ventasEntregadas } from "@/lib/reportes/ventas";
+import { lineasConCosto, recuentoPorEstado, ventasEntregadas } from "@/lib/reportes/ventas";
 
 /**
  * Integración F3-E contra PostgreSQL real: una venta es un pedido entregado y
@@ -38,7 +38,7 @@ if (process.env.DATABASE_URL) {
 let pool: Pool;
 let cliente = "";
 let adminId = "";
-let producto = { slug: "", precio: 0, stockInicial: 0 };
+let producto = { slug: "", precio: 0, stockInicial: 0, costoInicial: null as string | null };
 
 beforeAll(async () => {
   if (!disponible) return;
@@ -50,17 +50,28 @@ beforeAll(async () => {
     )
   ).rows[0].id;
   adminId = (await pool.query<{ id: string }>("SELECT id FROM usuarios WHERE rol = 'admin' LIMIT 1")).rows[0].id;
-  const { rows } = await pool.query<{ slug: string; precio_usd: string; stock: number }>(
-    "SELECT slug, precio_usd, stock FROM productos WHERE NOT oculto AND estado = 'activo' AND stock >= 5 ORDER BY slug DESC OFFSET 1 LIMIT 1",
+  const { rows } = await pool.query<{ slug: string; precio_usd: string; stock: number; costo_usd: string | null }>(
+    "SELECT slug, precio_usd, stock, costo_usd FROM productos WHERE NOT oculto AND estado = 'activo' AND stock >= 5 ORDER BY slug DESC OFFSET 1 LIMIT 1",
   );
-  producto = { slug: rows[0].slug, precio: Number(rows[0].precio_usd), stockInicial: rows[0].stock };
+  producto = {
+    slug: rows[0].slug,
+    precio: Number(rows[0].precio_usd),
+    stockInicial: rows[0].stock,
+    costoInicial: rows[0].costo_usd,
+  };
+  // Empieza sin costo para probar la reserva al costo actual; se restaura al final.
+  await pool.query("UPDATE productos SET costo_usd = NULL WHERE slug = $1", [producto.slug]);
 });
 
 afterAll(async () => {
   if (!disponible) return;
   await pool.query("DELETE FROM pedidos WHERE usuario_id = $1", [cliente]);
   await pool.query("DELETE FROM usuarios WHERE id = $1", [cliente]);
-  await pool.query("UPDATE productos SET stock = $2 WHERE slug = $1", [producto.slug, producto.stockInicial]);
+  await pool.query("UPDATE productos SET stock = $2, costo_usd = $3 WHERE slug = $1", [
+    producto.slug,
+    producto.stockInicial,
+    producto.costoInicial,
+  ]);
   await pool.end();
 });
 
@@ -103,5 +114,26 @@ describe.skipIf(!disponible)("ventas (PostgreSQL)", () => {
     expect(despues.porCobrar.pedidos - antes.porCobrar.pedidos).toBeGreaterThanOrEqual(1);
     expect(despues.cancelado.pedidos - antes.cancelado.pedidos).toBeGreaterThanOrEqual(1);
     expect(despues.sinConfirmar - antes.sinConfirmar).toBeGreaterThanOrEqual(1);
+  });
+
+  it("ganancias: la línea guarda el costo al pedir; sin instantánea usa el costo actual", async () => {
+    const hoy = claveDia(new Date());
+    const periodo = { clave: "personalizado" as const, desde: hoy, hasta: hoy };
+    await pool.query("UPDATE productos SET costo_usd = 10 WHERE slug = $1", [producto.slug]);
+    const pedido = await pedir(1);
+    // Cambiar el costo después no altera la venta ya hecha.
+    await pool.query("UPDATE productos SET costo_usd = 15 WHERE slug = $1", [producto.slug]);
+    for (const estado of ["confirmado", "en_preparacion", "en_camino", "entregado"] as const) {
+      await cambiarEstadoPedido(pedido.numero, estado, adminId);
+    }
+
+    const lineas = (await lineasConCosto(rangoConsulta(periodo))).filter((l) => l.slug === producto.slug);
+    // 1 u. de este pedido con su instantánea (10) + 2 u. del test anterior,
+    // pedidas sin costo, que toman el actual (15).
+    expect(lineas.map((l) => [l.cantidad, l.costoUsd]).sort()).toEqual([
+      [1, 10],
+      [2, 15],
+    ]);
+    expect(lineas.every((l) => l.categoria !== "Sin categoría" && l.precioUsd === producto.precio)).toBe(true);
   });
 });

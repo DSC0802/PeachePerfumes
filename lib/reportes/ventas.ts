@@ -2,11 +2,12 @@
  * Lecturas de ventas en PostgreSQL (F3-E). Sólo servidor; comparte el pool
  * de identidad. Todo sale de pedidos / pedido_lineas / pedido_historial.
  */
-import { and, count, eq, gte, inArray, lt, sum } from "drizzle-orm";
-import { pedidoHistorial, pedidoLineas, pedidos, usuarios } from "../../db/schema";
+import { and, count, eq, gte, inArray, lt, sql, sum } from "drizzle-orm";
+import { categorias, pedidoHistorial, pedidoLineas, pedidos, productos, usuarios } from "../../db/schema";
 import { obtenerBase } from "../auth/base";
 import type { EstadoPedido } from "../pedidos/estados";
 import type { LineaVendida, Venta } from "./agregados";
+import type { LineaGanancia } from "./ganancias";
 
 /** Pedidos entregados cuya entrega cae en el rango (instantes). */
 export async function ventasEntregadas(rango: { desde: Date; hasta: Date }): Promise<{
@@ -100,4 +101,46 @@ export async function recuentoPorEstado(rango?: { desde: Date; hasta: Date }): P
     if (estado === "pendiente") resultado.sinConfirmar = f.pedidos;
   }
   return resultado;
+}
+
+/**
+ * Líneas de pedidos entregados en el rango, con su costo y categoría (Ganancias).
+ * El costo es la instantánea guardada al pedir; los pedidos anteriores a que
+ * existiera usan el costo actual del producto.
+ */
+export async function lineasConCosto(rango: { desde: Date; hasta: Date }): Promise<LineaGanancia[]> {
+  const filas = await obtenerBase()
+    .select({
+      slug: pedidoLineas.slug,
+      nombre: pedidoLineas.nombre,
+      categoria: categorias.nombre,
+      cantidad: pedidoLineas.cantidad,
+      precioUsd: pedidoLineas.precioUsd,
+      costoUsd: sql<string | null>`coalesce(${pedidoLineas.costoUsd}, ${productos.costoUsd})`,
+      entregadoEn: pedidoHistorial.creadoEn,
+    })
+    .from(pedidoLineas)
+    .innerJoin(pedidos, eq(pedidoLineas.pedidoId, pedidos.id))
+    .innerJoin(
+      pedidoHistorial,
+      and(eq(pedidoHistorial.pedidoId, pedidos.id), eq(pedidoHistorial.estado, "entregado")),
+    )
+    .leftJoin(productos, eq(pedidoLineas.productoId, productos.id))
+    .leftJoin(categorias, eq(productos.categoriaId, categorias.id))
+    .where(
+      and(
+        eq(pedidos.estado, "entregado"),
+        gte(pedidoHistorial.creadoEn, rango.desde),
+        lt(pedidoHistorial.creadoEn, rango.hasta),
+      ),
+    );
+  return filas.map((f) => ({
+    slug: f.slug,
+    nombre: f.nombre,
+    categoria: f.categoria ?? "Sin categoría",
+    cantidad: f.cantidad,
+    precioUsd: Number(f.precioUsd),
+    costoUsd: f.costoUsd === null ? null : Number(f.costoUsd),
+    entregadoEn: f.entregadoEn,
+  }));
 }
