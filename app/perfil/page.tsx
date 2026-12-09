@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Contenedor from "@/components/ui/Contenedor";
 import FormularioPerfil from "@/components/auth/FormularioPerfil";
+import TarjetaPerfil from "@/components/fidelidad/TarjetaPerfil";
 import { obtenerSesionActual } from "@/lib/auth/acceso";
 import { NOMBRE_COOKIE } from "@/lib/auth/constantes";
 
@@ -38,6 +39,7 @@ export default async function PaginaPerfil({
         telefono={usuario.telefono}
         guardado={guardado}
       />
+      <TarjetaPerfil usuarioId={usuario.id} />
     </Contenedor>
   );
 }

@@ -18,6 +18,8 @@ export interface LineaGanancia {
   precioUsd: number;
   /** Costo unitario (instantánea del pedido o, si falta, el actual del producto). */
   costoUsd: number | null;
+  /** Descuento de la Tarjeta Peache en la línea (se resta de los ingresos). */
+  descuentoUsd?: number;
   entregadoEn: Date;
 }
 
@@ -55,7 +57,7 @@ function vacia(): Rentabilidad {
 }
 
 function sumar(r: Rentabilidad, l: LineaGanancia): void {
-  const ingreso = l.cantidad * l.precioUsd;
+  const ingreso = l.cantidad * l.precioUsd - (l.descuentoUsd ?? 0);
   r.unidades += l.cantidad;
   r.ingresosUsd = centimos(r.ingresosUsd + ingreso);
   if (l.costoUsd === null) {

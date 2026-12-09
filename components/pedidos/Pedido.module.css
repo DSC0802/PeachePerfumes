@@ -266,3 +266,65 @@
     transition: none;
   }
 }
+
+/* Tarjeta Peache: línea del premio, entre las líneas y el total. */
+.premio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-bottom: var(--rule-width) solid var(--color-rule);
+}
+
+.premioTexto {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.premioTitulo {
+  font-weight: var(--font-weight-semibold);
+}
+
+.premioImporte {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.15em;
+}
+
+.premioImporte p {
+  margin: 0;
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.notaPremio {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.enlacePremio {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+  cursor: pointer;
+}
+
+.enlacePremio:hover {
+  color: var(--color-text-muted);
+}
