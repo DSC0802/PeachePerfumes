@@ -243,6 +243,8 @@ export const pedidoLineas = pgTable(
     // Instantánea del costo unitario al pedir (Ganancias). null = sin costo registrado entonces.
     costoUsd: numeric("costo_usd", { precision: 10, scale: 2 }),
     cantidad: integer("cantidad").notNull(),
+    // Tarjeta Peache: descuento total de la línea (una unidad premiada). 0 = sin descuento.
+    descuentoUsd: numeric("descuento_usd", { precision: 10, scale: 2 }).notNull().default("0"),
   },
   (tabla) => [
     check("pedido_lineas_cantidad_positiva", sql`${tabla.cantidad} > 0`),
@@ -284,3 +286,86 @@ export const ajustes = pgTable("ajustes", {
   valor: text("valor").notNull(),
   actualizadoEn: timestamp("actualizado_en", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/* ===========================================================================
+   Tarjeta Peache — fidelidad (sellos por perfume entregado y premios)
+   =========================================================================== */
+
+/**
+ * Reglas del programa que fija el admin. Cada cambio es una fila nueva (como
+ * `tasas_cambio`): la vigente es la más reciente y queda quién y cuándo.
+ */
+export const fidelidadReglas = pgTable(
+  "fidelidad_reglas",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    activo: boolean("activo").notNull(),
+    perfumesPorTarjeta: integer("perfumes_por_tarjeta").notNull(),
+    descuentoPct: integer("descuento_pct").notNull(),
+    // null = sin tope.
+    topeUsd: numeric("tope_usd", { precision: 10, scale: 2 }),
+    // null = el premio no vence.
+    vigenciaMeses: integer("vigencia_meses"),
+    creadaEn: timestamp("creada_en", { withTimezone: true }).notNull().defaultNow(),
+    usuarioId: uuid("usuario_id").references(() => usuarios.id, { onDelete: "set null" }),
+  },
+  (tabla) => [
+    check("fidelidad_reglas_perfumes", sql`${tabla.perfumesPorTarjeta} between 2 and 20`),
+    check("fidelidad_reglas_pct", sql`${tabla.descuentoPct} between 1 and 90`),
+    index("fidelidad_reglas_creada_idx").on(tabla.creadaEn),
+  ],
+);
+
+/** disponible → reservado (en un pedido sin entregar) → usado; reservado vuelve a disponible si se cancela. */
+export const estadoPremio = pgEnum("estado_premio", ["disponible", "reservado", "usado"]);
+
+/** Premios ganados: el descuento y el tope quedan congelados al ganarlo. */
+export const fidelidadPremios = pgTable(
+  "fidelidad_premios",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    usuarioId: uuid("usuario_id")
+      .notNull()
+      .references(() => usuarios.id, { onDelete: "cascade" }),
+    descuentoPct: integer("descuento_pct").notNull(),
+    topeUsd: numeric("tope_usd", { precision: 10, scale: 2 }),
+    estado: estadoPremio("estado").notNull().default("disponible"),
+    // Pedido que lo tiene reservado o donde se usó.
+    pedidoId: uuid("pedido_id").references(() => pedidos.id, { onDelete: "set null" }),
+    ganadoEn: timestamp("ganado_en", { withTimezone: true }).notNull().defaultNow(),
+    // null = no vence.
+    venceEn: timestamp("vence_en", { withTimezone: true }),
+    usadoEn: timestamp("usado_en", { withTimezone: true }),
+  },
+  (tabla) => [
+    index("fidelidad_premios_usuario_idx").on(tabla.usuarioId, tabla.estado),
+    index("fidelidad_premios_pedido_idx").on(tabla.pedidoId),
+  ],
+);
+
+/** pedido: sellos de un pedido entregado; tarjeta: −N al completarla; ajuste: a mano desde el panel. */
+export const tipoMovimientoSellos = pgEnum("tipo_movimiento_sellos", ["pedido", "tarjeta", "ajuste"]);
+
+/** Libro de sellos: el saldo de un cliente es la suma de `sellos`. */
+export const fidelidadMovimientos = pgTable(
+  "fidelidad_movimientos",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    usuarioId: uuid("usuario_id")
+      .notNull()
+      .references(() => usuarios.id, { onDelete: "cascade" }),
+    tipo: tipoMovimientoSellos("tipo").notNull(),
+    sellos: integer("sellos").notNull(),
+    pedidoId: uuid("pedido_id").references(() => pedidos.id, { onDelete: "set null" }),
+    premioId: uuid("premio_id").references(() => fidelidadPremios.id, { onDelete: "set null" }),
+    // Motivo del ajuste manual.
+    nota: text("nota"),
+    adminId: uuid("admin_id").references(() => usuarios.id, { onDelete: "set null" }),
+    creadoEn: timestamp("creado_en", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (tabla) => [
+    index("fidelidad_movimientos_usuario_idx").on(tabla.usuarioId, tabla.creadoEn),
+    // Un pedido entregado suma sellos una sola vez.
+    uniqueIndex("fidelidad_movimientos_pedido_unico").on(tabla.pedidoId).where(sql`tipo = 'pedido'`),
+  ],
+);

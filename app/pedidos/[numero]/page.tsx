@@ -68,6 +68,7 @@ export default async function PaginaPedidoCliente({
           cliente: usuario.nombre ?? usuario.email,
           lineas: pedido.lineas,
           totalUsd: pedido.totalUsd,
+          premio: pedido.premio,
           tasa: tasa?.cupPorUsd ?? null,
           urlPedido: `${protocolo}://${host}/pedidos/${pedido.numero}`,
         }),
@@ -125,6 +126,21 @@ export default async function PaginaPedidoCliente({
               </li>
             ))}
           </ul>
+          {pedido.premio ? (
+            <div className={styles.premio}>
+              <p className={styles.premioTexto}>
+                <span className={styles.premioTitulo}>Tarjeta Peache</span>
+                <span className={styles.secundario}>
+                  {pedido.premio.descuentoPct} % en {pedido.premio.nombre}.
+                </span>
+              </p>
+              <span className={styles.premioImporte}>
+                <span aria-hidden="true">−</span>
+                <span className={styles.oculto}>Descuento de </span>
+                <Precio valor={pedido.premio.descuentoUsd} variante="tarjeta" />
+              </span>
+            </div>
+          ) : null}
           <div className={styles.total}>
             <span>Total</span>
             <Precio valor={pedido.totalUsd} variante="ficha" className={styles.totalCifra} />

@@ -45,6 +45,7 @@ export async function ventasEntregadas(rango: { desde: Date; hasta: Date }): Pro
       nombre: pedidoLineas.nombre,
       cantidad: pedidoLineas.cantidad,
       precioUsd: pedidoLineas.precioUsd,
+      descuentoUsd: pedidoLineas.descuentoUsd,
     })
     .from(pedidoLineas)
     .where(inArray(pedidoLineas.pedidoId, filas.map((f) => f.id)));
@@ -66,6 +67,7 @@ export async function ventasEntregadas(rango: { desde: Date; hasta: Date }): Pro
       nombre: l.nombre,
       cantidad: l.cantidad,
       precioUsd: Number(l.precioUsd),
+      descuentoUsd: Number(l.descuentoUsd),
       numero: porId.get(l.pedidoId)!.numero,
       entregadoEn: porId.get(l.pedidoId)!.entregadoEn,
     })),
@@ -117,6 +119,7 @@ export async function lineasConCosto(rango: { desde: Date; hasta: Date }): Promi
       cantidad: pedidoLineas.cantidad,
       precioUsd: pedidoLineas.precioUsd,
       costoUsd: sql<string | null>`coalesce(${pedidoLineas.costoUsd}, ${productos.costoUsd})`,
+      descuentoUsd: pedidoLineas.descuentoUsd,
       entregadoEn: pedidoHistorial.creadoEn,
     })
     .from(pedidoLineas)
@@ -141,6 +144,7 @@ export async function lineasConCosto(rango: { desde: Date; hasta: Date }): Promi
     cantidad: f.cantidad,
     precioUsd: Number(f.precioUsd),
     costoUsd: f.costoUsd === null ? null : Number(f.costoUsd),
+    descuentoUsd: Number(f.descuentoUsd),
     entregadoEn: f.entregadoEn,
   }));
 }

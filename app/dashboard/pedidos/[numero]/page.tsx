@@ -153,6 +153,20 @@ export default async function PaginaPedidoAdmin({
                 ))}
               </tbody>
               <tfoot>
+                {pedido.premio ? (
+                  <tr>
+                    <th scope="row">
+                      Tarjeta Peache
+                      <span className={panel.secundario}>
+                        {pedido.premio.descuentoPct} % en {pedido.premio.nombre}
+                      </span>
+                    </th>
+                    <td className={panel.num} />
+                    <td className={panel.num}>
+                      <Precio valor={-pedido.premio.descuentoUsd} variante="nota" />
+                    </td>
+                  </tr>
+                ) : null}
                 <tr>
                   <th scope="row">Total</th>
                   <td className={panel.num}>{pedido.lineas.reduce((s, l) => s + l.cantidad, 0)}</td>

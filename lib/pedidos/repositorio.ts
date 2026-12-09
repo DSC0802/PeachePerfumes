@@ -4,6 +4,7 @@
  */
 import { and, asc, count, desc, eq, gte, ilike, inArray, lt, ne, not, or, sql, type SQL } from "drizzle-orm";
 import {
+  fidelidadPremios,
   notificaciones,
   pedidoHistorial,
   pedidoLineas,
@@ -12,9 +13,11 @@ import {
   usuarios,
 } from "../../db/schema";
 import { obtenerBase } from "../auth/base";
+import { alCancelarPedido, alEntregarPedido, premioDisponible, reservarPremio } from "../fidelidad/repositorio";
 import { estaDisponible } from "../catalogo/disponibilidad";
 import { esTransicionValida, movimientoStock, type EstadoPedido } from "./estados";
 import {
+  aplicarPremio,
   PENDIENTES_MAXIMOS,
   revisarCarrito,
   type LineaCarrito,
@@ -31,6 +34,8 @@ export interface LineaPedido {
   tamano: string;
   precioUsd: number;
   cantidad: number;
+  /** Descuento de la Tarjeta Peache en esta línea (0 = ninguno). */
+  descuentoUsd: number;
   /** El producto sigue existiendo (para enlazar a su ficha). */
   enCatalogo: boolean;
 }
@@ -47,6 +52,10 @@ export interface Pedido {
   numero: number;
   estado: EstadoPedido;
   totalUsd: number;
+  /** Suma de las líneas antes del premio. */
+  subtotalUsd: number;
+  /** Premio de la Tarjeta Peache aplicado (null = ninguno). */
+  premio: { descuentoPct: number; descuentoUsd: number; nombre: string } | null;
   creadoEn: Date;
   actualizadoEn: Date;
   lineas: LineaPedido[];
@@ -110,6 +119,10 @@ export async function crearPedido(entrada: {
   usuarioId: string;
   lineas: LineaCarrito[];
   clave: string;
+  /** El cliente quiere usar su premio de la Tarjeta Peache en este pedido. */
+  usarPremio?: boolean;
+  /** Descuento que vio en la revisión (si cambia, se le avisa como cualquier cambio). */
+  descuentoVisto?: number;
 }): Promise<{ numero: number; nuevo: boolean }> {
   const db = obtenerBase();
 
@@ -135,9 +148,13 @@ export async function crearPedido(entrada: {
         .orderBy(asc(productos.slug))
         .for("update");
       const actuales = new Map(filas.map((f) => [f.slug, aActual(f)]));
-      const vale = revisarCarrito(entrada.lineas, actuales);
+      // Premio bloqueado: dos pedidos a la vez no pueden usar el mismo.
+      const premio = entrada.usarPremio ? await premioDisponible(entrada.usuarioId, tx, true) : null;
+      const vale = aplicarPremio(revisarCarrito(entrada.lineas, actuales), premio);
       if (!vale.confirmable) throw new ErrorPedido("carrito_vacio", vale);
-      if (vale.conCambios) throw new ErrorPedido("cambios", vale);
+      const descuento = vale.premio?.descuentoUsd ?? 0;
+      const descuentoCambio = entrada.usarPremio && Math.round(descuento * 100) !== Math.round((entrada.descuentoVisto ?? 0) * 100);
+      if (vale.conCambios || descuentoCambio) throw new ErrorPedido("cambios", { ...vale, conCambios: true });
 
       const incluidas = vale.lineas.filter((l) => l.incluida);
       const [pedido] = await tx
@@ -163,8 +180,10 @@ export async function crearPedido(entrada: {
           precioUsd: l.precioUsd.toFixed(2),
           costoUsd: costoPorSlug.get(l.slug) ?? null,
           cantidad: l.cantidad,
+          descuentoUsd: (vale.premio?.slug === l.slug ? vale.premio.descuentoUsd : 0).toFixed(2),
         })),
       );
+      if (premio && vale.premio) await reservarPremio(tx, premio.id, pedido.id);
 
       await tx.insert(pedidoHistorial).values({ pedidoId: pedido.id, estado: "pendiente", usuarioId: entrada.usuarioId });
       await tx.insert(notificaciones).values({ tipo: "pedido_nuevo", pedidoId: pedido.id });
@@ -201,7 +220,7 @@ async function cargarPedido(condicion: SQL): Promise<Pedido | null> {
     .limit(1);
   if (!fila) return null;
 
-  const [lineas, historial] = await Promise.all([
+  const [lineas, historial, premios] = await Promise.all([
     db
       .select({ linea: pedidoLineas, existe: productos.id })
       .from(pedidoLineas)
@@ -214,13 +233,29 @@ async function cargarPedido(condicion: SQL): Promise<Pedido | null> {
       .leftJoin(usuarios, eq(pedidoHistorial.usuarioId, usuarios.id))
       .where(eq(pedidoHistorial.pedidoId, fila.pedido.id))
       .orderBy(asc(pedidoHistorial.creadoEn)),
+    db
+      .select({ descuentoPct: fidelidadPremios.descuentoPct })
+      .from(fidelidadPremios)
+      .where(eq(fidelidadPremios.pedidoId, fila.pedido.id))
+      .limit(1),
   ]);
+  const lineaPremiada = lineas.find(({ linea }) => Number(linea.descuentoUsd) > 0)?.linea;
+  const subtotalUsd = Math.round(lineas.reduce((s, { linea }) => s + Number(linea.precioUsd) * linea.cantidad, 0) * 100) / 100;
 
   return {
     id: fila.pedido.id,
     numero: fila.pedido.numero,
     estado: fila.pedido.estado,
     totalUsd: Number(fila.pedido.totalUsd),
+    subtotalUsd,
+    // El % sale del premio; si el premio volvió a la tarjeta (cancelado) se deduce del importe.
+    premio: lineaPremiada
+      ? {
+          descuentoUsd: Number(lineaPremiada.descuentoUsd),
+          nombre: lineaPremiada.nombre,
+          descuentoPct: premios[0]?.descuentoPct ?? Math.round((Number(lineaPremiada.descuentoUsd) / Number(lineaPremiada.precioUsd)) * 100),
+        }
+      : null,
     creadoEn: fila.pedido.creadoEn,
     actualizadoEn: fila.pedido.actualizadoEn,
     cliente: fila.cliente,
@@ -231,6 +266,7 @@ async function cargarPedido(condicion: SQL): Promise<Pedido | null> {
       tamano: linea.tamano,
       precioUsd: Number(linea.precioUsd),
       cantidad: linea.cantidad,
+      descuentoUsd: Number(linea.descuentoUsd),
       enCatalogo: existe !== null,
     })),
     historial: historial.map((h) => ({ estado: h.estado, creadoEn: h.creadoEn, autor: h.autor })),
@@ -339,6 +375,10 @@ export async function cambiarEstadoPedido(numero: number, hacia: EstadoPedido, a
 
     await tx.update(pedidos).set({ estado: hacia, actualizadoEn: new Date() }).where(eq(pedidos.id, pedido.id));
     await tx.insert(pedidoHistorial).values({ pedidoId: pedido.id, estado: hacia, usuarioId: adminId });
+
+    // Tarjeta Peache: sellos al entregar (venta cobrada); el premio vuelve si se cancela.
+    if (hacia === "entregado") await alEntregarPedido(tx, pedido);
+    if (hacia === "cancelado") await alCancelarPedido(tx, pedido.id);
   });
 }
 

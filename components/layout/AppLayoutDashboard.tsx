@@ -99,6 +99,18 @@ const ENLACES: EnlacePanel[] = [
     ),
   },
   {
+    href: "/dashboard/fidelidad",
+    etiqueta: "Fidelidad",
+    icono: (
+      <svg viewBox="0 0 24 24" {...trazo}>
+        <rect x="3" y="6" width="18" height="12" />
+        <circle cx="8" cy="12" r="1.6" />
+        <circle cx="12" cy="12" r="1.6" />
+        <path d="M15.5 12h3" />
+      </svg>
+    ),
+  },
+  {
     href: "/dashboard/clientes",
     etiqueta: "Clientes",
     icono: (

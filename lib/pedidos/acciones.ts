@@ -19,7 +19,8 @@ import {
   marcarTodasLeidas,
   productosActuales,
 } from "./repositorio";
-import { normalizarLineas, revisarCarrito, type LineaCarrito, type ValeRevisado } from "./revision";
+import { premioDisponible } from "@/lib/fidelidad/repositorio";
+import { aplicarPremio, normalizarLineas, revisarCarrito, type LineaCarrito, type ValeRevisado } from "./revision";
 
 /* ------------------------------------------------------------------ cliente */
 
@@ -40,18 +41,26 @@ export interface RespuestaRevision {
   vale: ValeRevisado;
   /** La tienda tiene número de WhatsApp: se puede confirmar. */
   tiendaLista: boolean;
+  /** El cliente tiene un premio de la Tarjeta Peache listo (lo use o no en este pedido). */
+  premio: { descuentoPct: number; topeUsd: number | null } | null;
 }
 
 /** Revisión del carrito contra el catálogo actual (HU-31). */
-export async function revisarPedido(lineasCrudas: unknown): Promise<RespuestaRevision> {
+export async function revisarPedido(lineasCrudas: unknown, usarPremio = true): Promise<RespuestaRevision> {
   const usuario = await obtenerSesionActual();
   if (!usuario) redirect("/login?next=/pedido");
   const lineas = leerLineas(lineasCrudas);
-  const [actuales, whatsapp] = await Promise.all([
+  const [actuales, whatsapp, premio] = await Promise.all([
     productosActuales(lineas.map((l) => l.slug)),
     obtenerWhatsappTienda(),
+    premioDisponible(usuario.id),
   ]);
-  return { vale: revisarCarrito(lineas, actuales), tiendaLista: Boolean(whatsapp) };
+  const vale = aplicarPremio(revisarCarrito(lineas, actuales), usarPremio ? premio : null);
+  return {
+    vale,
+    tiendaLista: Boolean(whatsapp),
+    premio: premio ? { descuentoPct: premio.descuentoPct, topeUsd: premio.topeUsd } : null,
+  };
 }
 
 export interface EstadoConfirmacion {
@@ -92,7 +101,9 @@ export async function confirmarPedido(
 
   let numero: number;
   try {
-    ({ numero } = await crearPedido({ usuarioId: usuario.id, lineas, clave }));
+    const usarPremio = formData.get("usarPremio") === "1";
+    const descuentoVisto = Number(formData.get("descuentoVisto") ?? 0) || 0;
+    ({ numero } = await crearPedido({ usuarioId: usuario.id, lineas, clave, usarPremio, descuentoVisto }));
   } catch (error) {
     if (error instanceof ErrorPedido) return { error: MENSAJES[error.codigo], vale: error.vale };
     console.error("[pedidos] confirmarPedido", error);

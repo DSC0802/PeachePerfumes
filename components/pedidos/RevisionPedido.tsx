@@ -55,6 +55,22 @@ function Vale({ vale }: { vale: ValeRevisado }) {
           </li>
         ))}
       </ul>
+      {vale.premio ? (
+        <div className={styles.premio}>
+          <p className={styles.premioTexto}>
+            <span className={styles.premioTitulo}>Tarjeta Peache</span>
+            <span className={styles.secundario}>
+              {vale.premio.descuentoPct} % en {vale.premio.nombre}, el de menor precio
+              {vale.premio.conTope ? " (con tope)" : ""}.
+            </span>
+          </p>
+          <span className={styles.premioImporte}>
+            <span aria-hidden="true">−</span>
+            <span className={styles.oculto}>Descuento de </span>
+            <Precio valor={vale.premio.descuentoUsd} variante="tarjeta" />
+          </span>
+        </div>
+      ) : null}
       <div className={styles.total}>
         <span>Total</span>
         <Precio valor={vale.totalUsd} variante="ficha" className={styles.totalCifra} />
@@ -77,6 +93,8 @@ export default function RevisionPedido() {
     [items],
   );
   const [revision, setRevision] = useState<RespuestaRevision | null>(null);
+  // Tarjeta Peache: el premio se aplica solo; el cliente puede guardarlo para otra compra.
+  const [usarPremio, setUsarPremio] = useState(true);
   const [fallo, setFallo] = useState(false);
   // Una clave por intento de compra: repetir el envío no duplica el pedido.
   const [clave] = useState(() => crypto.randomUUID());
@@ -86,15 +104,15 @@ export default function RevisionPedido() {
   useEffect(() => {
     if (lineas.length === 0) return;
     let vigente = true;
-    revisarPedido(lineas)
+    revisarPedido(lineas, usarPremio)
       .then((r) => vigente && setRevision(r))
       .catch(() => vigente && setFallo(true));
     return () => {
       vigente = false;
     };
-    // Se revisa de nuevo sólo si cambia el contenido del carrito.
+    // Se revisa de nuevo sólo si cambia el contenido del carrito o el uso del premio.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [clavesCarrito]);
+  }, [clavesCarrito, usarPremio]);
 
   if (!montado) {
     return (
@@ -155,6 +173,17 @@ export default function RevisionPedido() {
 
       <Vale vale={vale} />
 
+      {revision.premio ? (
+        <p className={styles.notaPremio}>
+          {usarPremio
+            ? "Tu premio de la Tarjeta Peache ya está restado del total."
+            : `Tienes un premio del ${revision.premio.descuentoPct} % guardado para otra compra.`}{" "}
+          <button type="button" className={styles.enlacePremio} onClick={() => setUsarPremio(!usarPremio)}>
+            {usarPremio ? "Guardarlo para otra compra" : "Usarlo en este pedido"}
+          </button>
+        </p>
+      ) : null}
+
       <p className={styles.nota}>
         Pagas en efectivo al recibirlo. La entrega, su costo si lo hay y la moneda de pago se acuerdan por
         WhatsApp.
@@ -181,6 +210,8 @@ export default function RevisionPedido() {
         >
           <input type="hidden" name="clave" value={clave} />
           <input type="hidden" name="lineas" value={JSON.stringify(incluidas)} />
+          <input type="hidden" name="usarPremio" value={usarPremio ? "1" : "0"} />
+          <input type="hidden" name="descuentoVisto" value={(vale.premio?.descuentoUsd ?? 0).toFixed(2)} />
           <Boton
             type="submit"
             tamano="lg"
