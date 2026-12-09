@@ -31,6 +31,14 @@
   font-weight: var(--font-weight-medium);
 }
 
+/* Enlace suelto: área táctil de 44px sin mover el texto. */
+.enlace a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  margin-block: calc((1lh - var(--touch-target)) / 2);
+}
+
 /* Sin ventas todavía: una línea dentro de la retícula de filetes, sin icono. */
 .sinVentas {
   display: grid;

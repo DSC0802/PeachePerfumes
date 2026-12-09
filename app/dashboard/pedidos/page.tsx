@@ -91,7 +91,7 @@ export default async function PaginaPedidosAdmin({
           </p>
         ) : (
           <div className={panel.tablaContenedor}>
-            <table className={panel.tabla}>
+            <table className={`${panel.tabla} ${panel.tablaPedidos}`}>
               <thead>
                 <tr>
                   <th scope="col">Pedido</th>
