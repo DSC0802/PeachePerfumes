@@ -34,35 +34,70 @@
   font-weight: var(--font-weight-medium);
 }
 
-/* ---- Vertical: series temporales ---- */
+/* ---- Vertical: series temporales ----
+   Móvil primero: el contenedor (no la ventana) decide cuánto se rotula, porque
+   el mismo gráfico vive a todo el ancho o en media rejilla. */
+.vertical {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.pico {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pico strong {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
 .columnas {
   display: flex;
   align-items: stretch;
-  gap: var(--space-2);
-  height: 12rem;
+  gap: var(--space-1);
+  height: 11rem;
+  min-width: 0;
+}
+
+/* 15+ columnas (p. ej. 30 días): el hueco baja a 2px para que la barra no
+   desaparezca en 300px de ancho. */
+.columnas[data-densa] {
+  gap: 2px;
 }
 
 .columna {
-  flex: 1;
+  flex: 1 1 0;
   display: grid;
   grid-template-rows: auto 1fr auto;
+  /* minmax(0,1fr): sin esto la pista mide lo que la etiqueta más ancha
+     («09/12») y 30 columnas desbordan la pantalla. */
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: var(--space-1);
   min-width: 0;
 }
 
+/* Importe sobre cada barra: oculto por defecto (no cabe); ver @container. */
 .columna__valor {
-  min-height: 1.2em;
+  display: none;
   font-size: var(--font-size-xs);
   font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
+  white-space: nowrap;
 }
 
 .columna__pista {
+  grid-row: 2;
   display: flex;
   align-items: flex-end;
   width: 100%;
   max-width: 2.5rem;
+  min-height: 0;
   border-bottom: var(--rule-width) solid var(--color-rule);
 }
 
@@ -71,8 +106,66 @@
   background-color: var(--color-text);
 }
 
+/* Etiqueta del eje: no ensancha su columna (desborda centrada sobre los
+   vecinos, que van ocultos); sólo se pintan las marcadas. */
 .columna__etiqueta {
+  grid-row: 3;
+  position: relative;
+  width: 100%;
+  height: 1.4em;
   font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
   white-space: nowrap;
+  visibility: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.columna__etiqueta[data-marca-compacta] {
+  visibility: visible;
+}
+
+/* Primera y última marca se alinean al borde para no salirse de la tarjeta. */
+.columna:first-child .columna__etiqueta {
+  justify-content: flex-start;
+}
+
+.columna:last-child .columna__etiqueta {
+  justify-content: flex-end;
+}
+
+/* Tres densidades de eje según el ancho del contenedor (ver `caben`). */
+@container (min-width: 32rem) {
+  .columna__etiqueta:not([data-marca]) {
+    visibility: hidden;
+  }
+
+  .columna__etiqueta[data-marca] {
+    visibility: visible;
+  }
+}
+
+@container (min-width: 60rem) {
+  .columna__etiqueta:not([data-marca-amplia]) {
+    visibility: hidden;
+  }
+
+  .columna__etiqueta[data-marca-amplia] {
+    visibility: visible;
+  }
+}
+
+/* Importe sobre cada barra: siempre si caben en un móvil (cifras cortas);
+   si no, sólo en contenedores anchos. */
+.columnas[data-valores="siempre"] .columna__valor {
+  display: block;
+  min-height: 1.2em;
+}
+
+@container (min-width: 40rem) {
+  .columnas[data-valores="ancho"] .columna__valor {
+    display: block;
+    min-height: 1.2em;
+  }
 }
