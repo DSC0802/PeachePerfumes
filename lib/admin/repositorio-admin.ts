@@ -30,6 +30,7 @@ function aProductoAdmin(fila: FilaProducto): ProductoAdmin {
     tamano: fila.tamano,
     tamanoMl: fila.tamanoMl,
     precioUsd: Number(fila.precioUsd), // numeric llega como string
+    costoUsd: fila.costoUsd === null ? null : Number(fila.costoUsd),
     descripcion: fila.descripcion,
     notasSalida: [...fila.notasSalida],
     notasCorazon: [...fila.notasCorazon],
@@ -57,6 +58,7 @@ function aColumnas(entrada: EntradaProducto) {
     tamano: `${entrada.tamanoMl} ml`,
     tamanoMl: entrada.tamanoMl,
     precioUsd: entrada.precioUsd.toFixed(2),
+    costoUsd: entrada.costoUsd === null ? null : entrada.costoUsd.toFixed(2),
     descripcion: entrada.descripcion,
     notasSalida: entrada.notasSalida,
     notasCorazon: entrada.notasCorazon,

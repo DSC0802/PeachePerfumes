@@ -68,6 +68,9 @@ export const productos = pgTable(
     tamanoMl: integer("tamano_ml").notNull(),
     // numeric(10,2): pg lo entrega como string — Number() en el mapeo.
     precioUsd: numeric("precio_usd", { precision: 10, scale: 2 }).notNull(),
+    // Ganancias: lo que le cuesta a la tienda cada unidad. Sólo panel admin;
+    // null = aún sin registrar (no cuenta en el margen).
+    costoUsd: numeric("costo_usd", { precision: 10, scale: 2 }),
     descripcion: text("descripcion").notNull(),
     notasSalida: text("notas_salida").array().notNull(),
     notasCorazon: text("notas_corazon").array().notNull(),
@@ -237,6 +240,8 @@ export const pedidoLineas = pgTable(
     marca: text("marca").notNull(),
     tamano: text("tamano").notNull(),
     precioUsd: numeric("precio_usd", { precision: 10, scale: 2 }).notNull(),
+    // Instantánea del costo unitario al pedir (Ganancias). null = sin costo registrado entonces.
+    costoUsd: numeric("costo_usd", { precision: 10, scale: 2 }),
     cantidad: integer("cantidad").notNull(),
   },
   (tabla) => [

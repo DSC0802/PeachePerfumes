@@ -62,6 +62,7 @@ describe.skipIf(!disponible)("repositorio admin (PostgreSQL)", () => {
       nombre: "Perfume de integración",
       tamanoMl: 30,
       precioUsd: 19.99,
+      costoUsd: 12.5,
       descripcion: "Creado por la suite de integración.",
       notasSalida: ["lima"],
       notasCorazon: [],
@@ -79,6 +80,7 @@ describe.skipIf(!disponible)("repositorio admin (PostgreSQL)", () => {
     expect(creado.oculto).toBe(true);
     expect(creado.tamano).toBe("30 ml");
     expect(creado.precioUsd).toBe(19.99);
+    expect(creado.costoUsd).toBe(12.5);
     expect(await slugEnUso(SLUG)).toBe(true);
     expect(await slugEnUso(SLUG, creado.id)).toBe(false);
 
@@ -89,6 +91,9 @@ describe.skipIf(!disponible)("repositorio admin (PostgreSQL)", () => {
 
     const editado = await actualizarProducto(creado.id, { ...entrada, precioUsd: 25, stock: 0 });
     expect(editado?.precioUsd).toBe(25);
+    expect(editado?.costoUsd).toBe(12.5);
+    const sinCosto = await actualizarProducto(creado.id, { ...entrada, costoUsd: null });
+    expect(sinCosto?.costoUsd).toBeNull();
     expect(editado?.stock).toBe(0);
     expect(editado?.oculto).toBe(true);
     expect(editado!.actualizadoEn.getTime()).toBeGreaterThan(creado.actualizadoEn.getTime() - 1);

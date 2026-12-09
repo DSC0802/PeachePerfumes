@@ -183,8 +183,8 @@ export default function FormularioProducto({
       </fieldset>
 
       <fieldset className={styles.grupo}>
-        <legend>Precio, tamaño y stock</legend>
-        <div className={styles.columnas3}>
+        <legend>Precio, costo, tamaño y stock</legend>
+        <div className={styles.columnas}>
           <CampoTexto
             id="precioUsd"
             name="precioUsd"
@@ -193,6 +193,15 @@ export default function FormularioProducto({
             required
             defaultValue={inicial("precioUsd", producto?.precioUsd.toFixed(2))}
             error={error("precioUsd")}
+          />
+          <CampoTexto
+            id="costoUsd"
+            name="costoUsd"
+            etiqueta="Costo por unidad (USD)"
+            inputMode="decimal"
+            ayuda="Lo que te cuesta a ti. Opcional; sólo lo ves tú y sirve para calcular las ganancias."
+            defaultValue={inicial("costoUsd", producto?.costoUsd?.toFixed(2), "")}
+            error={error("costoUsd")}
           />
           <CampoTexto
             id="tamanoMl"

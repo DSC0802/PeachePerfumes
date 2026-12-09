@@ -30,6 +30,8 @@ export interface ProductoAdmin {
   tamano: string;
   tamanoMl: number;
   precioUsd: number;
+  /** Costo unitario para Ganancias; null = sin registrar. */
+  costoUsd: number | null;
   descripcion: string;
   notasSalida: string[];
   notasCorazon: string[];
@@ -54,6 +56,8 @@ export interface EntradaProducto {
   nombre: string;
   tamanoMl: number;
   precioUsd: number;
+  /** Opcional: vacío = sin costo registrado. */
+  costoUsd: number | null;
   descripcion: string;
   notasSalida: string[];
   notasCorazon: string[];

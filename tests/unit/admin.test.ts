@@ -46,6 +46,19 @@ describe("validarProducto", () => {
     expect(r.datos.destacado).toBe(false);
   });
 
+  it("costo opcional: vacío = null, coma decimal y 0 válidos, formato erróneo da error", () => {
+    const vacio = validarProducto(CAMPOS_OK, ["unisex"]);
+    expect(vacio.ok && vacio.datos.costoUsd).toBeNull();
+    const coma = validarProducto({ ...CAMPOS_OK, costoUsd: "25,5" }, ["unisex"]);
+    expect(coma.ok && coma.datos.costoUsd).toBe(25.5);
+    const cero = validarProducto({ ...CAMPOS_OK, costoUsd: "0" }, ["unisex"]);
+    expect(cero.ok && cero.datos.costoUsd).toBe(0);
+    for (const malo of ["-3", "abc", "1.999"]) {
+      const r = validarProducto({ ...CAMPOS_OK, costoUsd: malo }, ["unisex"]);
+      expect(!r.ok && r.errores.costoUsd).toBeTruthy();
+    }
+  });
+
   it("acepta coma decimal en el precio", () => {
     const r = validarProducto({ ...CAMPOS_OK, precioUsd: "49,5" }, ["unisex"]);
     expect(r.ok && r.datos.precioUsd).toBe(49.5);
@@ -142,6 +155,7 @@ function producto(parcial: Partial<ProductoAdmin>): ProductoAdmin {
     tamano: "50 ml",
     tamanoMl: 50,
     precioUsd: 10,
+    costoUsd: null,
     descripcion: "",
     notasSalida: [],
     notasCorazon: [],

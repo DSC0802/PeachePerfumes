@@ -38,6 +38,8 @@
 .columnas3 {
   display: grid;
   gap: var(--space-4);
+  /* Un campo con ayuda debajo no debe estirar a su vecino de fila. */
+  align-items: start;
 }
 
 @media (min-width: 640px) {

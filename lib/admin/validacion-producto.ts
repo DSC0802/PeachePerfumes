@@ -67,6 +67,18 @@ export function validarProducto(
     errores.precioUsd = "El precio es demasiado alto.";
   }
 
+  // Costo opcional (Ganancias): vacío = sin registrar; 0 vale (p. ej. regalos).
+  const costoTexto = texto("costoUsd").replace(",", ".");
+  let costoUsd: number | null = null;
+  if (costoTexto) {
+    costoUsd = Number(costoTexto);
+    if (!/^\d+(\.\d{1,2})?$/.test(costoTexto) || !Number.isFinite(costoUsd)) {
+      errores.costoUsd = "Indica el costo con máximo 2 decimales (p. ej. 25.50), o déjalo vacío.";
+    } else if (costoUsd >= 100_000_000) {
+      errores.costoUsd = "El costo es demasiado alto.";
+    }
+  }
+
   const tamanoTexto = texto("tamanoMl");
   const tamanoMl = Number(tamanoTexto);
   if (!/^\d+$/.test(tamanoTexto) || tamanoMl < 1 || tamanoMl > 5000) {
@@ -114,6 +126,7 @@ export function validarProducto(
       nombre,
       tamanoMl,
       precioUsd,
+      costoUsd,
       descripcion,
       notasSalida,
       notasCorazon,
