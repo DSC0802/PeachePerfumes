@@ -135,7 +135,7 @@
   justify-content: flex-end;
 }
 
-/* Tres densidades de eje según el ancho del contenedor: ≤4, ≤7 y ≤15 fechas. */
+/* Tres densidades de eje según el ancho del contenedor (ver `caben`). */
 @container (min-width: 32rem) {
   .columna__etiqueta:not([data-marca]) {
     visibility: hidden;
@@ -156,9 +156,15 @@
   }
 }
 
-/* Pantalla ancha y pocas columnas: vuelve el importe sobre cada barra. */
+/* Importe sobre cada barra: siempre si caben en un móvil (cifras cortas);
+   si no, sólo en contenedores anchos. */
+.columnas[data-valores="siempre"] .columna__valor {
+  display: block;
+  min-height: 1.2em;
+}
+
 @container (min-width: 40rem) {
-  .columnas[data-valores] .columna__valor {
+  .columnas[data-valores="ancho"] .columna__valor {
     display: block;
     min-height: 1.2em;
   }

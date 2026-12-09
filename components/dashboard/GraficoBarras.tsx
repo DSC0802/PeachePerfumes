@@ -20,16 +20,20 @@ const numero = { format: (v: number) => formatearNumero(v, Number.isInteger(v) ?
 
 /**
  * Índices de las etiquetas del eje X que se muestran: como mucho `maximo`,
- * repartidas a paso fijo desde la primera. La última sólo entra si no queda
- * pegada a la anterior (evita que «01/12» y «02/12» se monten en un móvil).
+ * repartidas a paso fijo desde la primera, y siempre la última.
  */
 export function marcasEje(total: number, maximo: number): Set<number> {
   if (total <= maximo) return new Set(Array.from({ length: total }, (_, i) => i));
   const paso = Math.ceil((total - 1) / (maximo - 1));
   const marcas = new Set<number>();
   for (let i = 0; i < total; i += paso) marcas.add(i);
+  // La última fecha siempre se ve: sustituye a la marca anterior para no
+  // quedar pegada a ella («05/12 09/12» montados en un móvil).
   const ultima = total - 1;
-  if (!marcas.has(ultima) && ultima % paso >= paso / 2) marcas.add(ultima);
+  if (!marcas.has(ultima)) {
+    marcas.delete(ultima - (ultima % paso));
+    marcas.add(ultima);
+  }
   return marcas;
 }
 
@@ -96,11 +100,23 @@ export default function GraficoBarras({
   );
 }
 
+/** Anchos de referencia (px) del contenedor en cada tramo del CSS. */
+const MOVIL = 320;
+const MEDIO = 512;
+const ANCHO = 960;
+const VALORES = 640;
+
+/** Rótulos de `caracteres` (texto xs, ~6,5px por carácter + 4px de aire) que caben en `ancho` px. */
+export function caben(ancho: number, caracteres: number): number {
+  return Math.max(2, Math.floor(ancho / (caracteres * 6.5 + 4)));
+}
+
 /**
  * Columnas para series temporales. En un móvil caben 30 columnas pero no 30
  * importes ni 30 fechas: se rotulan sólo el pico (en una línea sobre el gráfico,
- * siempre dentro de la tarjeta) y 4, 7 o 15 fechas del eje según el ancho; en pantallas anchas
- * con pocas columnas vuelve el importe sobre cada barra. El detalle completo va
+ * siempre dentro de la tarjeta) y las fechas del eje que quepan según su
+ * longitud y el ancho; el importe sobre cada barra
+ * sólo aparece cuando caben todos (p. ej. 8 semanas con «4»). El detalle completo va
  * en `title` (hover en escritorio) y en la tabla accesible.
  */
 function GraficoColumnas({
@@ -113,20 +129,29 @@ function GraficoColumnas({
   altura: (valor: number) => number;
 }) {
   const pico = serie.reduce((max, s, i) => (s.valor > serie[max].valor ? i : max), 0);
-  const marcas = marcasEje(serie.length, 7);
-  const marcasCompactas = marcasEje(serie.length, 4);
-  const marcasAmplias = marcasEje(serie.length, 15);
-  const valoresPorBarra = serie.length <= 10;
+  // Cuántos rótulos caben según su longitud real: «19/10» deja 8 fechas en un
+  // móvil; «Sem. 01/12» o 30 días, menos. Anchos de referencia del contenedor:
+  // móvil (~320px), medio (≥32rem) y ancho (≥60rem); ver el CSS.
+  const largoEtiqueta = Math.max(...serie.map((s) => s.etiqueta.length));
+  const marcas = marcasEje(serie.length, caben(MEDIO, largoEtiqueta));
+  const marcasCompactas = marcasEje(serie.length, caben(MOVIL, largoEtiqueta));
+  const marcasAmplias = marcasEje(serie.length, caben(ANCHO, largoEtiqueta));
+  // Importe sobre cada barra sólo si todos caben sin montarse.
+  const largoValor = Math.max(...serie.map((s) => (s.valor > 0 ? formato(s.valor).length : 0)));
+  const valores =
+    serie.length <= caben(MOVIL, largoValor) ? "siempre" : serie.length <= caben(VALORES, largoValor) ? "ancho" : undefined;
 
   return (
     <div className={styles.vertical} aria-hidden="true">
-      <p className={styles.pico}>
-        Pico: <strong>{formato(serie[pico].valor)}</strong> · {serie[pico].etiqueta}
-      </p>
+      {valores === "siempre" ? null : (
+        <p className={styles.pico}>
+          Pico: <strong>{formato(serie[pico].valor)}</strong> · {serie[pico].etiqueta}
+        </p>
+      )}
       <div
         className={styles.columnas}
         data-densa={serie.length > 14 ? "" : undefined}
-        data-valores={valoresPorBarra ? "" : undefined}
+        data-valores={valores}
       >
         {serie.map((s, i) => (
           <div key={s.etiqueta} className={styles.columna} title={`${s.etiqueta}: ${formato(s.valor)}`}>
