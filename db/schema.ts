@@ -2,6 +2,8 @@ import { sql } from "drizzle-orm";
 import {
   boolean,
   check,
+  customType,
+  date,
   index,
   integer,
   numeric,
@@ -123,6 +125,16 @@ export const usuarios = pgTable(
     passwordHash: text("password_hash").notNull(),
     nombre: text("nombre"), // perfil (HU-15), editable
     telefono: text("telefono"), // WhatsApp (HU-15), editable
+    // Perfil ampliado (rama perfil-cliente): todo opcional.
+    fechaNacimiento: date("fecha_nacimiento", { mode: "string" }),
+    provincia: text("provincia"),
+    municipio: text("municipio"),
+    direccion: text("direccion"),
+    referenciasEntrega: text("referencias_entrega"),
+    familiasFavoritas: text("familias_favoritas")
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
     rol: rolUsuario("rol").notNull().default("cliente"),
     creadoEn: timestamp("creado_en", { withTimezone: true })
       .notNull()
@@ -137,6 +149,28 @@ export const usuarios = pgTable(
     index("usuarios_email_idx").on(tabla.email),
   ],
 );
+
+/** bytea ↔ Buffer (node-postgres ya entrega Buffer). */
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({
+  dataType() {
+    return "bytea";
+  },
+});
+
+/**
+ * Foto de perfil del cliente. Tabla aparte para que la sesión (que lee
+ * `usuarios` en cada petición) no arrastre los bytes de la imagen.
+ */
+export const avataresUsuario = pgTable("avatares_usuario", {
+  usuarioId: uuid("usuario_id")
+    .primaryKey()
+    .references(() => usuarios.id, { onDelete: "cascade" }),
+  datos: bytea("datos").notNull(),
+  tipo: text("tipo").notNull(),
+  actualizadoEn: timestamp("actualizado_en", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
 
 /** Sesiones activas (spec F3-B §4: expira_en fija a +30 días, sin sliding). */
 export const sesiones = pgTable(

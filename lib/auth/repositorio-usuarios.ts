@@ -3,7 +3,20 @@ import { usuarios as tablaUsuarios } from "../../db/schema";
 import { obtenerBase } from "./base";
 import type { CredencialUsuario, Usuario } from "./tipos";
 
-type FilaUsuario = typeof tablaUsuarios.$inferSelect;
+/** Columnas que lee la identidad (las del perfil ampliado van en lib/perfil). */
+const COLUMNAS = {
+  id: tablaUsuarios.id,
+  email: tablaUsuarios.email,
+  nombre: tablaUsuarios.nombre,
+  telefono: tablaUsuarios.telefono,
+  rol: tablaUsuarios.rol,
+  passwordHash: tablaUsuarios.passwordHash,
+};
+
+type FilaUsuario = Pick<
+  typeof tablaUsuarios.$inferSelect,
+  "id" | "email" | "nombre" | "telefono" | "rol" | "passwordHash"
+>;
 
 /** Fila → dominio. `passwordHash` queda fuera de `Usuario` (spec §11). */
 function aUsuario(fila: FilaUsuario): Usuario {
@@ -49,7 +62,7 @@ export async function crearUsuario(datos: {
         telefono: datos.telefono ?? null,
         // el rol toma su default: 'cliente' (spec §5: nunca auto-promoción)
       })
-      .returning()
+      .returning(COLUMNAS)
       .onConflictDoNothing();
     // onConflictDoNothing: si hay conflicto, devuelve [].then([]) → filas = []
     const fila = filas[0];
@@ -68,7 +81,7 @@ export async function buscarCredencialPorEmail(
 ): Promise<CredencialUsuario | null> {
   const db = obtenerBase();
   const [fila] = await db
-    .select()
+    .select(COLUMNAS)
     .from(tablaUsuarios)
     .where(eq(tablaUsuarios.email, emailNormalizado))
     .limit(1);
@@ -81,7 +94,7 @@ export async function buscarCredencialPorEmail(
 export async function buscarUsuarioPorId(id: string): Promise<Usuario | null> {
   const db = obtenerBase();
   const [fila] = await db
-    .select()
+    .select(COLUMNAS)
     .from(tablaUsuarios)
     .where(eq(tablaUsuarios.id, id))
     .limit(1);
@@ -104,6 +117,6 @@ export async function actualizarPerfilUsuario(
       actualizadoEn: new Date(),
     })
     .where(eq(tablaUsuarios.id, id))
-    .returning();
+    .returning(COLUMNAS);
   return fila ? aUsuario(fila) : null;
 }

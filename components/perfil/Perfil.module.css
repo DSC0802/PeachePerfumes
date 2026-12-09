@@ -1,0 +1,426 @@
+/* Mi perfil — «ficha del cliente» de la revista.
+   Columna izquierda: el retrato (único objeto circular de la página, como el
+   avatar del panel), nombre en Bodoni y datos en versalitas. Columna derecha:
+   secciones abiertas por filete de tinta de 2 px. Sin cajas ni sombras. */
+
+.perfil {
+  display: grid;
+  gap: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .perfil {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .ficha {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
+  }
+}
+
+/* ------------------------------ Ficha ------------------------------ */
+
+.ficha {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+
+.foto {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.retrato {
+  display: grid;
+  place-items: center;
+  inline-size: 9rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: var(--color-photo);
+  /* Filete de tinta a 4 px del borde: el retrato «enmarcado» de revista. */
+  outline: var(--rule-width) solid var(--color-rule);
+  outline-offset: 4px;
+  margin: 5px; /* deja sitio al filete exterior */
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.retrato[aria-busy="true"] {
+  opacity: 0.55;
+}
+
+.retrato img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.iniciales {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+  color: var(--color-text);
+}
+
+@media (min-width: 1024px) {
+  .retrato {
+    inline-size: 12rem;
+  }
+
+  .iniciales {
+    font-size: 4.5rem;
+  }
+}
+
+.fotoAcciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+.fotoAyuda {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-label);
+  color: var(--color-text-muted);
+}
+
+.identidad {
+  display: grid;
+  gap: var(--space-1);
+  padding-block-start: var(--space-4);
+  border-block-start: var(--rule-width) solid var(--color-rule);
+}
+
+.nombre {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-h3);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: var(--letter-spacing-tight);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.email {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.datosFicha {
+  display: grid;
+  margin: 0;
+}
+
+.datosFicha > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-block-start: var(--rule-width) solid var(--color-border);
+}
+
+.datosFicha > div:last-child {
+  border-block-end: var(--rule-width) solid var(--color-border);
+}
+
+.datosFicha dt {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.datosFicha dd {
+  margin: 0;
+  text-align: end;
+  font-size: var(--font-size-sm);
+}
+
+.datosFicha dd::first-letter {
+  text-transform: uppercase;
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  margin-block: calc((var(--touch-target) - 1.4em) / -2);
+  margin-inline-start: var(--space-2);
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+
+.enlace:hover {
+  color: var(--color-text);
+}
+
+.progreso {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Barra en tinta sobre línea base de 1 px, como las del panel. */
+.barra {
+  display: block;
+  block-size: 4px;
+  background: linear-gradient(var(--color-border), var(--color-border)) bottom / 100% 1px no-repeat;
+}
+
+.barra > span {
+  display: block;
+  block-size: 100%;
+  background-color: var(--color-rule);
+  transition: inline-size var(--duration-slow) var(--ease-out);
+}
+
+/* Índice de secciones: sólo en escritorio, como el menú del panel. */
+.indice {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .indice {
+    display: block;
+  }
+}
+
+.indice ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.indice a {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  border-block-end: var(--rule-width) solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.indice a:hover {
+  color: var(--color-text);
+}
+
+/* ----------------------------- Contenido ----------------------------- */
+
+.contenido {
+  display: grid;
+  gap: var(--space-9);
+  min-inline-size: 0;
+}
+
+.formulario {
+  display: grid;
+  gap: var(--space-9);
+}
+
+.seccion {
+  display: grid;
+  gap: var(--space-5);
+  padding-block-start: var(--space-4);
+  border-block-start: var(--rule-width-strong) solid var(--color-rule);
+  scroll-margin-block-start: calc(var(--header-height) + var(--space-5));
+}
+
+.seccionCabecera {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.seccionCabecera h2 {
+  font-size: var(--font-size-h2);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.seccionCabecera p {
+  max-inline-size: 48ch;
+  color: var(--color-text-muted);
+}
+
+.campos {
+  display: grid;
+  gap: var(--space-5) var(--space-4);
+  align-items: start;
+}
+
+@media (min-width: 640px) {
+  .campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ancho {
+    grid-column: 1 / -1;
+  }
+}
+
+.opcional {
+  font-weight: var(--font-weight-regular, 400);
+  color: var(--color-text-muted);
+}
+
+.selector {
+  appearance: none;
+  padding-inline-end: var(--space-8);
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    right 18px center,
+    right 13px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.area {
+  min-block-size: 6.5rem;
+  padding-block: var(--space-3);
+  resize: vertical;
+}
+
+/* Familias: chips de filtro con casilla real debajo. */
+.familias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--touch-target);
+  padding-inline: var(--space-4);
+  border: var(--border-width) solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Marca de verificación: el estado no depende sólo del relleno. */
+.chip span::before {
+  content: "+";
+  display: inline-block;
+  inline-size: 1ch;
+  margin-inline-end: var(--space-2);
+  font-weight: 400;
+}
+
+.chip:hover {
+  background-color: var(--color-surface-alt);
+}
+
+.chip:has(input:checked) {
+  border-color: var(--color-text);
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.chip:has(input:checked) span::before {
+  content: "✓";
+}
+
+.chip:has(input:focus-visible) {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+@media (pointer: coarse) {
+  .chip:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Guardar: fijo al pie en móvil para no tener que bajar al final. */
+.barraGuardar,
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.barraGuardar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-inline: calc(var(--container-padding) * -1);
+  padding: var(--space-3) var(--container-padding);
+  border-block-start: var(--rule-width) solid var(--color-rule);
+  background-color: var(--color-bg);
+}
+
+@media (min-width: 1024px) {
+  .barraGuardar {
+    position: static;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+.avisoOk {
+  color: var(--color-success);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.avisoError {
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retrato,
+  .barra > span,
+  .chip,
+  .indice a {
+    transition: none;
+  }
+
+  .chip:active {
+    transform: none;
+  }
+}
