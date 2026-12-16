@@ -19,6 +19,8 @@ export default defineConfig([
     // Herramientas de diseño del usuario (skills y artefactos de impeccable): no son código de la tienda.
     ".claude/**",
     ".impeccable/**",
+    // Proyecto de video (Remotion) con sus propias dependencias y configuración.
+    "video/**",
   ]),
 
   // Regla de arquitectura (docs/arquitectura.md §6): la UI sólo puede leer el
