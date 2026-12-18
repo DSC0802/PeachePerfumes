@@ -1,0 +1,49 @@
+/* Tarjeta Peache: casillas rectas, tinta sobre papel (DESIGN.md: una tinta, sin cajas con sombra). */
+.tarjeta {
+  display: grid;
+  grid-template-columns: repeat(min(var(--casillas), 6), minmax(0, 4.5rem));
+  gap: var(--space-2);
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border: var(--border-width) solid var(--color-border-strong);
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  color: var(--color-text);
+}
+
+.llena {
+  border-color: var(--color-rule);
+  background-color: var(--color-rule);
+  color: var(--color-bg);
+}
+
+.premio {
+  border: var(--rule-width-strong) solid var(--color-rule);
+  font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.0625rem);
+}
+
+.mini {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.miniCasilla {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: var(--border-width) solid var(--color-border-strong);
+}
+
+.miniCasilla.llena {
+  border-color: var(--color-rule);
+  background-color: var(--color-rule);
+}

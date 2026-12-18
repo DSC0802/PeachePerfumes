@@ -1,0 +1,286 @@
+/* Panel · Fidelidad (Tarjeta Peache). Edición sobria: filetes de tinta, sin cajas ni color por tono. */
+.formulario {
+  display: grid;
+  gap: var(--space-8);
+}
+
+@media (min-width: 900px) {
+  .formulario {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+}
+
+.reglas {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+
+.grupo {
+  margin: 0;
+  padding: 0 0 var(--space-5);
+  border: 0;
+  border-bottom: var(--rule-width) solid var(--color-border);
+  min-width: 0;
+}
+
+.leyenda,
+.etiqueta {
+  padding: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.ayuda {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.error {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}
+
+.interruptor {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding-bottom: var(--space-5);
+  border-bottom: var(--rule-width) solid var(--color-border);
+  cursor: pointer;
+}
+
+.interruptor input {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 2px 0 0;
+  accent-color: var(--color-rule);
+}
+
+.interruptorTitulo {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+}
+
+.contador {
+  display: inline-flex;
+  margin-top: var(--space-3);
+}
+
+.paso,
+.numero {
+  width: 44px;
+  height: 44px;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-h4);
+  text-align: center;
+}
+
+.paso {
+  cursor: pointer;
+}
+
+.paso:hover {
+  background: var(--color-surface-alt);
+}
+
+.numero {
+  width: 64px;
+  border-inline: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--color-border-strong);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--color-surface-alt);
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.chip:has(input:focus-visible) {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.chipActivo,
+.chipActivo:hover {
+  border-color: var(--color-rule);
+  background: var(--color-rule);
+  color: var(--color-bg);
+}
+
+.dosCampos {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  padding-bottom: var(--space-5);
+  border-bottom: var(--rule-width) solid var(--color-border);
+}
+
+.campoSelect {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+}
+
+.campoSelect select {
+  height: 44px;
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.acciones .ayuda {
+  margin: 0;
+}
+
+.vista {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.vistaTitulo {
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: var(--rule-width-strong) solid var(--color-rule);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+.vistaTitulo:not(:first-child) {
+  margin-top: var(--space-5);
+}
+
+.frase {
+  margin: 0;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-heading);
+}
+
+.cuentas {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.cuentas dt {
+  color: var(--color-text-muted);
+}
+
+.cuentas dd {
+  margin: 0;
+  text-align: end;
+}
+
+.cuentas .cuentaTotal {
+  padding-top: var(--space-2);
+  border-top: var(--rule-width) solid var(--color-rule);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Tabla de tarjetas: ajuste manual plegado bajo cada cliente. */
+.ajuste summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+
+.ajusteFormulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: flex-end;
+  padding-block: var(--space-3);
+}
+
+.ajusteFormulario label {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.ajusteFormulario input,
+.ajusteFormulario select {
+  height: 44px;
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--font-weight-regular);
+}
+
+.ajusteFormulario input[type="number"] {
+  width: 5rem;
+}
+
+.motivo {
+  flex: 1 1 14rem;
+}
+
+.motivo input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.progreso {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}

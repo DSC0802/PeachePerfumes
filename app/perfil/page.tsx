@@ -7,6 +7,7 @@ import FotoPerfil from "@/components/perfil/FotoPerfil";
 import FormularioDatos from "@/components/perfil/FormularioDatos";
 import FormularioContrasena from "@/components/perfil/FormularioContrasena";
 import styles from "@/components/perfil/Perfil.module.css";
+import TarjetaPerfil from "@/components/fidelidad/TarjetaPerfil";
 import { obtenerSesionActual } from "@/lib/auth/acceso";
 import { NOMBRE_COOKIE } from "@/lib/auth/constantes";
 import { camposCompletados, inicialesPerfil } from "@/lib/perfil/datos";
@@ -96,6 +97,7 @@ export default async function PaginaPerfil() {
         </aside>
 
         <div className={styles.contenido}>
+          <TarjetaPerfil usuarioId={perfil.id} />
           <FormularioDatos
             email={perfil.email}
             hoy={hoy}

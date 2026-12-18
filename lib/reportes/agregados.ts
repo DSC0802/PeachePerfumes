@@ -207,6 +207,8 @@ export interface LineaVendida {
   nombre: string;
   cantidad: number;
   precioUsd: number;
+  /** Descuento de la Tarjeta Peache en la línea. */
+  descuentoUsd?: number;
 }
 
 export interface MasVendido {
@@ -222,7 +224,7 @@ export function masVendidos(lineas: LineaVendida[], limite = 10): MasVendido[] {
   for (const l of lineas) {
     const actual = porSlug.get(l.slug) ?? { slug: l.slug, nombre: l.nombre, unidades: 0, totalUsd: 0 };
     actual.unidades += l.cantidad;
-    actual.totalUsd = centimos(actual.totalUsd + l.cantidad * l.precioUsd);
+    actual.totalUsd = centimos(actual.totalUsd + l.cantidad * l.precioUsd - (l.descuentoUsd ?? 0));
     porSlug.set(l.slug, actual);
   }
   return [...porSlug.values()]

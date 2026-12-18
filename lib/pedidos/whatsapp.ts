@@ -31,6 +31,8 @@ export interface DatosVale {
   cliente: string;
   lineas: { cantidad: number; nombre: string; tamano: string; precioUsd: number }[];
   totalUsd: number;
+  /** Premio de la Tarjeta Peache restado del total (null = ninguno). */
+  premio?: { descuentoPct: number; descuentoUsd: number; nombre: string } | null;
   /** Tasa vigente; null = sin CUP. */
   tasa: number | null;
   urlPedido: string;
@@ -63,6 +65,9 @@ export function textoVale(datos: DatosVale): string {
     "",
     `🧾 *Pedido ${formatearNumeroPedido(datos.numeroPedido)}*`,
     ...lineas,
+    ...(datos.premio
+      ? [`🎁 Tarjeta Peache: −${formatearImporte(datos.premio.descuentoUsd, "USD")} (${datos.premio.descuentoPct} % en ${datos.premio.nombre})`]
+      : []),
     "",
     total,
     "💵 Pago en efectivo al recibir",
