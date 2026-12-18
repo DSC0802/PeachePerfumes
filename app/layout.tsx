@@ -7,6 +7,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import PiePagina from "@/components/layout/PiePagina";
 import { CarritoProveedor } from "@/components/carrito/CarritoContexto";
+import ProveedorMovimiento from "@/components/movimiento/ProveedorMovimiento";
 import { MonedaProveedor } from "@/components/moneda/MonedaContexto";
 import { cookies } from "next/headers";
 import { leerPreferencia, NOMBRE_COOKIE_MONEDA } from "@/lib/moneda/conversion";
@@ -91,6 +92,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <body>
         <MonedaProveedor monedaInicial={monedaInicial} tasa={tasa}>
         <CarritoProveedor>
+        <ProveedorMovimiento>
           <a href="#contenido" className="saltar-al-contenido">
             Saltar al contenido
           </a>
@@ -99,6 +101,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             {children}
           </main>
           <PiePagina />
+        </ProveedorMovimiento>
         </CarritoProveedor>
         </MonedaProveedor>
       </body>

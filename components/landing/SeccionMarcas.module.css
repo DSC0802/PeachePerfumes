@@ -1,29 +1,13 @@
-/* «Por marcas»: cuadrícula de filas con filete, como el índice por familias
-   pero en columnas. Nombre en Bodoni, flecha a la derecha, sin cantidades. */
+/* Marcas (moderno, 2026-12-18): píldoras grandes con el número de perfumes. */
 
 .seccion {
-  padding-block: var(--space-9);
-  border-top: var(--rule-width-strong) solid var(--color-rule);
-}
-
-@media (min-width: 1024px) {
-  .seccion {
-    padding-block: var(--space-10);
-  }
+  padding-block: var(--section-gap);
 }
 
 .cabecera {
   display: grid;
   gap: var(--space-3);
-  padding-bottom: var(--space-6);
-}
-
-@media (min-width: 1024px) {
-  .cabecera {
-    grid-template-columns: auto minmax(0, 26rem);
-    justify-content: space-between;
-    align-items: end;
-  }
+  margin-bottom: var(--space-6);
 }
 
 .titulo {
@@ -31,78 +15,78 @@
 }
 
 .intro {
-  max-width: 44ch;
-  font-size: var(--font-size-sm);
+  max-width: 36rem;
   color: var(--color-text-muted);
 }
 
 .lista {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 var(--space-5);
-  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
   padding: 0;
   list-style: none;
-  border-top: var(--rule-width) solid var(--color-rule);
 }
 
-@media (min-width: 768px) {
-  .lista {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--space-6);
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 56px;
+  padding: 0 var(--space-3) 0 var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.nombre {
+  font-family: var(--font-display);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-semibold);
+  font-stretch: 90%;
+  letter-spacing: -0.02em;
+}
+
+.total {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-alt);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  transition: background-color var(--duration-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .enlace:hover {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    transform: translateY(-2px);
+  }
+
+  .enlace:hover .total {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
 }
 
 @media (min-width: 1024px) {
-  .lista {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .cabecera {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
   }
-}
-
-.enlace {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-height: var(--touch-target);
-  padding-block: var(--space-4);
-  border-bottom: var(--rule-width) solid var(--color-border);
-  color: var(--color-text);
-  text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-.nombre {
-  min-width: 0;
-  font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-size: var(--font-size-h4);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-tight);
-  letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
-}
-
-@media (min-width: 768px) {
-  .nombre {
-    font-size: var(--font-size-h3);
-  }
-}
-
-.flecha {
-  flex: none;
-  color: var(--color-text-subtle);
-  transition: transform var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
-}
-
-.enlace:hover .flecha,
-.enlace:focus-visible .flecha {
-  color: var(--color-text);
-  transform: translateX(4px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flecha {
-    transition: none;
+  .enlace:hover {
+    transform: none;
   }
 }

@@ -1,10 +1,12 @@
 import Link from "next/link";
 import Contenedor from "@/components/ui/Contenedor";
+import { ElementoEscalonado, ListaEscalonada } from "@/components/movimiento/Escalonado";
+import Revelar from "@/components/movimiento/Revelar";
 import styles from "./SeccionMarcas.module.css";
 
 /**
  * «Por marcas»: cuadrícula de las casas perfumistas del catálogo. Cada marca
- * enlaza al catálogo filtrado (`/catalogo?marca=<slug>`). Sin cantidades.
+ * enlaza al catálogo filtrado (`/catalogo?marca=<slug>`), con su número de perfumes.
  */
 
 export interface FilaMarca {
@@ -27,33 +29,25 @@ export default function SeccionMarcas({ marcas }: { marcas: FilaMarca[] }) {
   return (
     <section className={styles.seccion} aria-labelledby="marcas-titulo">
       <Contenedor ancho="ancho">
-        <div className={styles.cabecera}>
+        <Revelar className={styles.cabecera}>
           <h2 id="marcas-titulo" className={styles.titulo}>
             Por marcas
           </h2>
           <p className={styles.intro}>
             Las casas perfumistas de las que sale cada frasco de nuestro catálogo.
           </p>
-        </div>
+        </Revelar>
 
-        <ul className={styles.lista}>
+        <ListaEscalonada className={styles.lista}>
           {marcas.map((marca) => (
-            <li key={marca.slug}>
+            <ElementoEscalonado key={marca.slug}>
               <Link href={`/catalogo?marca=${marca.slug}`} className={styles.enlace}>
                 <span className={styles.nombre}>{titulo(marca.nombre)}</span>
-                <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" className={styles.flecha}>
-                  <path
-                    d="M4 10h11M11 5l5 5-5 5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.4"
-                    strokeLinecap="square"
-                  />
-                </svg>
+                <span className={`${styles.total} cifras`}>{marca.total}</span>
               </Link>
-            </li>
+            </ElementoEscalonado>
           ))}
-        </ul>
+        </ListaEscalonada>
       </Contenedor>
     </section>
   );

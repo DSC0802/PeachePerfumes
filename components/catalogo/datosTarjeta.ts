@@ -8,6 +8,7 @@ export function aDatosTarjeta(producto: Producto): DatosTarjeta {
     slug: producto.slug,
     nombre: producto.nombre,
     marca: producto.marca,
+    familia: producto.familia,
     meta: `${nombreFamilia(producto.familia)} · ${producto.tamano}`,
     precio: producto.precio,
     moneda: producto.moneda,

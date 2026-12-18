@@ -36,18 +36,16 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target);
-  padding-inline: var(--space-2);
+  padding-inline: var(--space-3);
   background: transparent;
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   color: var(--color-text-muted);
   font-family: var(--font-sans);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
-  text-decoration: underline;
-  text-decoration-color: transparent;
+  letter-spacing: 0;
+  text-decoration: none;
   text-decoration-thickness: var(--rule-width);
   text-underline-offset: 0.45em;
   white-space: nowrap;
@@ -61,7 +59,7 @@
 .enlace:hover,
 .enlace[aria-current="page"] {
   color: var(--color-text);
-  text-decoration-color: currentColor;
+  background-color: var(--color-surface-alt);
 }
 
 /* «Crear cuenta»: recuadro de tinta. El rosa queda para comprar. */
@@ -74,7 +72,6 @@
 .destacado:hover {
   background-color: var(--color-text);
   color: var(--color-bg);
-  text-decoration-color: transparent;
 }
 
 .cuenta--vertical .destacado {

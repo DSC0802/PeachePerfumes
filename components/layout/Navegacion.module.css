@@ -17,35 +17,34 @@
   gap: var(--space-2);
 }
 
-/* Revista: versalitas espaciadas; la página actual, subrayada en tinta. */
+/* Moderno: píldoras en minúsculas; la página actual, con fondo suave. */
 .enlace {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target);
-  padding-inline: var(--space-2);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
   color: var(--color-text-muted);
   font-family: var(--font-sans);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
-  text-decoration: underline;
-  text-decoration-color: transparent;
+  letter-spacing: 0;
+  text-decoration: none;
   text-decoration-thickness: var(--rule-width);
   text-underline-offset: 0.45em;
   transition:
     color var(--duration-fast) var(--ease-out),
-    text-decoration-color var(--duration-fast) var(--ease-out);
+    background-color var(--duration-fast) var(--ease-out);
 }
 
 .enlace:hover {
   color: var(--color-text);
-  text-decoration-color: currentColor;
+  background-color: var(--color-surface-alt);
 }
 
 .enlace[aria-current="page"] {
   color: var(--color-text);
-  text-decoration-color: currentColor;
+  background-color: var(--color-surface-alt);
 }
 
 /* En el menú lateral del móvil los enlaces son titulares de índice. */

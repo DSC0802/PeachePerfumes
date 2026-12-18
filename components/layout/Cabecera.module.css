@@ -1,20 +1,24 @@
 /* §5 de componentes.md — Cabecera persistente. Sólo tokens; la nav colapsa
    a botón de menú por debajo de 768px (identidad §8). */
 
-/* Revista (2026-11-07): barra fina sobre papel, filete negro debajo. */
+/* Moderno (2026-12-18): barra translúcida con desenfoque sobre el contenido. */
 .cabecera {
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  background-color: var(--color-bg);
+  background-color: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(16px);
+  backdrop-filter: saturate(1.6) blur(16px);
   border-bottom: var(--rule-width) solid var(--color-rule);
 }
 
+/* Móvil: el logotipo cede espacio (minmax(0, 1fr)) para que las acciones
+   nunca empujen el carrito fuera de la pantalla. */
 .interior {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-2);
   height: var(--header-height);
   max-width: var(--container-wide);
   margin-inline: auto;
@@ -29,10 +33,20 @@
   text-decoration: none;
   transition: opacity var(--duration-fast) var(--ease-in-out);
   width: auto;
-  max-width: 180px;
+  min-width: 0;
+  max-width: min(180px, 100%);
+  justify-self: start;
+}
+
+/* El logotipo encoge con su celda en vez de quedar tapado por las acciones. */
+.logo > span {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .logo img {
+  flex-shrink: 1;
+  min-width: 0;
   max-width: 100%;
   height: auto;
 }
@@ -54,8 +68,9 @@
 .acciones {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
   justify-self: end;
+  min-width: 0;
 }
 
 .menu {
@@ -67,7 +82,7 @@
   padding: 0;
   background-color: transparent;
   border: none;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   color: var(--color-text);
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-in-out);
@@ -92,7 +107,7 @@
   padding: 0;
   background-color: transparent;
   border: none;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   color: var(--color-text);
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-in-out);
@@ -116,9 +131,9 @@
   min-width: var(--space-4);
   height: var(--space-4);
   padding: 0 var(--space-1);
-  border-radius: var(--radius);
-  background-color: var(--color-text);
-  color: var(--color-bg);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-bold);
   font-variant-numeric: tabular-nums;
@@ -126,6 +141,15 @@
 }
 
 @media (min-width: 768px) {
+  .interior {
+    grid-template-columns: auto 1fr auto;
+    gap: var(--space-4);
+  }
+
+  .acciones {
+    gap: var(--space-2);
+  }
+
   .navEscritorio {
     display: block;
   }

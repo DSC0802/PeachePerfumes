@@ -6,7 +6,6 @@
 
 .seccion {
   padding-block: var(--space-6);
-  border-top: var(--rule-width-strong) solid var(--color-rule);
 }
 
 @media (min-width: 1024px) {
@@ -61,7 +60,8 @@
   height: var(--touch-target);
   padding: 0;
   background: transparent;
-  border: var(--rule-width) solid var(--color-rule);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: 50%;
   color: var(--color-text);
   cursor: pointer;
   transition:
@@ -110,8 +110,9 @@
   max-width: calc(var(--container-wide) - 2 * var(--container-padding));
   margin-inline: auto;
   overflow: hidden;
-  background-color: var(--color-surface-alt);
-  border: var(--rule-width) solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
 }
 
 /* Foto a sangre dentro de la card; alto acotado para que quepa la ficha. */

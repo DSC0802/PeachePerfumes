@@ -4,8 +4,11 @@
 .marco {
   position: relative;
   overflow: hidden;
-  /* Fondo de estudio: el mismo gris claro detrás de todas las fotos */
-  background-color: var(--color-photo);
+  border-radius: var(--radius-lg);
+  /* Escenario: gris cálido por defecto; teñido por la familia si se conoce. */
+  background:
+    radial-gradient(120% 80% at 50% 105%, color-mix(in srgb, var(--tinta, transparent) 14%, transparent), transparent 60%),
+    var(--escenario, var(--color-photo));
 }
 
 /* Recorte fijo por contexto (§14.3) */
@@ -37,23 +40,64 @@
   object-position: 50% 40%;
 }
 
-/* Placeholder de imagen: imagotipo provisional centrado, sin texto de error */
+/* Sin foto: frasco ilustrado en el color de su familia (--tinta). */
 .placeholder {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  /* Revista: el hueco de la foto es discreto, sin el rosa de marca. */
-  color: var(--color-text-disabled);
+  color: var(--tinta, var(--color-text-subtle));
 }
 
-.imagotipo {
-  width: 22%;
+.frasco {
+  width: 46%;
+  max-width: 260px;
   height: auto;
+  overflow: visible;
+  transition: transform 700ms var(--ease-out);
 }
 
-.imagotipo text {
-  font-family: var(--font-brand-serif);
-  font-weight: var(--font-weight-bold);
+.sombra {
   fill: currentColor;
+  opacity: 0.16;
+}
+
+.tapon {
+  fill: currentColor;
+  opacity: 0.92;
+}
+
+.cuello {
+  fill: currentColor;
+  opacity: 0.6;
+}
+
+.vidrio {
+  fill: color-mix(in srgb, currentColor 10%, var(--color-surface));
+  stroke: currentColor;
+  stroke-opacity: 0.35;
+  stroke-width: 1.2;
+}
+
+.liquido {
+  fill: currentColor;
+  opacity: 0.32;
+}
+
+.brillo {
+  fill: var(--color-surface);
+  opacity: 0.55;
+}
+
+.etiqueta {
+  fill: var(--color-surface);
+  opacity: 0.94;
+}
+
+.rotulo {
+  fill: currentColor;
+  font-family: var(--font-sans);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
 }

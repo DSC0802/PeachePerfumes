@@ -1,0 +1,53 @@
+/* Destacados de portada: rejilla 2 → 3 → 4 columnas con tarjetas de producto. */
+
+.seccion {
+  padding-block: var(--section-gap);
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+}
+
+.antetitulo {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent-active);
+}
+
+.titulo {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-h1);
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-7) var(--grid-gap);
+  padding: 0;
+  list-style: none;
+}
+
+.celda {
+  display: flex;
+}
+
+.celda > * {
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .rejilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .rejilla {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

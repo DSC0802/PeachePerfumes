@@ -1,247 +1,146 @@
-/* Portada: titular y eslogan a la izquierda; a la derecha un escaparate con la
-   foto del perfume en grande (centrada, sin recortar) y su ficha debajo.
-   Mobile-first: una columna; desde 1024px, dos columnas iguales. */
+/* Portada moderna (2026-12-18): titular centrado, foto real a todo el ancho
+   con esquinas suaves y el perfume del mes flotando encima. */
 
 .portada {
-  padding-block: var(--space-5) var(--space-9);
-}
-
-/* ---------- Cabecera de la revista ---------- */
-.edicion {
-  display: grid;
-  gap: var(--space-1);
-  justify-items: center;
-  padding-block: var(--space-3);
-  border-block: var(--rule-width) solid var(--color-rule);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
-  text-align: center;
-}
-
-.edicion span:first-child {
-  display: none;
-}
-
-@media (min-width: 768px) {
-  .edicion span:first-child {
-    display: inline;
-  }
-
-  .edicion {
-    grid-auto-flow: column;
-    justify-content: space-between;
-    justify-items: start;
-  }
-}
-
-/* ---------- Banner (sólo móvil y tablet) ----------
-   Imagen a sangre bajo la cabecera, pequeña y apaisada, como en una portada
-   de revista. La caja tiene la proporción exacta de la imagen (1672×941), así
-   que no se recorta ni se deforma. El titular va debajo.
-   Desde 1024px se oculta: allí manda el escaparate de la derecha. */
-.bannerMovil {
-  position: relative;
-  aspect-ratio: 1672 / 941;
-  margin-top: var(--space-4);
-  margin-inline: calc(-1 * var(--container-padding));
+  padding-block: var(--space-8) var(--space-9);
   overflow: hidden;
-  background-color: var(--color-photo);
 }
 
-.bannerImagen {
-  object-fit: cover;
-  object-position: center;
-}
-
-@media (min-width: 1024px) {
-  .bannerMovil {
-    display: none;
-  }
-}
-
-/* ---------- Rejilla ---------- */
-.rejilla,
-.rejillaSola {
-  display: grid;
-  gap: var(--space-7);
-  padding-top: var(--space-6);
-}
-
-@media (min-width: 1024px) {
-  .rejilla {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--space-9);
-    align-items: center;
-    padding-top: var(--space-9);
-  }
-}
-
-/* ---------- Izquierda: texto ---------- */
 .texto {
-  display: grid;
-  gap: var(--space-4);
-  justify-items: start;
-  align-content: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 60rem;
+  margin-inline: auto;
 }
 
-.kicker {
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
-  color: var(--color-accent);
+.insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+.punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--color-accent-subtle);
 }
 
 .titulo {
-  font-size: clamp(2.5rem, 11vw, 3.25rem);
+  margin-top: var(--space-5);
+  font-size: clamp(2.75rem, 1.4rem + 4.6vw, 5.5rem);
+  font-weight: var(--font-weight-bold);
+  font-stretch: 88%;
   line-height: 0.98;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  letter-spacing: -0.045em;
 }
 
-@media (min-width: 1024px) {
-  .titulo {
-    font-size: var(--font-size-display);
-  }
-}
-
-/* El logotipo cierra el titular. Su PNG trae aire alrededor, así que se
-   agranda por encima de 1em para que las letras igualen a las del texto.
-   Ajusta sólo --logo-escala (1.1 = 10 % más alto) si hay que afinar. */
-.logoPeache {
-  --logo-escala: 1.35;
+/* Cada palabra sube desde detrás de su propia línea. */
+.palabraMarco {
   display: inline-block;
-  height: calc(1em * var(--logo-escala));
-  width: auto;
-  margin-left: 0.08em;
-  /* Márgenes negativos: el logo crece sin ensanchar la interlínea. */
-  margin-block: calc(-0.2em * var(--logo-escala));
-  vertical-align: calc(-0.16em * var(--logo-escala));
+  overflow: hidden;
+  /* Holgura para los descendentes (g, p) dentro del recorte. */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+
+.palabra {
+  display: inline-block;
+  will-change: transform;
 }
 
 .entradilla {
-  max-width: 34ch;
+  max-width: 34rem;
+  margin-top: var(--space-5);
   font-size: var(--font-size-body-lg);
   line-height: var(--line-height-body);
   color: var(--color-text-muted);
 }
 
-.lema {
-  display: none;
-  max-width: 36ch;
-  padding-left: var(--space-4);
-  border-left: 2px solid var(--color-accent);
-  font-family: var(--font-display);
-  font-size: var(--font-size-h4);
-  font-style: italic;
-  line-height: var(--line-height-heading);
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
 }
 
-@media (min-width: 1024px) {
-  .lema {
-    display: block;
-  }
+/* ---------- Escena: la foto y el perfume del mes ---------- */
+
+.escena {
+  position: relative;
+  margin-top: var(--space-7);
 }
 
-/* En móvil el botón ocupa todo el ancho, como en la guía. */
-@media (max-width: 1023px) {
-  .texto > :last-child {
-    justify-self: stretch;
-    justify-content: center;
-    text-align: center;
-  }
+.fotoMarco {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  aspect-ratio: 1672 / 941;
+  background-color: var(--color-photo);
+  /* Recorte suave en Safari (overflow + radius con transformaciones). */
+  isolation: isolate;
 }
 
-/* ---------- Derecha: escaparate ---------- */
-.escaparate {
-  display: grid;
-  gap: var(--space-4);
-  min-width: 0;
+.fotoMovil {
+  position: absolute;
+  inset: 0;
 }
 
 .foto {
-  position: relative;
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-}
-
-/* «Selección del mes»: la única pieza rosa de la portada junto al botón. */
-.etiquetaOferta {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  margin: 0;
-  padding: var(--space-2) var(--space-4);
-  background-color: var(--color-accent);
-  color: var(--color-on-accent);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wide);
-  line-height: var(--line-height-label);
-  text-transform: uppercase;
-}
-
-/* La foto ocupa todo el ancho de la columna y se ve entera, centrada. */
-.marco {
   width: 100%;
-  aspect-ratio: 1 / 1;
-  max-height: 68svh;
-  background-color: var(--color-photo);
-}
-
-.marco :global(img) {
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
   object-position: center;
 }
 
-@media (min-width: 1024px) {
-  .marco {
-    aspect-ratio: 5 / 6;
-    max-height: 74svh;
-  }
-}
-
-.pie {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-subtle);
-  text-align: center;
-}
-
-/* ---------- Ficha del perfume ---------- */
+/* Tarjeta de vidrio con el perfume del mes. En móvil va debajo de la foto. */
 .destacado {
   display: grid;
-  gap: var(--space-4);
-  padding-top: var(--space-4);
-  border-top: var(--rule-width) solid var(--color-rule);
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: color-mix(in srgb, var(--color-surface) 86%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(18px);
+  backdrop-filter: saturate(1.6) blur(18px);
+  box-shadow: var(--shadow-2);
 }
 
-@media (min-width: 640px) {
-  .destacado {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: var(--space-6);
-  }
+.miniatura {
+  border-radius: var(--radius);
 }
 
 .ficha {
-  display: grid;
-  gap: var(--space-1);
+  min-width: 0;
 }
 
-.marca {
+.etiqueta {
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
+  color: var(--color-accent-active);
 }
 
 .nombre {
-  font-size: var(--font-size-h3);
-  line-height: var(--line-height-tight);
+  margin-top: 2px;
+  font-size: var(--font-size-h4);
+  line-height: 1.1;
 }
 
 .nombre a {
@@ -249,26 +148,77 @@
   text-decoration: none;
 }
 
-.nombre a:hover,
-.nombre a:focus-visible {
+.nombre a:hover {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.12em;
 }
 
 .meta {
+  margin-top: var(--space-1);
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Precio y botón en una misma fila. */
 .compra {
+  grid-column: 1 / -1;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-4);
 }
 
-.precio {
-  font-size: var(--font-size-price);
+/* ---------- Garantías ---------- */
+
+.garantias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-7);
+  padding: 0;
+  list-style: none;
+}
+
+.garantias li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+.garantias svg {
+  color: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .portada {
+    padding-block: var(--space-9) var(--space-10);
+  }
+
+  /* El perfume del mes flota sobre la esquina inferior izquierda de la foto. */
+  .destacado {
+    position: absolute;
+    left: var(--space-5);
+    bottom: var(--space-5);
+    width: min(25rem, 46%);
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .destacado {
+    left: var(--space-7);
+    bottom: var(--space-7);
+  }
+}
+
+/* Sin parallax con «reducir movimiento» (gana a la transformación en línea). */
+@media (prefers-reduced-motion: reduce) {
+  .fotoMovil {
+    transform: none !important;
+  }
 }

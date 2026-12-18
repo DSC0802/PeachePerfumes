@@ -1,23 +1,14 @@
-/* Índice de la revista: filas entre filetes, cada una un enlace al catálogo
-   filtrado por familia. */
+/* Familias olfativas (moderno, 2026-12-18): tarjetas teñidas con el color de
+   cada familia; al pasar el puntero se elevan y la flecha avanza. */
 
 .seccion {
-  padding-block: var(--space-10);
-  border-top: var(--rule-width-strong) solid var(--color-rule);
+  padding-block: var(--section-gap);
 }
 
 .cabecera {
   display: grid;
   gap: var(--space-3);
-  margin-bottom: var(--space-6);
-}
-
-@media (min-width: 1024px) {
-  .cabecera {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: end;
-    gap: var(--space-8);
-  }
+  margin-bottom: var(--space-7);
 }
 
 .titulo {
@@ -25,101 +16,98 @@
 }
 
 .apoyo {
-  max-width: 52ch;
+  max-width: 36rem;
   color: var(--color-text-muted);
 }
 
 .indice {
-  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--grid-gap);
   padding: 0;
   list-style: none;
-  border-top: var(--rule-width) solid var(--color-rule);
+}
+
+.celda {
+  display: flex;
 }
 
 .fila {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  grid-template-areas:
-    "orden nombre"
-    ". notas";
-  align-items: baseline;
-  column-gap: var(--space-4);
-  row-gap: var(--space-1);
-  padding-block: var(--space-4);
-  border-bottom: var(--rule-width) solid var(--color-border);
-  color: inherit;
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 11rem;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--tinta) 18%, transparent), transparent 60%),
+    var(--escenario, var(--color-surface-alt));
+  color: var(--color-text);
   text-decoration: none;
-}
-
-@media (min-width: 768px) {
-  .fila {
-    grid-template-columns: 3rem minmax(10rem, 1fr) minmax(0, 1fr) auto;
-    grid-template-areas: "orden nombre notas flecha";
-    padding-block: var(--space-5);
-  }
+  transition:
+    transform var(--duration-slow) var(--ease-out),
+    box-shadow var(--duration-slow) var(--ease-out);
 }
 
 .orden {
-  grid-area: orden;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-text-subtle);
+  color: var(--tinta, var(--color-text-muted));
 }
 
 .nombre {
-  grid-area: nombre;
+  margin-top: auto;
   font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-weight: 500;
   font-size: var(--font-size-h2);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  justify-self: start;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-  transition: background-size var(--duration-slow) var(--ease-out);
+  font-weight: var(--font-weight-bold);
+  font-stretch: 88%;
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
 
 .notas {
-  grid-area: notas;
+  font-size: var(--font-size-sm);
   color: var(--color-text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  text-transform: lowercase;
 }
 
 .flecha {
-  display: none;
-  grid-area: flecha;
-  align-self: center;
-  color: var(--color-text);
-  transition: transform var(--duration-base) var(--ease-out);
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  color: var(--tinta, var(--color-text));
+  transition: transform var(--duration-slow) var(--ease-out);
 }
 
-@media (min-width: 768px) {
-  .flecha {
-    display: block;
+@media (hover: hover) and (pointer: fine) {
+  .fila:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -24px rgb(20 20 20 / 0.35);
   }
-}
 
-.fila:hover .nombre,
-.fila:focus-visible .nombre {
-  background-size: 100% 1px;
-}
-
-.fila:hover .flecha,
-.fila:focus-visible .flecha {
-  transform: translateX(4px);
+  .fila:hover .flecha {
+    transform: translateX(4px);
+  }
 }
 
 .categorias {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2) var(--space-5);
+  gap: var(--space-2);
   margin-top: var(--space-6);
 }
 
 .categoriasRotulo {
+  margin-right: var(--space-2);
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
 }
@@ -127,20 +115,50 @@
 .categoria {
   display: inline-flex;
   align-items: center;
-  min-height: var(--touch-target);
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
   color: var(--color-text);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.categoria:hover {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+@media (min-width: 640px) {
+  .indice {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .indice {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cabecera {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nombre,
+  .fila,
   .flecha {
     transition: none;
+  }
+
+  .fila:hover,
+  .fila:hover .flecha {
+    transform: none;
   }
 }

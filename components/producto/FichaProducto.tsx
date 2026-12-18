@@ -69,6 +69,8 @@ export default function FichaProducto({ producto, categoria }: FichaProductoProp
             prioridad
             sizes="(max-width: 1024px) 100vw, 50vw"
             className={styles.foto}
+            familia={producto.familia}
+            marca={producto.marca}
           />
         </div>
 

@@ -64,7 +64,7 @@ export default function Hojeador({ productos }: { productos: Producto[] }) {
       <Contenedor ancho="ancho">
         <div className={styles.cabecera}>
           <h2 id="hojear-titulo" className={styles.titulo}>
-            En este número
+            Perfume a perfume
           </h2>
           <div className={styles.controles}>
             <p className={`${styles.folio} cifras`} aria-live="polite">
@@ -115,6 +115,8 @@ export default function Hojeador({ productos }: { productos: Producto[] }) {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 prioridad={i < 2}
                 className={styles.foto}
+                familia={producto.familia}
+                marca={producto.marca}
               />
               <div className={styles.texto}>
                 <p className={`${styles.numero} cifras`} aria-hidden="true">

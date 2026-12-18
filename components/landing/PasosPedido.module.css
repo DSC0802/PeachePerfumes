@@ -1,65 +1,65 @@
-/* «Cómo comprar»: tres columnas separadas por filetes, como el sumario de
-   una revista. Mismo papel; sin banda de color. */
+/* «Cómo comprar» (moderno, 2026-12-18): banda oscura con tres tarjetas. */
 
 .banda {
+  width: min(100% - 2 * var(--container-padding), var(--container-wide) + 2 * var(--space-7));
+  margin-inline: auto;
+  margin-bottom: var(--section-gap);
   padding-block: var(--space-10);
-  border-top: var(--rule-width-strong) solid var(--color-rule);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-banda);
+  color: var(--color-on-banda);
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
 }
 
 .titulo {
   font-size: var(--font-size-h1);
   margin-bottom: var(--space-7);
+  color: inherit;
 }
 
 .pasos {
   display: grid;
+  gap: var(--grid-gap);
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: var(--rule-width) solid var(--color-rule);
 }
 
 .paso {
   display: grid;
   gap: var(--space-2);
   align-content: start;
-  padding-block: var(--space-5);
-  border-bottom: var(--rule-width) solid var(--color-border);
+  padding: var(--space-6);
+  border: var(--border-width) solid rgb(255 255 255 / 0.1);
+  border-radius: var(--radius-lg);
+  background-color: rgb(255 255 255 / 0.04);
+}
+
+.numero {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-4);
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+}
+
+.pasoTitulo {
+  font-size: var(--font-size-h3);
+  color: inherit;
+}
+
+.texto {
+  max-width: 30ch;
+  color: color-mix(in srgb, var(--color-on-banda) 72%, transparent);
 }
 
 @media (min-width: 768px) {
   .pasos {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-
-  .paso {
-    padding: var(--space-5) var(--space-6) 0;
-    border-bottom: 0;
-  }
-
-  .paso:first-child {
-    padding-inline-start: 0;
-  }
-
-  .paso + .paso {
-    border-inline-start: var(--rule-width) solid var(--color-border);
-  }
-}
-
-.numero {
-  font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-size: var(--font-size-h1);
-  font-weight: 500;
-  line-height: 1;
-  color: var(--color-text);
-}
-
-.pasoTitulo {
-  font-size: var(--font-size-h4);
-}
-
-.texto {
-  max-width: 34ch;
-  color: var(--color-text-muted);
 }

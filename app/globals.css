@@ -28,11 +28,13 @@
   /* Mundo «la revista de perfumes» (2026-11-07): papel couché blanco, una
      sola tinta negra, gris de pie de foto y el azul de marca sólo en la
      acción principal y en «nuevo». */
-  --color-bg: #ffffff;
+  /* Moderno (2026-12-18): fondo cálido muy claro, tarjetas blancas y el
+     escenario de cada perfume teñido por su familia olfativa. */
+  --color-bg: #faf9f7;
   --color-surface: #ffffff;
-  --color-surface-alt: #f3f3f2;
+  --color-surface-alt: #f2f0ec;
   /* Fondo de estudio detrás de las fotos de producto */
-  --color-photo: #ededeb;
+  --color-photo: #f0eee9;
   --color-bg-disabled: #eeeeed;
   --color-overlay: rgba(20, 20, 20, 0.55);
 
@@ -48,7 +50,7 @@
   --color-border-strong: #767676;
   --color-border-disabled: #d6d6d4;
   /* Filete de revista: la línea negra que separa cabecera, portada y secciones */
-  --color-rule: #141414;
+  --color-rule: #dedbd5;
 
   /* Acento (derivado del azul de marca, oscurecido hasta AA) */
   --color-accent: #2182FD;
@@ -56,6 +58,9 @@
   --color-accent-active: #155ab8;
   --color-accent-subtle: #e3f0fd;
   --color-on-accent: #ffffff;
+  /* Relleno del botón principal: blanco encima cumple AA en los dos temas */
+  --color-accent-solid: #1a6be8;
+  --color-accent-solid-hover: #155ab8;
   --color-focus: #2182FD;
 
   /* Estados funcionales */
@@ -67,6 +72,26 @@
   --color-warning-bg: #f8efdf;
   --color-info: #1a5b8a;
   --color-info-bg: #e7f0f7;
+
+  /* Banda oscura de portada («Cómo comprar») */
+  --color-banda: #141416;
+  --color-on-banda: #f4f3f0;
+
+  /* Escenario por familia olfativa (fondo detrás del frasco) */
+  --familia-floral: #f7e3e6;
+  --familia-amaderado: #ece2d6;
+  --familia-citrico: #f6efcf;
+  --familia-oriental: #f3dfcd;
+  --familia-frutal: #f9e1d6;
+  --familia-acuatico: #dcebf2;
+  --familia-gourmand: #f1e4d3;
+  --familia-tinta-floral: #b0435a;
+  --familia-tinta-amaderado: #7a5a3a;
+  --familia-tinta-citrico: #8a7414;
+  --familia-tinta-oriental: #9a4f1c;
+  --familia-tinta-frutal: #b4502e;
+  --familia-tinta-acuatico: #2c6f8f;
+  --familia-tinta-gourmand: #8a5a2b;
 
   /* Carga y marca provisional */
   --color-skeleton: #e8e8e6;
@@ -83,7 +108,8 @@
   --font-serif: var(--fuente-bodoni), "Bodoni 72", Didot, Georgia, serif;
   --font-sans: var(--fuente-archivo), system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --font-display: var(--font-serif);
+  /* Moderno: titulares en Archivo apretada (eje de anchura), no en Bodoni. */
+  --font-display: var(--font-sans);
   /* Marca: Mergian para el logotipo "Peache" */
   --font-brand-serif: var(--fuente-mergian), var(--font-serif);
   /* Titulares y eslóganes: Acumin Pro */
@@ -155,7 +181,9 @@
      FORMA — papel impreso: esquinas rectas, filetes en vez de sombras
      ============================================================ */
 
-  --radius: 0;
+  --radius: 12px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
   --border-width: 1px;
   --rule-width: 1px;
   --rule-width-strong: 2px;
@@ -200,10 +228,10 @@
   color-scheme: dark;
 
   /* Edición de noche: la misma revista impresa en papel negro */
-  --color-bg: #0e0e0e;
-  --color-surface: #141414;
-  --color-surface-alt: #1c1c1c;
-  --color-photo: #1f1f1e;
+  --color-bg: #0f0f10;
+  --color-surface: #17171a;
+  --color-surface-alt: #1f1f22;
+  --color-photo: #1c1c1f;
   --color-bg-disabled: #1a1a1a;
   --color-overlay: rgba(0, 0, 0, 0.7);
 
@@ -218,7 +246,7 @@
   --color-border: #2c2c2b;
   --color-border-strong: #8a8a87;
   --color-border-disabled: #2c2c2b;
-  --color-rule: #f2f2f0;
+  --color-rule: #2e2e31;
 
   /* Acento azul para mantener AA sobre fondos oscuros;
      on-accent se invierte a blanco sobre azul oscuro */
@@ -227,6 +255,9 @@
   --color-accent-active: #4da2ff;
   --color-accent-subtle: #1a2b4c;
   --color-on-accent: #ffffff;
+  /* Relleno del botón principal: blanco encima cumple AA en los dos temas */
+  --color-accent-solid: #1a6be8;
+  --color-accent-solid-hover: #155ab8;
   --color-focus: #2182FD;
 
   /* Estados funcionales */
@@ -238,6 +269,26 @@
   --color-warning-bg: #2a2315;
   --color-info: #8fc0e4;
   --color-info-bg: #17222b;
+
+  /* Banda oscura de portada («Cómo comprar») */
+  --color-banda: #1c1c20;
+  --color-on-banda: #f4f3f0;
+
+  /* Escenario por familia olfativa (fondo detrás del frasco) */
+  --familia-floral: #2f2125;
+  --familia-amaderado: #2a241e;
+  --familia-citrico: #2b2817;
+  --familia-oriental: #2e2219;
+  --familia-frutal: #2f221d;
+  --familia-acuatico: #1a272d;
+  --familia-gourmand: #2b231a;
+  --familia-tinta-floral: #f0a3b4;
+  --familia-tinta-amaderado: #d9b991;
+  --familia-tinta-citrico: #e5cf6c;
+  --familia-tinta-oriental: #eba377;
+  --familia-tinta-frutal: #f2a587;
+  --familia-tinta-acuatico: #8cc6e0;
+  --familia-tinta-gourmand: #e0b98c;
 
   /* Carga y marca provisional */
   --color-skeleton: #222221;
@@ -362,9 +413,10 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-optical-sizing: auto;
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
+  font-stretch: 92%;
   line-height: var(--line-height-tight);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { FamiliaOlfativa } from "@/lib/catalogo";
 import Etiqueta from "@/components/ui/Etiqueta";
 import MarcoImagen from "@/components/ui/MarcoImagen";
 import Precio from "@/components/ui/Precio";
@@ -14,6 +15,8 @@ export interface DatosTarjeta {
   nombre: string;
   /** Procedencia: la marca, cosida al talón. */
   marca?: string;
+  /** Tiñe el escenario del frasco. */
+  familia?: FamiliaOlfativa;
   meta?: string;
   precio?: number;
   moneda?: string;
@@ -37,6 +40,8 @@ export default function TarjetaProducto({ producto, className }: TarjetaProducto
           <MarcoImagen
             variante="tarjeta"
             imagen={producto.imagen ? { src: producto.imagen.src } : undefined}
+            familia={producto.familia}
+            marca={producto.marca}
           />
           {producto.novedad || producto.agotado ? (
             <div className={styles.etiquetas}>

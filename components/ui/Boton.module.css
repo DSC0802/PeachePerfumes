@@ -1,17 +1,16 @@
 /* §1 de componentes.md — Botón. Sólo tokens; un radio; dos sombras; 3 duraciones. */
 
-/* Revista (2026-11-07): rectángulo de tinta, versalitas espaciadas. */
+/* Moderno (2026-12-18): píldora, texto en minúsculas con peso medio. */
 .boton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius);
+  border-radius: var(--radius-pill);
   font-family: var(--font-sans);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wide);
-  text-transform: uppercase;
+  letter-spacing: 0;
   line-height: var(--line-height-label);
   text-align: center;
   text-decoration: none;
@@ -21,7 +20,24 @@
     border-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out),
     opacity var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
     transform 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .boton:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton:hover:not(:disabled) {
+    transform: none;
+  }
 }
 
 /* Respuesta táctil al pulsar: confirma que la interfaz «escuchó» (sutil, 0.97). */
@@ -53,21 +69,23 @@
   /* 52px: el botón de compra se lee como el pie de la portada */
   height: calc(var(--space-8) + var(--space-1));
   padding: 0 var(--space-7);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-body);
 }
 
 /* ---------- Variante primario ---------- */
 .boton--primario {
-  background-color: var(--color-accent);
+  /* Azul un punto más oscuro que el de marca: blanco sobre él cumple AA (4.9:1). */
+  background-color: var(--color-accent-solid);
   color: var(--color-on-accent);
 }
 
 .boton--primario:hover {
-  background-color: var(--color-accent-hover);
+  background-color: var(--color-accent-solid-hover);
+  box-shadow: 0 8px 20px -8px var(--color-accent);
 }
 
 .boton--primario:active {
-  background-color: var(--color-accent-active);
+  background-color: var(--color-accent-solid-hover);
 }
 
 /* ---------- Variante secundario: recuadro de tinta que se entinta al pasar ---------- */
