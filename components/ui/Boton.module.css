@@ -1,16 +1,18 @@
 /* §1 de componentes.md — Botón. Sólo tokens; un radio; dos sombras; 3 duraciones. */
 
-/* Moderno (2026-12-18): píldora, texto en minúsculas con peso medio. */
+/* Vitral habanero (2026-12-18): botón de losa, casi recto, rótulo en Archivo
+   ancha; al pulsar se hunde como una tecla de caja registradora. */
 .boton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius);
   font-family: var(--font-sans);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0;
+  font-weight: var(--font-weight-bold);
+  font-stretch: 112%;
+  letter-spacing: 0.01em;
   line-height: var(--line-height-label);
   text-align: center;
   text-decoration: none;
@@ -81,7 +83,7 @@
 
 .boton--primario:hover {
   background-color: var(--color-accent-solid-hover);
-  box-shadow: 0 8px 20px -8px var(--color-accent);
+  box-shadow: 0 10px 22px -12px var(--cristal-cobalto);
 }
 
 .boton--primario:active {

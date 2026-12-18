@@ -1,15 +1,33 @@
 /* §5 de componentes.md — Cabecera persistente. Sólo tokens; la nav colapsa
    a botón de menú por debajo de 768px (identidad §8). */
 
-/* Moderno (2026-12-18): barra translúcida con desenfoque sobre el contenido. */
+/* Vitral habanero (2026-12-18): pared de cal sólida y, como remate, una
+   franja de cuatro cristales con junta de plomo, igual que un montante. */
 .cabecera {
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  background-color: color-mix(in srgb, var(--color-bg) 82%, transparent);
-  -webkit-backdrop-filter: saturate(1.6) blur(16px);
-  backdrop-filter: saturate(1.6) blur(16px);
-  border-bottom: var(--rule-width) solid var(--color-rule);
+  background-color: var(--color-bg);
+}
+
+.cabecera::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  border-top: 2px solid var(--color-plomo);
+  background: linear-gradient(
+    to right,
+    var(--cristal-cobalto) 0 24.6%,
+    var(--color-plomo) 24.6% 25.4%,
+    var(--cristal-ambar) 25.4% 49.6%,
+    var(--color-plomo) 49.6% 50.4%,
+    var(--cristal-rubi) 50.4% 74.6%,
+    var(--color-plomo) 74.6% 75.4%,
+    var(--cristal-esmeralda) 75.4% 100%
+  );
 }
 
 /* Móvil: el logotipo cede espacio (minmax(0, 1fr)) para que las acciones
@@ -82,7 +100,7 @@
   padding: 0;
   background-color: transparent;
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius);
   color: var(--color-text);
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-in-out);
@@ -107,7 +125,7 @@
   padding: 0;
   background-color: transparent;
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius);
   color: var(--color-text);
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-in-out);

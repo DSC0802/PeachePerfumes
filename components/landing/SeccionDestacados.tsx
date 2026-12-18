@@ -26,7 +26,6 @@ export default function SeccionDestacados({
       <Contenedor ancho="ancho">
         <Revelar className={styles.cabecera}>
           <div>
-            <p className={styles.antetitulo}>La tienda</p>
             <h2 id="destacados-titulo" className={styles.titulo}>
               Perfumes destacados
             </h2>

@@ -39,7 +39,7 @@
   padding-inline: var(--space-3);
   background: transparent;
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius);
   color: var(--color-text-muted);
   font-family: var(--font-sans);
   font-size: var(--font-size-sm);

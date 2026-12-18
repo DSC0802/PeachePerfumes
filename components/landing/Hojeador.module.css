@@ -112,7 +112,7 @@
   overflow: hidden;
   background-color: var(--color-surface);
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
 }
 
 /* Foto a sangre dentro de la card; alto acotado para que quepa la ficha. */

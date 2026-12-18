@@ -5,7 +5,7 @@
   padding: 3px;
   gap: 2px;
   background-color: var(--color-surface-alt);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius);
 }
 
 .opcion {
@@ -13,7 +13,7 @@
   min-height: 32px;
   padding: 0 var(--space-2);
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius);
   background: transparent;
   color: var(--color-text);
   font-family: var(--font-sans);

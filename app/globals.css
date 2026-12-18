@@ -30,27 +30,29 @@
      acción principal y en «nuevo». */
   /* Moderno (2026-12-18): fondo cálido muy claro, tarjetas blancas y el
      escenario de cada perfume teñido por su familia olfativa. */
-  --color-bg: #faf9f7;
-  --color-surface: #ffffff;
-  --color-surface-alt: #f2f0ec;
+  /* Vitral habanero (2026-12-18): pared de cal fría, losa de cemento y
+     cuatro cristales que tiñen regiones enteras. Nada de crema. */
+  --color-bg: #f2f4f3;
+  --color-surface: #fbfcfb;
+  --color-surface-alt: #e3e7e5;
   /* Fondo de estudio detrás de las fotos de producto */
-  --color-photo: #f0eee9;
+  --color-photo: #e9ecea;
   --color-bg-disabled: #eeeeed;
   --color-overlay: rgba(20, 20, 20, 0.55);
 
   /* Texto: una sola tinta */
-  --color-text: #141414;
-  --color-text-muted: #4f4f4f;
-  --color-text-subtle: #6b6b6b;
-  --color-text-placeholder: #6b6b6b;
+  --color-text: #12151b;
+  --color-text-muted: #444a53;
+  --color-text-subtle: #5b616b;
+  --color-text-placeholder: #5b616b;
   --color-text-disabled: #9a9a98;
 
   /* Bordes y filetes */
-  --color-border: #e2e2e0;
-  --color-border-strong: #767676;
+  --color-border: #d3d9d6;
+  --color-border-strong: #6c737b;
   --color-border-disabled: #d6d6d4;
   /* Filete de revista: la línea negra que separa cabecera, portada y secciones */
-  --color-rule: #dedbd5;
+  --color-rule: #c9d0cd;
 
   /* Acento (derivado del azul de marca, oscurecido hasta AA) */
   --color-accent: #2182FD;
@@ -59,9 +61,21 @@
   --color-accent-subtle: #e3f0fd;
   --color-on-accent: #ffffff;
   /* Relleno del botón principal: blanco encima cumple AA en los dos temas */
-  --color-accent-solid: #1a6be8;
-  --color-accent-solid-hover: #155ab8;
+  --color-accent-solid: #1c3fb8;
+  --color-accent-solid-hover: #152f8c;
   --color-focus: #2182FD;
+
+  /* Cristales del vitral: cada uno tiñe una región entera, nunca un detalle.
+     «-tinta» es la versión legible sobre la pared; «-luz» la mancha de luz. */
+  --cristal-cobalto: #1c3fb8;
+  --cristal-rubi: #a3172f;
+  --cristal-ambar: #d98a17;
+  --cristal-esmeralda: #12704f;
+  --cristal-cobalto-luz: #d9e1fa;
+  --cristal-rubi-luz: #f6d9de;
+  --cristal-ambar-luz: #fbe9cc;
+  --cristal-esmeralda-luz: #d3ece2;
+  --color-plomo: #1b1f26;
 
   /* Estados funcionales */
   --color-success: #1f7a4d;
@@ -74,24 +88,24 @@
   --color-info-bg: #e7f0f7;
 
   /* Banda oscura de portada («Cómo comprar») */
-  --color-banda: #141416;
-  --color-on-banda: #f4f3f0;
+  --color-banda: #1b1f26;
+  --color-on-banda: #f2f4f3;
 
-  /* Escenario por familia olfativa (fondo detrás del frasco) */
-  --familia-floral: #f7e3e6;
-  --familia-amaderado: #ece2d6;
-  --familia-citrico: #f6efcf;
-  --familia-oriental: #f3dfcd;
-  --familia-frutal: #f9e1d6;
-  --familia-acuatico: #dcebf2;
-  --familia-gourmand: #f1e4d3;
-  --familia-tinta-floral: #b0435a;
-  --familia-tinta-amaderado: #7a5a3a;
-  --familia-tinta-citrico: #8a7414;
-  --familia-tinta-oriental: #9a4f1c;
-  --familia-tinta-frutal: #b4502e;
-  --familia-tinta-acuatico: #2c6f8f;
-  --familia-tinta-gourmand: #8a5a2b;
+  /* Escenario por familia: la luz del cristal que le toca sobre la pared */
+  --familia-floral: #f6d9de;
+  --familia-amaderado: #eadfcf;
+  --familia-citrico: #fbecc6;
+  --familia-oriental: #f8dfbd;
+  --familia-frutal: #f7d6cf;
+  --familia-acuatico: #d9e1fa;
+  --familia-gourmand: #f3e1c4;
+  --familia-tinta-floral: #a3172f;
+  --familia-tinta-amaderado: #6e4a1f;
+  --familia-tinta-citrico: #8a5a00;
+  --familia-tinta-oriental: #9a4a0c;
+  --familia-tinta-frutal: #a3262a;
+  --familia-tinta-acuatico: #1c3fb8;
+  --familia-tinta-gourmand: #7d4b12;
 
   /* Carga y marca provisional */
   --color-skeleton: #e8e8e6;
@@ -109,7 +123,9 @@
   --font-sans: var(--fuente-archivo), system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
   /* Moderno: titulares en Archivo apretada (eje de anchura), no en Bodoni. */
-  --font-display: var(--font-sans);
+  /* Vitral habanero: Anybody, grotesca de rótulo con eje de anchura
+     (ancha y pesada para titulares, estrecha para cifras grandes). */
+  --font-display: var(--fuente-anybody), var(--font-sans);
   /* Marca: Mergian para el logotipo "Peache" */
   --font-brand-serif: var(--fuente-mergian), var(--font-serif);
   /* Titulares y eslóganes: Acumin Pro */
@@ -181,8 +197,11 @@
      FORMA — papel impreso: esquinas rectas, filetes en vez de sombras
      ============================================================ */
 
-  --radius: 12px;
-  --radius-lg: 24px;
+  /* Losa: esquinas casi rectas. El único redondeo con intención es el arco
+     de medio punto (--arco), que corona frascos y la navegación activa. */
+  --radius: 3px;
+  --radius-lg: 4px;
+  --arco: 999px 999px 0 0;
   --radius-pill: 999px;
   --border-width: 1px;
   --rule-width: 1px;
@@ -228,25 +247,26 @@
   color-scheme: dark;
 
   /* Edición de noche: la misma revista impresa en papel negro */
-  --color-bg: #0f0f10;
-  --color-surface: #17171a;
-  --color-surface-alt: #1f1f22;
-  --color-photo: #1c1c1f;
+  /* Noche habanera: la pared a oscuras y los cristales encendidos */
+  --color-bg: #0e1116;
+  --color-surface: #151920;
+  --color-surface-alt: #1c212a;
+  --color-photo: #1a1f27;
   --color-bg-disabled: #1a1a1a;
   --color-overlay: rgba(0, 0, 0, 0.7);
 
   /* Texto */
-  --color-text: #f2f2f0;
-  --color-text-muted: #bdbdba;
-  --color-text-subtle: #a3a3a0;
-  --color-text-placeholder: #a3a3a0;
+  --color-text: #eef1f0;
+  --color-text-muted: #b9c0c4;
+  --color-text-subtle: #9ea6ac;
+  --color-text-placeholder: #9ea6ac;
   --color-text-disabled: #6e6e6c;
 
   /* Bordes y filetes */
-  --color-border: #2c2c2b;
-  --color-border-strong: #8a8a87;
-  --color-border-disabled: #2c2c2b;
-  --color-rule: #2e2e31;
+  --color-border: #2a3039;
+  --color-border-strong: #87909a;
+  --color-border-disabled: #2a3039;
+  --color-rule: #2c333d;
 
   /* Acento azul para mantener AA sobre fondos oscuros;
      on-accent se invierte a blanco sobre azul oscuro */
@@ -256,9 +276,19 @@
   --color-accent-subtle: #1a2b4c;
   --color-on-accent: #ffffff;
   /* Relleno del botón principal: blanco encima cumple AA en los dos temas */
-  --color-accent-solid: #1a6be8;
-  --color-accent-solid-hover: #155ab8;
+  --color-accent-solid: #2a52d6;
+  --color-accent-solid-hover: #1c3fb8;
   --color-focus: #2182FD;
+
+  --cristal-cobalto: #3f66e8;
+  --cristal-rubi: #d23a52;
+  --cristal-ambar: #f0a23a;
+  --cristal-esmeralda: #2fa77a;
+  --cristal-cobalto-luz: #18223f;
+  --cristal-rubi-luz: #33161c;
+  --cristal-ambar-luz: #33250f;
+  --cristal-esmeralda-luz: #10291f;
+  --color-plomo: #05070a;
 
   /* Estados funcionales */
   --color-success: #7bcf9e;
@@ -271,24 +301,24 @@
   --color-info-bg: #17222b;
 
   /* Banda oscura de portada («Cómo comprar») */
-  --color-banda: #1c1c20;
-  --color-on-banda: #f4f3f0;
+  --color-banda: #151920;
+  --color-on-banda: #f2f4f3;
 
   /* Escenario por familia olfativa (fondo detrás del frasco) */
-  --familia-floral: #2f2125;
-  --familia-amaderado: #2a241e;
-  --familia-citrico: #2b2817;
-  --familia-oriental: #2e2219;
-  --familia-frutal: #2f221d;
-  --familia-acuatico: #1a272d;
-  --familia-gourmand: #2b231a;
-  --familia-tinta-floral: #f0a3b4;
-  --familia-tinta-amaderado: #d9b991;
-  --familia-tinta-citrico: #e5cf6c;
-  --familia-tinta-oriental: #eba377;
-  --familia-tinta-frutal: #f2a587;
-  --familia-tinta-acuatico: #8cc6e0;
-  --familia-tinta-gourmand: #e0b98c;
+  --familia-floral: #33161c;
+  --familia-amaderado: #2a2219;
+  --familia-citrico: #2f2711;
+  --familia-oriental: #33230f;
+  --familia-frutal: #321a17;
+  --familia-acuatico: #18223f;
+  --familia-gourmand: #2e2312;
+  --familia-tinta-floral: #f39aab;
+  --familia-tinta-amaderado: #dcbc8f;
+  --familia-tinta-citrico: #f1cf6a;
+  --familia-tinta-oriental: #f4ae6a;
+  --familia-tinta-frutal: #f4a093;
+  --familia-tinta-acuatico: #9fb5ff;
+  --familia-tinta-gourmand: #e8bf86;
 
   /* Carga y marca provisional */
   --color-skeleton: #222221;
@@ -408,15 +438,15 @@ h6 {
 }
 
 /* Titulares de revista: Bodoni, contraste ajustado al tamaño (opsz). */
+/* Titulares de rótulo habanero: Anybody ancha y pesada. */
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-weight: var(--font-weight-semibold);
-  font-stretch: 92%;
-  line-height: var(--line-height-tight);
-  letter-spacing: -0.03em;
+  font-weight: 800;
+  font-stretch: 122%;
+  line-height: 1;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -467,8 +497,8 @@ a {
 }
 
 ::selection {
-  background-color: var(--color-text);
-  color: var(--color-bg);
+  background-color: var(--cristal-ambar);
+  color: var(--color-plomo);
 }
 
 /* Enlace de salto: primer foco de la página (arquitectura §8) */

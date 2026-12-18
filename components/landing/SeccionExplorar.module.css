@@ -1,5 +1,6 @@
-/* Familias olfativas (moderno, 2026-12-18): tarjetas teñidas con el color de
-   cada familia; al pasar el puntero se elevan y la flecha avanza. */
+/* Familias olfativas (vitral habanero, 2026-12-18): una ventana de cristales
+   unidos por plomo. Cada familia es un paño de su luz; al pasar el puntero el
+   paño se enciende con su cristal y la flecha avanza. */
 
 .seccion {
   padding-block: var(--section-gap);
@@ -23,9 +24,11 @@
 .indice {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--grid-gap);
-  padding: 0;
+  gap: 4px;
+  padding: 4px;
   list-style: none;
+  background-color: var(--color-plomo);
+  border-radius: var(--radius);
 }
 
 .celda {
@@ -40,15 +43,14 @@
   gap: var(--space-2);
   min-height: 11rem;
   padding: var(--space-5);
-  border-radius: var(--radius-lg);
   background:
-    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--tinta) 18%, transparent), transparent 60%),
+    radial-gradient(80% 90% at 30% 0%, rgb(255 255 255 / 0.55), transparent 70%),
     var(--escenario, var(--color-surface-alt));
   color: var(--color-text);
   text-decoration: none;
   transition:
-    transform var(--duration-slow) var(--ease-out),
-    box-shadow var(--duration-slow) var(--ease-out);
+    background-color var(--duration-slow) var(--ease-out),
+    color var(--duration-slow) var(--ease-out);
 }
 
 .orden {
@@ -61,10 +63,10 @@
   margin-top: auto;
   font-family: var(--font-display);
   font-size: var(--font-size-h2);
-  font-weight: var(--font-weight-bold);
-  font-stretch: 88%;
+  font-weight: 800;
+  font-stretch: 120%;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .notas {
@@ -81,16 +83,20 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
-  background-color: var(--color-surface);
   color: var(--tinta, var(--color-text));
   transition: transform var(--duration-slow) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .fila:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 18px 40px -24px rgb(20 20 20 / 0.35);
+    background: var(--tinta);
+    color: #fff;
+  }
+
+  .fila:hover .orden,
+  .fila:hover .notas,
+  .fila:hover .flecha {
+    color: #fff;
   }
 
   .fila:hover .flecha {
@@ -117,8 +123,8 @@
   align-items: center;
   min-height: 40px;
   padding: 0 var(--space-4);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--color-text);
+  border-radius: var(--radius);
   background-color: var(--color-surface);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);

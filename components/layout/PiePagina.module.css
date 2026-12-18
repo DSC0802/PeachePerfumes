@@ -5,7 +5,16 @@
 
 .pie {
   background-color: var(--color-bg);
-  border-top: var(--rule-width-strong) solid var(--color-rule);
+  /* El mismo montante de cuatro cristales que remata la cabecera. */
+  border-top: 6px solid transparent;
+  border-image: linear-gradient(
+      to right,
+      var(--cristal-cobalto) 0 25%,
+      var(--cristal-ambar) 25% 50%,
+      var(--cristal-rubi) 50% 75%,
+      var(--cristal-esmeralda) 75% 100%
+    )
+    1;
 }
 
 /* ---------- Cuerpo ---------- */

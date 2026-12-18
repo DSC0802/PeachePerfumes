@@ -101,14 +101,16 @@ export default async function PaginaInicio() {
     catalogo.listarProductos(),
     catalogo.listarCategorias(),
   ]);
-  const enPortada = await productoConMasStock();
+  // Portada: el Mandarin Sky si está (tiene recorte real para el arco); si no, el de más stock.
+  const enPortada =
+    todos.find((p) => p.slug === "odyssey-mandarin-sky-elixir-edp") ?? (await productoConMasStock());
   // Las páginas del número: todos los productos sin repetir el de portada.
   // Secuencia cinemática del frasco (clip hecho con HyperFrames → fotogramas con FFmpeg).
   const mandarin = todos.find((p) => p.slug === "odyssey-mandarin-sky-elixir-edp");
   const capitulos = mandarin
     ? [
-        { desde: 0, hasta: 0.34, titulo: mandarin.nombre, texto: `${mandarin.marca} · ${mandarin.tamano}` },
-        { desde: 0.34, hasta: 0.67, titulo: "Al abrirlo", texto: mandarin.notas.salida.slice(0, 3).join(" · ") },
+        { desde: 0, hasta: 0.31, titulo: mandarin.nombre, texto: `${mandarin.marca} · ${mandarin.tamano}` },
+        { desde: 0.31, hasta: 0.67, titulo: "Al abrirlo", texto: mandarin.notas.salida.slice(0, 3).join(" · ") },
         { desde: 0.67, hasta: 1, titulo: "Lo que queda en la piel", texto: [...mandarin.notas.corazon, ...mandarin.notas.fondo].slice(0, 4).join(" · ") },
       ]
     : [];
@@ -130,7 +132,7 @@ export default async function PaginaInicio() {
         <SecuenciaScroll
           carpeta="/secuencias/mandarin-sky"
           carpetaVertical="/secuencias/mandarin-sky-movil"
-          total={144}
+          total={168}
           etiqueta={`${mandarin.nombre}, de cerca`}
           capitulos={capitulos}
         />

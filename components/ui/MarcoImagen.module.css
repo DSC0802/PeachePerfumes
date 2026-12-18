@@ -6,14 +6,17 @@
   overflow: hidden;
   border-radius: var(--radius-lg);
   /* Escenario: gris cálido por defecto; teñido por la familia si se conoce. */
+  /* Vitral habanero: la luz del cristal entra desde arriba y se posa en la losa. */
   background:
-    radial-gradient(120% 80% at 50% 105%, color-mix(in srgb, var(--tinta, transparent) 14%, transparent), transparent 60%),
+    radial-gradient(110% 60% at 50% -5%, color-mix(in srgb, var(--tinta, transparent) 22%, transparent), transparent 70%),
+    linear-gradient(to bottom, transparent 82%, color-mix(in srgb, var(--color-plomo) 6%, transparent) 82%),
     var(--escenario, var(--color-photo));
 }
 
-/* Recorte fijo por contexto (§14.3) */
+/* Recorte fijo por contexto (§14.3). La tarjeta es una hornacina de medio punto. */
 .marco--tarjeta {
   aspect-ratio: 4 / 5;
+  border-radius: var(--arco);
 }
 
 .marco--hero {

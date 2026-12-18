@@ -97,6 +97,10 @@ export default function MarcoImagen({
           sizes={sizes ?? SIZES[variante]}
           priority={prioridad}
           onError={() => setFalla(true)}
+          // Si la foto ya falló antes de hidratar, onError no llega: se comprueba al montar.
+          ref={(el) => {
+            if (el && el.complete && el.naturalWidth === 0) setFalla(true);
+          }}
         />
       ) : frascoReal(slug) ? (
         // eslint-disable-next-line @next/next/no-img-element

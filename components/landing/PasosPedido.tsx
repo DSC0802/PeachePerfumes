@@ -34,7 +34,7 @@ export default function PasosPedido() {
         <ListaEscalonada className={styles.pasos}>
           {PASOS.map((paso, i) => (
             <ElementoEscalonado key={paso.titulo} className={styles.paso}>
-              <span className={`${styles.numero} cifras`} aria-hidden="true">
+              <span className={styles.numero} aria-hidden="true">
                 {i + 1}
               </span>
               <h3 className={styles.pasoTitulo}>{paso.titulo}</h3>

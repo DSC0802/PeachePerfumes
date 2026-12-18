@@ -17,18 +17,21 @@
   gap: var(--space-2);
 }
 
-/* Moderno: píldoras en minúsculas; la página actual, con fondo suave. */
+/* Vitral habanero: rótulos en versal espaciada; la página actual queda bajo
+   un arco de medio punto teñido de luz ámbar. */
 .enlace {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target);
-  padding-inline: var(--space-3);
-  border-radius: var(--radius-pill);
+  padding-inline: var(--space-4);
+  border-radius: var(--arco);
   color: var(--color-text-muted);
   font-family: var(--font-sans);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  font-stretch: 112%;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
   text-decoration: none;
   text-decoration-thickness: var(--rule-width);
   text-underline-offset: 0.45em;
@@ -44,15 +47,17 @@
 
 .enlace[aria-current="page"] {
   color: var(--color-text);
-  background-color: var(--color-surface-alt);
+  background-color: var(--cristal-ambar-luz);
 }
 
 /* En el menú lateral del móvil los enlaces son titulares de índice. */
 .navegacion--vertical .enlace {
   font-family: var(--font-display);
   font-size: var(--font-size-h3);
-  font-weight: var(--font-weight-regular);
-  letter-spacing: var(--letter-spacing-tight);
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -0.02em;
   text-transform: none;
+  border-radius: 0;
   border-bottom: var(--rule-width) solid var(--color-border);
 }

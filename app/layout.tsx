@@ -38,6 +38,16 @@ const archivo = localFont({
   display: "swap",
   declarations: [{ prop: "font-stretch", value: "62% 125%" }]});
 
+/* Vitral habanero (2026-12-18): Anybody (OFL), grotesca de rótulo con ejes de
+   peso y anchura, para titulares y nombres de perfume. */
+const anybody = localFont({
+  src: "./fonts/Anybody-variable-latin.woff2",
+  weight: "100 900",
+  variable: "--fuente-anybody",
+  display: "swap",
+  declarations: [{ prop: "font-stretch", value: "50% 150%" }],
+});
+
 const urlBase = "https://peache-perfumes.vercel.app";
 
 export const metadata: Metadata = {
@@ -85,7 +95,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     : null;
 
   return (
-    <html lang="es" suppressHydrationWarning className={`${bodoni.variable} ${archivo.variable} ${mergian.variable}`}>
+    <html lang="es" suppressHydrationWarning className={`${bodoni.variable} ${archivo.variable} ${anybody.variable} ${mergian.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
       </head>
