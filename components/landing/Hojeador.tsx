@@ -117,6 +117,7 @@ export default function Hojeador({ productos }: { productos: Producto[] }) {
                 className={styles.foto}
                 familia={producto.familia}
                 marca={producto.marca}
+                slug={producto.slug}
               />
               <div className={styles.texto}>
                 <p className={`${styles.numero} cifras`} aria-hidden="true">

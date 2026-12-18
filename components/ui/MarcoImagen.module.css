@@ -101,3 +101,17 @@
   font-weight: 700;
   letter-spacing: 0.12em;
 }
+
+/* Recorte real del frasco (PNG con transparencia), de pie sobre el escenario. */
+.recorte {
+  position: absolute;
+  inset-inline: 0;
+  margin-inline: auto;
+  bottom: 9%;
+  height: 76%;
+  width: auto;
+  max-width: 80%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 14px rgb(0 0 0 / 0.16));
+  transition: transform 700ms var(--ease-out);
+}

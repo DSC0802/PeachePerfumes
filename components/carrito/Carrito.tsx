@@ -29,6 +29,7 @@ function Linea({ linea }: { linea: ItemCarrito }) {
           className={styles.imagenMarco}
           familia={producto.familia}
           marca={producto.marca}
+          slug={producto.slug}
         />
       </div>
       <div className={styles.datos}>

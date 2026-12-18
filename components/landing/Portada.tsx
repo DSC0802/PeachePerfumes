@@ -138,6 +138,7 @@ export default function Portada({ titulo, entradilla = ESLOGAN, producto }: Port
                 className={styles.miniatura}
                 familia={producto.familia}
                 marca={producto.marca}
+                slug={producto.slug}
               />
               <div className={styles.ficha}>
                 <p className={styles.etiqueta}>Selección del mes</p>

@@ -4,6 +4,9 @@ import Hojeador from "@/components/landing/Hojeador";
 import PasosPedido from "@/components/landing/PasosPedido";
 import Portada from "@/components/landing/Portada";
 import SeccionDestacados from "@/components/landing/SeccionDestacados";
+import EscaparateScroll from "@/components/landing/EscaparateScroll";
+import FraseScroll from "@/components/landing/FraseScroll";
+import { FRASCOS_REALES } from "@/components/ui/frascosReales";
 import SeccionExplorar, { type FilaFamilia } from "@/components/landing/SeccionExplorar";
 import SeccionMarcas, { type FilaMarca } from "@/components/landing/SeccionMarcas";
 import { FAMILIAS } from "@/components/landing/familias";
@@ -111,6 +114,10 @@ export default async function PaginaInicio() {
     <>
       {/* El eslogan sale del propio componente (ESLOGAN en Portada.tsx). */}
       <Portada titulo="Perfumes originales que pagas al recibir" producto={enPortada} />
+
+      <FraseScroll frase="Perfumes originales, con asesoría y sin pagar por adelantado: pagas cuando lo tienes en la mano." />
+
+      <EscaparateScroll productos={todos.filter((p) => p.slug in FRASCOS_REALES)} />
 
       <SeccionDestacados productos={destacados} total={todos.length} />
 

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { Producto } from "@/lib/catalogo";
 import { useCarrito } from "@/components/carrito/CarritoContexto";
 import Boton from "@/components/ui/Boton";
+import { volarALaBolsa } from "@/components/movimiento/vueloBolsa";
 import styles from "./BotonAnadir.module.css";
 
 /**
@@ -28,8 +29,9 @@ export default function BotonAnadir({
     [],
   );
 
-  const anadir = () => {
+  const anadir = (evento?: MouseEvent<HTMLElement>) => {
     agregarProducto(producto);
+    if (evento?.currentTarget) volarALaBolsa(evento.currentTarget);
     setAviso(`${producto.nombre} añadido al carrito`);
     if (temporizador.current) clearTimeout(temporizador.current);
     temporizador.current = setTimeout(() => setAviso(""), 3000);

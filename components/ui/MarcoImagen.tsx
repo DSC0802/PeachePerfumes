@@ -5,6 +5,7 @@ import type { ReactElement } from "react";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { FamiliaOlfativa } from "@/lib/catalogo";
+import { frascoReal } from "./frascosReales";
 import styles from "./MarcoImagen.module.css";
 
 /**
@@ -28,6 +29,8 @@ export interface MarcoImagenProps {
   familia?: FamiliaOlfativa;
   /** Marca que se lee en la etiqueta del frasco ilustrado (sin foto). */
   marca?: string;
+  /** Sin foto: si hay un recorte real del frasco (frascosReales.ts), se usa. */
+  slug?: string;
 }
 
 const SIZES: Record<VarianteMarco, string> = {
@@ -44,7 +47,7 @@ const SIZES: Record<VarianteMarco, string> = {
 function FrascoIlustrado({ marca }: { marca?: string }): ReactElement {
   const rotulo = (marca ?? "Peache").trim().toUpperCase().slice(0, 14);
   return (
-    <svg className={styles.frasco} viewBox="0 0 120 160" aria-hidden="true">
+    <svg className={styles.frasco} viewBox="0 0 120 160" aria-hidden="true" data-frasco="">
       <ellipse cx="60" cy="152" rx="36" ry="4.5" className={styles.sombra} />
       <rect x="45" y="6" width="30" height="26" rx="5" className={styles.tapon} />
       <rect x="51" y="31" width="18" height="10" rx="2" className={styles.cuello} />
@@ -67,6 +70,7 @@ export default function MarcoImagen({
   className,
   familia,
   marca,
+  slug,
 }: MarcoImagenProps) {
   const [falla, setFalla] = useState(false);
   const hayFoto = Boolean(imagen?.src) && !falla;
@@ -93,6 +97,16 @@ export default function MarcoImagen({
           sizes={sizes ?? SIZES[variante]}
           priority={prioridad}
           onError={() => setFalla(true)}
+        />
+      ) : frascoReal(slug) ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          className={styles.recorte}
+          data-frasco=""
+          src={frascoReal(slug)}
+          alt={imagen?.alt ?? ""}
+          loading={prioridad ? "eager" : "lazy"}
+          decoding="async"
         />
       ) : (
         <span className={styles.placeholder} aria-hidden="true">

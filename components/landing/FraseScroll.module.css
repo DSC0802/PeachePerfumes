@@ -1,0 +1,26 @@
+/* Frase que se enciende con el scroll. */
+
+.seccion {
+  padding-block: var(--space-12);
+}
+
+.frase {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.2rem + 4.6vw, 5.5rem);
+  font-weight: var(--font-weight-bold);
+  font-stretch: 86%;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.palabra {
+  display: inline;
+}
+
+/* Sin el efecto con «reducir movimiento»: la frase se lee entera. */
+@media (prefers-reduced-motion: reduce) {
+  .palabra > span {
+    opacity: 1 !important;
+  }
+}

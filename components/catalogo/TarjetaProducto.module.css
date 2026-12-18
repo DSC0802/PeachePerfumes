@@ -46,13 +46,91 @@
     transform: scale(1.03);
   }
 
-  /* Sin foto: el frasco ilustrado se eleva un poco. */
-  .enlace:hover .media :global(svg) {
-    transform: translateY(-6px) scale(1.04);
+  /* El frasco (recorte real o ilustrado) se levanta y gira un poco. */
+  .enlace:hover .media :global([data-frasco]) {
+    transform: translateY(-12px) rotate(-5deg) scale(1.05);
+  }
+
+  .enlace:hover .brillo {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .enlace:hover .spray i {
+    animation: tarjeta-spray 1100ms var(--ease-out) forwards;
+  }
+
+  .enlace:hover .spray i:nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .enlace:hover .spray i:nth-child(3) {
+    animation-delay: 160ms;
   }
 
   .enlace:hover .nombre {
     background-size: 100% 1px;
+  }
+}
+
+/* Brillo del color de la familia, bajo el frasco. */
+.brillo {
+  position: absolute;
+  inset: auto 8% -18% 8%;
+  height: 60%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--tinta, var(--color-accent)) 45%, transparent), transparent);
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform 700ms var(--ease-out);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Nube de spray que sale junto al tapón. */
+.spray {
+  position: absolute;
+  top: 10%;
+  left: 54%;
+  width: 40%;
+  height: 30%;
+  pointer-events: none;
+}
+
+.spray i {
+  position: absolute;
+  left: 0;
+  top: 40%;
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0));
+  opacity: 0;
+}
+
+.spray i:nth-child(2) {
+  width: 48%;
+  top: 10%;
+}
+
+.spray i:nth-child(3) {
+  width: 32%;
+  top: 55%;
+}
+
+@keyframes tarjeta-spray {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3);
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(70%, -40%) scale(1.6);
   }
 }
 
@@ -134,7 +212,12 @@
 
   .enlace:hover,
   .enlace:hover .media :global(img),
-  .enlace:hover .media :global(svg) {
+  .enlace:hover .media :global(svg),
+  .enlace:hover .media :global([data-frasco]) {
     transform: none;
+  }
+
+  .spray {
+    display: none;
   }
 }

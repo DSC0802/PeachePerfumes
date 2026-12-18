@@ -67,6 +67,7 @@ export default function Cabecera({ cuenta }: CabeceraProps = {}) {
           <button
             type="button"
             className={styles.carrito}
+            data-bolsa=""
             aria-label={etiquetaCarrito}
             aria-haspopup="dialog"
             onClick={() => setCarritoAbierto(true)}
