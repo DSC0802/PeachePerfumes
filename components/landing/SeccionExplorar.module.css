@@ -1,15 +1,23 @@
-/* Familias olfativas (vitral habanero, 2026-12-18): una ventana de cristales
-   unidos por plomo. Cada familia es un paño de su luz; al pasar el puntero el
-   paño se enciende con su cristal y la flecha avanza. */
+/* Índice de la revista: filas entre filetes, cada una un enlace al catálogo
+   filtrado por familia. */
 
 .seccion {
-  padding-block: var(--section-gap);
+  padding-block: var(--space-10);
+  border-top: var(--rule-width-strong) solid var(--color-rule);
 }
 
 .cabecera {
   display: grid;
   gap: var(--space-3);
-  margin-bottom: var(--space-7);
+  margin-bottom: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+  .cabecera {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-8);
+  }
 }
 
 .titulo {
@@ -17,103 +25,101 @@
 }
 
 .apoyo {
-  max-width: 36rem;
+  max-width: 52ch;
   color: var(--color-text-muted);
 }
 
 .indice {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 4px;
-  padding: 4px;
+  margin: 0;
+  padding: 0;
   list-style: none;
-  background-color: var(--color-plomo);
-  border-radius: var(--radius);
-}
-
-.celda {
-  display: flex;
+  border-top: var(--rule-width) solid var(--color-rule);
 }
 
 .fila {
-  position: relative;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-2);
-  min-height: 11rem;
-  padding: var(--space-5);
-  background:
-    radial-gradient(80% 90% at 30% 0%, rgb(255 255 255 / 0.55), transparent 70%),
-    var(--escenario, var(--color-surface-alt));
-  color: var(--color-text);
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  grid-template-areas:
+    "orden nombre"
+    ". notas";
+  align-items: baseline;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  padding-block: var(--space-4);
+  border-bottom: var(--rule-width) solid var(--color-border);
+  color: inherit;
   text-decoration: none;
-  transition:
-    background-color var(--duration-slow) var(--ease-out),
-    color var(--duration-slow) var(--ease-out);
+}
+
+@media (min-width: 768px) {
+  .fila {
+    grid-template-columns: 3rem minmax(10rem, 1fr) minmax(0, 1fr) auto;
+    grid-template-areas: "orden nombre notas flecha";
+    padding-block: var(--space-5);
+  }
 }
 
 .orden {
+  grid-area: orden;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
-  color: var(--tinta, var(--color-text-muted));
+  color: var(--color-text-subtle);
 }
 
 .nombre {
-  margin-top: auto;
+  grid-area: nombre;
   font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 500;
   font-size: var(--font-size-h2);
-  font-weight: 800;
-  font-stretch: 120%;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  justify-self: start;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size var(--duration-slow) var(--ease-out);
 }
 
 .notas {
-  font-size: var(--font-size-sm);
+  grid-area: notas;
   color: var(--color-text-muted);
-  text-transform: lowercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .flecha {
-  position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  color: var(--tinta, var(--color-text));
-  transition: transform var(--duration-slow) var(--ease-out);
+  display: none;
+  grid-area: flecha;
+  align-self: center;
+  color: var(--color-text);
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .fila:hover {
-    background: var(--tinta);
-    color: #fff;
+@media (min-width: 768px) {
+  .flecha {
+    display: block;
   }
+}
 
-  .fila:hover .orden,
-  .fila:hover .notas,
-  .fila:hover .flecha {
-    color: #fff;
-  }
+.fila:hover .nombre,
+.fila:focus-visible .nombre {
+  background-size: 100% 1px;
+}
 
-  .fila:hover .flecha {
-    transform: translateX(4px);
-  }
+.fila:hover .flecha,
+.fila:focus-visible .flecha {
+  transform: translateX(4px);
 }
 
 .categorias {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-2) var(--space-5);
   margin-top: var(--space-6);
 }
 
 .categoriasRotulo {
-  margin-right: var(--space-2);
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
 }
@@ -121,50 +127,20 @@
 .categoria {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 0 var(--space-4);
-  border: var(--border-width) solid var(--color-text);
-  border-radius: var(--radius);
-  background-color: var(--color-surface);
+  min-height: var(--touch-target);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
   color: var(--color-text);
-  text-decoration: none;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.categoria:hover {
-  background-color: var(--color-text);
-  color: var(--color-bg);
-}
-
-@media (min-width: 640px) {
-  .indice {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .indice {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .cabecera {
-    grid-template-columns: 1fr 1fr;
-    align-items: end;
-  }
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fila,
+  .nombre,
   .flecha {
     transition: none;
-  }
-
-  .fila:hover,
-  .fila:hover .flecha {
-    transform: none;
   }
 }

@@ -3,23 +3,17 @@ import { catalogo, type Producto } from "@/lib/catalogo";
 import Hojeador from "@/components/landing/Hojeador";
 import PasosPedido from "@/components/landing/PasosPedido";
 import Portada from "@/components/landing/Portada";
-import SeccionDestacados from "@/components/landing/SeccionDestacados";
-import EscaparateScroll from "@/components/landing/EscaparateScroll";
-import FraseScroll from "@/components/landing/FraseScroll";
-import SecuenciaScroll from "@/components/landing/SecuenciaScroll";
-import { FRASCOS_REALES } from "@/components/ui/frascosReales";
 import SeccionExplorar, { type FilaFamilia } from "@/components/landing/SeccionExplorar";
 import SeccionMarcas, { type FilaMarca } from "@/components/landing/SeccionMarcas";
 import { FAMILIAS } from "@/components/landing/familias";
 
 /**
- * Portada moderna (2026-12-18): titular y foto real de los perfumes →
- * destacados en rejilla → un perfume por página que se hojea → familias →
- * marcas → cómo comprar. Datos desde `@/lib/catalogo`.
+ * Portada (mundo «revista de perfumes», 2026-11-07): portada con el perfume
+ * destacado → «En este número», un perfume por página que se hojea →
+ * índice por familias → por marcas → cómo comprar. Datos desde `@/lib/catalogo`.
  */
 
 const LIMITE_PAGINAS = 8;
-const LIMITE_DESTACADOS = 8;
 
 export const metadata: Metadata = {
   description:
@@ -101,48 +95,14 @@ export default async function PaginaInicio() {
     catalogo.listarProductos(),
     catalogo.listarCategorias(),
   ]);
-  // Portada: el Mandarin Sky si está (tiene recorte real para el arco); si no, el de más stock.
-  const enPortada =
-    todos.find((p) => p.slug === "odyssey-mandarin-sky-elixir-edp") ?? (await productoConMasStock());
+  const enPortada = await productoConMasStock();
   // Las páginas del número: todos los productos sin repetir el de portada.
-  // Secuencia cinemática del frasco (clip hecho con HyperFrames → fotogramas con FFmpeg).
-  const mandarin = todos.find((p) => p.slug === "odyssey-mandarin-sky-elixir-edp");
-  const capitulos = mandarin
-    ? [
-        { desde: 0, hasta: 0.31, titulo: mandarin.nombre, texto: `${mandarin.marca} · ${mandarin.tamano}` },
-        { desde: 0.31, hasta: 0.67, titulo: "Al abrirlo", texto: mandarin.notas.salida.slice(0, 3).join(" · ") },
-        { desde: 0.67, hasta: 1, titulo: "Lo que queda en la piel", texto: [...mandarin.notas.corazon, ...mandarin.notas.fondo].slice(0, 4).join(" · ") },
-      ]
-    : [];
-
   const paginas = todos.filter((p) => p.slug !== enPortada?.slug).slice(0, LIMITE_PAGINAS);
-  // Destacados: los marcados como tales; si no llegan a 4, se completan con el resto.
-  const marcados = todos.filter((p) => p.destacado);
-  const destacados = (marcados.length >= 4
-    ? marcados
-    : [...marcados, ...todos.filter((p) => !p.destacado)]
-  ).slice(0, LIMITE_DESTACADOS);
 
   return (
     <>
       {/* El eslogan sale del propio componente (ESLOGAN en Portada.tsx). */}
-      <Portada titulo="Perfumes originales que pagas al recibir" producto={enPortada} />
-
-      {mandarin ? (
-        <SecuenciaScroll
-          carpeta="/secuencias/mandarin-sky"
-          carpetaVertical="/secuencias/mandarin-sky-movil"
-          total={168}
-          etiqueta={`${mandarin.nombre}, de cerca`}
-          capitulos={capitulos}
-        />
-      ) : null}
-
-      <FraseScroll frase="Perfumes originales, con asesoría y sin pagar por adelantado: pagas cuando lo tienes en la mano." />
-
-      <EscaparateScroll productos={todos.filter((p) => p.slug in FRASCOS_REALES)} />
-
-      <SeccionDestacados productos={destacados} total={todos.length} />
+      <Portada titulo="Perfumes originales en " producto={enPortada} />
 
       <Hojeador productos={paginas} />
 

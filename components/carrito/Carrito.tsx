@@ -27,9 +27,6 @@ function Linea({ linea }: { linea: ItemCarrito }) {
           variante="tarjeta"
           imagen={{ src: producto.imagen.src }}
           className={styles.imagenMarco}
-          familia={producto.familia}
-          marca={producto.marca}
-          slug={producto.slug}
         />
       </div>
       <div className={styles.datos}>

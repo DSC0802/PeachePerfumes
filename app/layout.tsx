@@ -7,7 +7,6 @@ import localFont from "next/font/local";
 import "./globals.css";
 import PiePagina from "@/components/layout/PiePagina";
 import { CarritoProveedor } from "@/components/carrito/CarritoContexto";
-import ProveedorMovimiento from "@/components/movimiento/ProveedorMovimiento";
 import { MonedaProveedor } from "@/components/moneda/MonedaContexto";
 import { cookies } from "next/headers";
 import { leerPreferencia, NOMBRE_COOKIE_MONEDA } from "@/lib/moneda/conversion";
@@ -37,16 +36,6 @@ const archivo = localFont({
   variable: "--fuente-archivo",
   display: "swap",
   declarations: [{ prop: "font-stretch", value: "62% 125%" }]});
-
-/* Vitral habanero (2026-12-18): Anybody (OFL), grotesca de rótulo con ejes de
-   peso y anchura, para titulares y nombres de perfume. */
-const anybody = localFont({
-  src: "./fonts/Anybody-variable-latin.woff2",
-  weight: "100 900",
-  variable: "--fuente-anybody",
-  display: "swap",
-  declarations: [{ prop: "font-stretch", value: "50% 150%" }],
-});
 
 const urlBase = "https://peache-perfumes.vercel.app";
 
@@ -95,14 +84,13 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     : null;
 
   return (
-    <html lang="es" suppressHydrationWarning className={`${bodoni.variable} ${archivo.variable} ${anybody.variable} ${mergian.variable}`}>
+    <html lang="es" suppressHydrationWarning className={`${bodoni.variable} ${archivo.variable} ${mergian.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
       </head>
       <body>
         <MonedaProveedor monedaInicial={monedaInicial} tasa={tasa}>
         <CarritoProveedor>
-        <ProveedorMovimiento>
           <a href="#contenido" className="saltar-al-contenido">
             Saltar al contenido
           </a>
@@ -111,7 +99,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             {children}
           </main>
           <PiePagina />
-        </ProveedorMovimiento>
         </CarritoProveedor>
         </MonedaProveedor>
       </body>

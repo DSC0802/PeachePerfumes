@@ -1,308 +1,274 @@
-/* Portada «vitral habanero» (2026-12-18): titular y compra a la izquierda;
-   a la derecha un arco de medio punto con su vitral, el frasco de pie en la
-   luz y la luz de colores cayendo sobre el suelo de losa. */
+/* Portada: titular y eslogan a la izquierda; a la derecha un escaparate con la
+   foto del perfume en grande (centrada, sin recortar) y su ficha debajo.
+   Mobile-first: una columna; desde 1024px, dos columnas iguales. */
 
 .portada {
+  padding-block: var(--space-5) var(--space-9);
+}
+
+/* ---------- Cabecera de la revista ---------- */
+.edicion {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: center;
+  padding-block: var(--space-3);
+  border-block: var(--rule-width) solid var(--color-rule);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.edicion span:first-child {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .edicion span:first-child {
+    display: inline;
+  }
+
+  .edicion {
+    grid-auto-flow: column;
+    justify-content: space-between;
+    justify-items: start;
+  }
+}
+
+/* ---------- Banner (sólo móvil y tablet) ----------
+   Imagen a sangre bajo la cabecera, pequeña y apaisada, como en una portada
+   de revista. La caja tiene la proporción exacta de la imagen (1672×941), así
+   que no se recorta ni se deforma. El titular va debajo.
+   Desde 1024px se oculta: allí manda el escaparate de la derecha. */
+.bannerMovil {
   position: relative;
+  aspect-ratio: 1672 / 941;
+  margin-top: var(--space-4);
+  margin-inline: calc(-1 * var(--container-padding));
   overflow: hidden;
-  padding-block: var(--space-6) 0;
-  /* Pared de cal arriba, suelo de losa hidráulica abajo. */
-  background:
-    linear-gradient(to bottom, transparent 0 78%, var(--color-surface-alt) 78%),
-    var(--color-bg);
+  background-color: var(--color-photo);
 }
 
-/* Junta de las losas: rejilla fina sobre el suelo. */
-.portada::after {
-  content: "";
-  position: absolute;
-  inset: 78% 0 0;
-  background-image:
-    linear-gradient(to right, var(--color-rule) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-rule) 1px, transparent 1px);
-  background-size: 72px 72px;
-  pointer-events: none;
-  z-index: 0;
+.bannerImagen {
+  object-fit: cover;
+  object-position: center;
 }
 
-.rejilla {
-  position: relative;
-  z-index: 1;
+@media (min-width: 1024px) {
+  .bannerMovil {
+    display: none;
+  }
+}
+
+/* ---------- Rejilla ---------- */
+.rejilla,
+.rejillaSola {
   display: grid;
   gap: var(--space-7);
+  padding-top: var(--space-6);
 }
 
+@media (min-width: 1024px) {
+  .rejilla {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-9);
+    align-items: center;
+    padding-top: var(--space-9);
+  }
+}
+
+/* ---------- Izquierda: texto ---------- */
 .texto {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding-bottom: var(--space-8);
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  align-content: center;
+}
+
+.kicker {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-accent);
 }
 
 .titulo {
-  font-size: clamp(2.5rem, 1.2rem + 3.4vw, 4.6rem);
-  font-weight: 850;
-  font-stretch: 118%;
-  line-height: 0.94;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.5rem, 11vw, 3.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-/* Cada palabra sube desde detrás de su propia línea. */
-.palabraMarco {
-  display: inline-block;
-  overflow: hidden;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
-  vertical-align: top;
+@media (min-width: 1024px) {
+  .titulo {
+    font-size: var(--font-size-display);
+  }
 }
 
-.palabra {
+/* El logotipo cierra el titular. Su PNG trae aire alrededor, así que se
+   agranda por encima de 1em para que las letras igualen a las del texto.
+   Ajusta sólo --logo-escala (1.1 = 10 % más alto) si hay que afinar. */
+.logoPeache {
+  --logo-escala: 1.35;
   display: inline-block;
-  will-change: transform;
+  height: calc(1em * var(--logo-escala));
+  width: auto;
+  margin-left: 0.08em;
+  /* Márgenes negativos: el logo crece sin ensanchar la interlínea. */
+  margin-block: calc(-0.2em * var(--logo-escala));
+  vertical-align: calc(-0.16em * var(--logo-escala));
 }
 
 .entradilla {
-  max-width: 30rem;
-  margin-top: var(--space-5);
+  max-width: 34ch;
   font-size: var(--font-size-body-lg);
   line-height: var(--line-height-body);
   color: var(--color-text-muted);
 }
 
-/* ---------- El perfume de portada: ficha de rótulo, sin caja ---------- */
-
-.destacado {
-  width: 100%;
-  max-width: 34rem;
-  margin-top: var(--space-6);
-  padding-top: var(--space-5);
-  border-top: var(--rule-width-strong) solid var(--color-text);
+.lema {
+  display: none;
+  max-width: 36ch;
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-accent);
+  font-family: var(--font-display);
+  font-size: var(--font-size-h4);
+  font-style: italic;
+  line-height: var(--line-height-heading);
 }
 
-.meta {
-  font-size: var(--font-size-sm);
+@media (min-width: 1024px) {
+  .lema {
+    display: block;
+  }
+}
+
+/* En móvil el botón ocupa todo el ancho, como en la guía. */
+@media (max-width: 1023px) {
+  .texto > :last-child {
+    justify-self: stretch;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* ---------- Derecha: escaparate ---------- */
+.escaparate {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.foto {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+/* «Selección del mes»: la única pieza rosa de la portada junto al botón. */
+.etiquetaOferta {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  line-height: var(--line-height-label);
+  text-transform: uppercase;
+}
+
+/* La foto ocupa todo el ancho de la columna y se ve entera, centrada. */
+.marco {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 68svh;
+  background-color: var(--color-photo);
+}
+
+.marco :global(img) {
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (min-width: 1024px) {
+  .marco {
+    aspect-ratio: 5 / 6;
+    max-height: 74svh;
+  }
+}
+
+.pie {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-subtle);
+  text-align: center;
+}
+
+/* ---------- Ficha del perfume ---------- */
+.destacado {
+  display: grid;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--rule-width) solid var(--color-rule);
+}
+
+@media (min-width: 640px) {
+  .destacado {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--space-6);
+  }
+}
+
+.ficha {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.marca {
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
-  color: var(--color-text-muted);
 }
 
 .nombre {
-  margin-top: var(--space-2);
   font-size: var(--font-size-h3);
-  font-weight: 800;
-  font-stretch: 112%;
-  line-height: 1.02;
+  line-height: var(--line-height-tight);
 }
 
 .nombre a {
   color: inherit;
   text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
-  transition: background-size var(--duration-base) var(--ease-out);
 }
 
-.nombre a:hover {
-  background-size: 100% 2px;
+.nombre a:hover,
+.nombre a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
 }
 
+.meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* Precio y botón en una misma fila. */
 .compra {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3) var(--space-5);
-  margin-top: var(--space-5);
+  gap: var(--space-4);
 }
 
 .precio {
-  margin-right: var(--space-2);
-}
-
-.garantias {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  margin-top: var(--space-6);
-  padding: 0;
-  list-style: none;
-}
-
-.garantias li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-muted);
-}
-
-.garantias svg {
-  color: var(--cristal-esmeralda);
-}
-
-/* ---------- Escena: arco, vitral, frasco y luz ---------- */
-
-.escena {
-  position: relative;
-  order: -1;
-  display: grid;
-  justify-items: center;
-  align-items: end;
-}
-
-.arco {
-  position: relative;
-  z-index: 1;
-  width: min(78%, 17rem);
-  display: grid;
-  grid-template-rows: auto 1fr;
-  /* El marco de cantería del arco. */
-  padding: 14px 14px 0;
-  background-color: var(--color-surface);
-  border-radius: var(--arco);
-  box-shadow:
-    inset 0 0 0 1px var(--color-rule),
-    0 30px 60px -30px rgb(18 21 27 / 0.35);
-}
-
-.vitral {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.vitral [data-cristal] {
-  opacity: 0;
-  animation: cristal-enciende 900ms var(--ease-out) forwards;
-  animation-delay: calc(200ms + var(--i) * 70ms);
-}
-
-@keyframes cristal-enciende {
-  from {
-    opacity: 0;
-    filter: brightness(2.2);
-  }
-
-  to {
-    opacity: 1;
-    filter: brightness(1);
-  }
-}
-
-/* El vano de la puerta: la luz de color entra desde arriba. */
-.vano {
-  position: relative;
-  height: 15rem;
-  overflow: hidden;
-  background:
-    radial-gradient(120% 70% at 50% 0%, var(--cristal-ambar-luz), transparent 70%),
-    linear-gradient(to bottom, var(--color-surface), var(--color-bg));
-  border-top: 3px solid var(--color-plomo);
-}
-
-.frasco {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 7%;
-  height: 70%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.frasco img {
-  height: 100%;
-  min-height: 0;
-  width: auto;
-  max-width: 86%;
-  object-fit: contain;
-  filter: drop-shadow(0 26px 22px rgb(18 21 27 / 0.32));
-}
-
-/* La luz del vitral proyectada en el suelo, alargada y suave. */
-.luz {
-  display: none;
-  position: absolute;
-  z-index: 0;
-  left: 50%;
-  bottom: -2rem;
-  width: 44rem;
-  margin-left: -22rem;
-  transform-origin: 50% 100%;
-  pointer-events: none;
-}
-
-.luzVitral {
-  width: 100%;
-  height: auto;
-  display: block;
-  opacity: 0.35;
-  filter: blur(10px) saturate(1.4);
-  transform: perspective(500px) rotateX(64deg) scaleY(1.6);
-  transform-origin: 50% 100%;
-  mix-blend-mode: multiply;
-}
-
-.luzVitral :global(line),
-.luzVitral :global(g) {
-  display: none;
-}
-
-:root[data-theme="dark"] .luzVitral {
-  mix-blend-mode: screen;
-  opacity: 0.45;
-}
-
-@media (min-width: 900px) {
-  .portada {
-    padding-top: var(--space-8);
-    background:
-      linear-gradient(to bottom, transparent 0 84%, var(--color-surface-alt) 84%),
-      var(--color-bg);
-  }
-
-  .portada::after {
-    inset: 84% 0 0;
-  }
-
-  .rejilla {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    align-items: end;
-    gap: var(--space-8);
-    min-height: calc(100svh - var(--header-height) - var(--space-8) - 6px);
-  }
-
-  .texto {
-    align-self: center;
-    padding-block: var(--space-5) var(--space-6);
-  }
-
-  .escena {
-    order: 0;
-    min-height: 100%;
-  }
-
-  .luz {
-    display: block;
-  }
-
-  .arco {
-    width: min(100%, 25rem);
-  }
-
-  .vano {
-    height: clamp(15rem, 100svh - var(--header-height) - 27rem, 24rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vitral [data-cristal] {
-    animation: none;
-    opacity: 1;
-  }
-
-  .luz,
-  .frasco {
-    transform: none !important;
-  }
+  font-size: var(--font-size-price);
 }

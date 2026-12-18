@@ -2,8 +2,7 @@
 
 import type { Categoria, Producto } from "@/lib/catalogo";
 import { nombreFamilia } from "@/components/landing/familias";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { volarALaBolsa } from "@/components/movimiento/vueloBolsa";
+import { useEffect, useRef, useState } from "react";
 import Boton from "@/components/ui/Boton";
 import Enlace from "@/components/ui/Enlace";
 import Etiqueta from "@/components/ui/Etiqueta";
@@ -39,9 +38,8 @@ export default function FichaProducto({ producto, categoria }: FichaProductoProp
     [],
   );
 
-  const manejarAgregarAlCarrito = (evento?: MouseEvent<HTMLElement>) => {
+  const manejarAgregarAlCarrito = () => {
     agregarProducto(producto);
-    if (evento?.currentTarget) volarALaBolsa(evento.currentTarget);
     setConfirmacion(true);
     // Pulsaciones seguidas reinician la ventana en vez de apilar temporizadores.
     if (temporizador.current) clearTimeout(temporizador.current);
@@ -71,9 +69,6 @@ export default function FichaProducto({ producto, categoria }: FichaProductoProp
             prioridad
             sizes="(max-width: 1024px) 100vw, 50vw"
             className={styles.foto}
-            familia={producto.familia}
-            marca={producto.marca}
-            slug={producto.slug}
           />
         </div>
 

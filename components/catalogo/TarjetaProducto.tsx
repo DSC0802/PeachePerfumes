@@ -1,6 +1,4 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import type { FamiliaOlfativa } from "@/lib/catalogo";
 import Etiqueta from "@/components/ui/Etiqueta";
 import MarcoImagen from "@/components/ui/MarcoImagen";
 import Precio from "@/components/ui/Precio";
@@ -16,8 +14,6 @@ export interface DatosTarjeta {
   nombre: string;
   /** Procedencia: la marca, cosida al talón. */
   marca?: string;
-  /** Tiñe el escenario del frasco. */
-  familia?: FamiliaOlfativa;
   meta?: string;
   precio?: number;
   moneda?: string;
@@ -37,28 +33,11 @@ export default function TarjetaProducto({ producto, className }: TarjetaProducto
   return (
     <article className={clases}>
       <Link href={`/producto/${producto.slug}`} className={styles.enlace}>
-        <div
-          className={styles.media}
-          style={
-            producto.familia
-              ? ({ "--tinta": `var(--familia-tinta-${producto.familia})` } as CSSProperties)
-              : undefined
-          }
-        >
+        <div className={styles.media}>
           <MarcoImagen
             variante="tarjeta"
             imagen={producto.imagen ? { src: producto.imagen.src } : undefined}
-            familia={producto.familia}
-            marca={producto.marca}
-            slug={producto.slug}
           />
-          {/* Tarjeta viva: brillo del color de la familia y nube de spray al pasar. */}
-          <span className={styles.brillo} aria-hidden="true" />
-          <span className={styles.spray} aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
           {producto.novedad || producto.agotado ? (
             <div className={styles.etiquetas}>
               {producto.novedad ? <Etiqueta variante="acento">Nuevo</Etiqueta> : null}

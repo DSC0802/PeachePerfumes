@@ -95,11 +95,10 @@
 
 /* El perfume es el titular mayor de su página. */
 .titulo {
-  font-size: clamp(2.4rem, 1.5rem + 2.6vw, 4rem);
-  font-weight: 850;
-  font-stretch: 112%;
-  line-height: 0.96;
-  letter-spacing: -0.03em;
+  font-size: var(--font-size-display);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 

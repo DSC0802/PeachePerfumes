@@ -17,47 +17,43 @@
   gap: var(--space-2);
 }
 
-/* Vitral habanero: rótulos en versal espaciada; la página actual queda bajo
-   un arco de medio punto teñido de luz ámbar. */
+/* Revista: versalitas espaciadas; la página actual, subrayada en tinta. */
 .enlace {
   display: inline-flex;
   align-items: center;
   min-height: var(--touch-target);
-  padding-inline: var(--space-4);
-  border-radius: var(--arco);
+  padding-inline: var(--space-2);
   color: var(--color-text-muted);
   font-family: var(--font-sans);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
-  font-stretch: 112%;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: transparent;
   text-decoration-thickness: var(--rule-width);
   text-underline-offset: 0.45em;
   transition:
     color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+    text-decoration-color var(--duration-fast) var(--ease-out);
 }
 
 .enlace:hover {
   color: var(--color-text);
-  background-color: var(--color-surface-alt);
+  text-decoration-color: currentColor;
 }
 
 .enlace[aria-current="page"] {
   color: var(--color-text);
-  background-color: var(--cristal-ambar-luz);
+  text-decoration-color: currentColor;
 }
 
 /* En el menú lateral del móvil los enlaces son titulares de índice. */
 .navegacion--vertical .enlace {
   font-family: var(--font-display);
   font-size: var(--font-size-h3);
-  font-weight: 800;
-  font-stretch: 118%;
-  letter-spacing: -0.02em;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-tight);
   text-transform: none;
-  border-radius: 0;
   border-bottom: var(--rule-width) solid var(--color-border);
 }

@@ -4,19 +4,13 @@
 .marco {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-lg);
-  /* Escenario: gris cálido por defecto; teñido por la familia si se conoce. */
-  /* Vitral habanero: la luz del cristal entra desde arriba y se posa en la losa. */
-  background:
-    radial-gradient(110% 60% at 50% -5%, color-mix(in srgb, var(--tinta, transparent) 22%, transparent), transparent 70%),
-    linear-gradient(to bottom, transparent 82%, color-mix(in srgb, var(--color-plomo) 6%, transparent) 82%),
-    var(--escenario, var(--color-photo));
+  /* Fondo de estudio: el mismo gris claro detrás de todas las fotos */
+  background-color: var(--color-photo);
 }
 
-/* Recorte fijo por contexto (§14.3). La tarjeta es una hornacina de medio punto. */
+/* Recorte fijo por contexto (§14.3) */
 .marco--tarjeta {
   aspect-ratio: 4 / 5;
-  border-radius: var(--arco);
 }
 
 .marco--hero {
@@ -43,78 +37,23 @@
   object-position: 50% 40%;
 }
 
-/* Sin foto: frasco ilustrado en el color de su familia (--tinta). */
+/* Placeholder de imagen: imagotipo provisional centrado, sin texto de error */
 .placeholder {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  color: var(--tinta, var(--color-text-subtle));
+  /* Revista: el hueco de la foto es discreto, sin el rosa de marca. */
+  color: var(--color-text-disabled);
 }
 
-.frasco {
-  width: 46%;
-  max-width: 260px;
+.imagotipo {
+  width: 22%;
   height: auto;
-  overflow: visible;
-  transition: transform 700ms var(--ease-out);
 }
 
-.sombra {
+.imagotipo text {
+  font-family: var(--font-brand-serif);
+  font-weight: var(--font-weight-bold);
   fill: currentColor;
-  opacity: 0.16;
-}
-
-.tapon {
-  fill: currentColor;
-  opacity: 0.92;
-}
-
-.cuello {
-  fill: currentColor;
-  opacity: 0.6;
-}
-
-.vidrio {
-  fill: color-mix(in srgb, currentColor 10%, var(--color-surface));
-  stroke: currentColor;
-  stroke-opacity: 0.35;
-  stroke-width: 1.2;
-}
-
-.liquido {
-  fill: currentColor;
-  opacity: 0.32;
-}
-
-.brillo {
-  fill: var(--color-surface);
-  opacity: 0.55;
-}
-
-.etiqueta {
-  fill: var(--color-surface);
-  opacity: 0.94;
-}
-
-.rotulo {
-  fill: currentColor;
-  font-family: var(--font-sans);
-  font-size: 7px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
-/* Recorte real del frasco (PNG con transparencia), de pie sobre el escenario. */
-.recorte {
-  position: absolute;
-  inset-inline: 0;
-  margin-inline: auto;
-  bottom: 9%;
-  height: 76%;
-  width: auto;
-  max-width: 80%;
-  object-fit: contain;
-  filter: drop-shadow(0 16px 14px rgb(0 0 0 / 0.16));
-  transition: transform 700ms var(--ease-out);
 }

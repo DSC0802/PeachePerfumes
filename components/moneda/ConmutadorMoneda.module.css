@@ -1,20 +1,18 @@
-/* Conmutador de moneda: control segmentado en píldora; la elegida, entintada. */
+/* Conmutador de moneda: dos casillas de formulario; la elegida, entintada. */
 
 .conmutador {
   display: inline-flex;
-  padding: 3px;
-  gap: 2px;
-  background-color: var(--color-surface-alt);
+  border: var(--border-width) solid var(--color-border-strong);
   border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .opcion {
   min-width: 44px;
-  min-height: 32px;
+  min-height: 36px;
   padding: 0 var(--space-2);
   border: 0;
-  border-radius: var(--radius);
-  background: transparent;
+  background: var(--color-surface);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
@@ -24,6 +22,10 @@
   transition:
     background-color var(--duration-fast) ease,
     color var(--duration-fast) ease;
+}
+
+.opcion + .opcion {
+  border-inline-start: var(--border-width) solid var(--color-border-strong);
 }
 
 .opcion:hover {
