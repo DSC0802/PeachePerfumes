@@ -6,6 +6,7 @@ import Portada from "@/components/landing/Portada";
 import SeccionDestacados from "@/components/landing/SeccionDestacados";
 import EscaparateScroll from "@/components/landing/EscaparateScroll";
 import FraseScroll from "@/components/landing/FraseScroll";
+import SecuenciaScroll from "@/components/landing/SecuenciaScroll";
 import { FRASCOS_REALES } from "@/components/ui/frascosReales";
 import SeccionExplorar, { type FilaFamilia } from "@/components/landing/SeccionExplorar";
 import SeccionMarcas, { type FilaMarca } from "@/components/landing/SeccionMarcas";
@@ -102,6 +103,16 @@ export default async function PaginaInicio() {
   ]);
   const enPortada = await productoConMasStock();
   // Las páginas del número: todos los productos sin repetir el de portada.
+  // Secuencia cinemática del frasco (clip hecho con HyperFrames → fotogramas con FFmpeg).
+  const mandarin = todos.find((p) => p.slug === "odyssey-mandarin-sky-elixir-edp");
+  const capitulos = mandarin
+    ? [
+        { desde: 0, hasta: 0.34, titulo: mandarin.nombre, texto: `${mandarin.marca} · ${mandarin.tamano}` },
+        { desde: 0.34, hasta: 0.67, titulo: "Al abrirlo", texto: mandarin.notas.salida.slice(0, 3).join(" · ") },
+        { desde: 0.67, hasta: 1, titulo: "Lo que queda en la piel", texto: [...mandarin.notas.corazon, ...mandarin.notas.fondo].slice(0, 4).join(" · ") },
+      ]
+    : [];
+
   const paginas = todos.filter((p) => p.slug !== enPortada?.slug).slice(0, LIMITE_PAGINAS);
   // Destacados: los marcados como tales; si no llegan a 4, se completan con el resto.
   const marcados = todos.filter((p) => p.destacado);
@@ -114,6 +125,16 @@ export default async function PaginaInicio() {
     <>
       {/* El eslogan sale del propio componente (ESLOGAN en Portada.tsx). */}
       <Portada titulo="Perfumes originales que pagas al recibir" producto={enPortada} />
+
+      {mandarin ? (
+        <SecuenciaScroll
+          carpeta="/secuencias/mandarin-sky"
+          carpetaVertical="/secuencias/mandarin-sky-movil"
+          total={144}
+          etiqueta={`${mandarin.nombre}, de cerca`}
+          capitulos={capitulos}
+        />
+      ) : null}
 
       <FraseScroll frase="Perfumes originales, con asesoría y sin pagar por adelantado: pagas cuando lo tienes en la mano." />
 

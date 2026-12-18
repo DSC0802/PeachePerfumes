@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import styles from "./SecuenciaScroll.module.css";
 
@@ -21,6 +21,8 @@ export type Capitulo = { desde: number; hasta: number; titulo: string; texto?: s
 type Props = {
   /** Carpeta en /public con los fotogramas, p. ej. "/secuencias/mandarin". */
   carpeta: string;
+  /** Versión vertical (pantallas más altas que anchas, p. ej. móviles). */
+  carpetaVertical?: string;
   /** Número de fotogramas (f_0001 … f_NNNN). */
   total: number;
   capitulos: Capitulo[];
@@ -40,8 +42,12 @@ function TextoCapitulo({
 }) {
   const { desde, hasta } = capitulo;
   const margen = Math.min(0.05, (hasta - desde) / 4);
-  const opacidad = useTransform(progreso, [desde, desde + margen, hasta - margen, hasta], [0, 1, 1, 0]);
-  const y = useTransform(progreso, [desde, desde + margen, hasta - margen, hasta], [32, 0, 0, -24]);
+  // El primer capítulo ya se ve al llegar y el último se queda hasta el final.
+  const entra = desde <= 0 ? 1 : 0;
+  const sale = hasta >= 1 ? 1 : 0;
+  const tramo = [desde, desde + margen, hasta - margen, hasta].map((v) => Math.min(1, Math.max(0, v)));
+  const opacidad = useTransform(progreso, tramo, [entra, 1, 1, sale]);
+  const y = useTransform(progreso, tramo, [entra ? 0 : 32, 0, 0, sale ? 0 : -24]);
   return (
     <motion.div className={styles.capitulo} style={{ opacity: opacidad, y }}>
       <h2 className={styles.titulo}>{capitulo.titulo}</h2>
@@ -50,11 +56,12 @@ function TextoCapitulo({
   );
 }
 
-export default function SecuenciaScroll({ carpeta, total, capitulos, pantallas = 4, etiqueta }: Props) {
+export default function SecuenciaScroll({ carpeta, carpetaVertical, total, capitulos, pantallas = 4, etiqueta }: Props) {
   const seccion = useRef<HTMLElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);
   const imagenes = useRef<HTMLImageElement[]>([]);
   const ultimo = useRef(-1);
+  const [fuente, setFuente] = useState(carpeta);
   const { scrollYProgress } = useScroll({ target: seccion, offset: ["start start", "end end"] });
 
   const dibujar = (i: number) => {
@@ -72,18 +79,28 @@ export default function SecuenciaScroll({ carpeta, total, capitulos, pantallas =
     ultimo.current = i;
   };
 
+  // En pantallas verticales usa el clip vertical, si lo hay.
+  useEffect(() => {
+    if (!carpetaVertical) return;
+    const consulta = window.matchMedia("(max-aspect-ratio: 1/1)");
+    const elegir = () => setFuente(consulta.matches ? carpetaVertical : carpeta);
+    elegir();
+    consulta.addEventListener("change", elegir);
+    return () => consulta.removeEventListener("change", elegir);
+  }, [carpeta, carpetaVertical]);
+
   // Precarga: el primero ya (póster), el resto en segundo plano.
   useEffect(() => {
     const lista: HTMLImageElement[] = [];
     for (let i = 0; i < total; i++) {
       const img = new Image();
       img.decoding = "async";
-      img.src = ruta(carpeta, i);
-      if (i === 0) img.onload = () => dibujar(0);
+      img.src = ruta(fuente, i);
+      if (i === 0) img.onload = () => dibujar(Math.max(ultimo.current, 0));
       lista.push(img);
     }
     imagenes.current = lista;
-  }, [carpeta, total]);
+  }, [fuente, total]);
 
   // Ajusta el lienzo a su caja (máx. densidad 2 para no pesar en móvil).
   useEffect(() => {
