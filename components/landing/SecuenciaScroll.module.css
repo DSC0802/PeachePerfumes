@@ -1,0 +1,62 @@
+/* Secuencia cinemática atada al scroll (2026-12-18). */
+
+.seccion {
+  position: relative;
+  background-color: var(--color-banda);
+}
+
+.fijo {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100svh - var(--header-height));
+  overflow: hidden;
+  color: var(--color-on-banda);
+}
+
+.lienzo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.capas {
+  position: relative;
+  height: 100%;
+  max-width: var(--container-wide);
+  margin-inline: auto;
+  padding: var(--space-8) var(--container-padding);
+}
+
+.capitulo {
+  position: absolute;
+  inset-inline: var(--container-padding);
+  bottom: var(--space-8);
+  max-width: 32rem;
+}
+
+.titulo {
+  font-size: clamp(2rem, 1.3rem + 3.5vw, 4.5rem);
+  font-weight: var(--font-weight-bold);
+  font-stretch: 86%;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  color: inherit;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
+}
+
+.texto {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-body);
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.4);
+}
+
+/* Sin movimiento: el póster queda quieto y los textos se ven todos, apilados. */
+@media (prefers-reduced-motion: reduce) {
+  .capitulo {
+    position: static;
+    opacity: 1 !important;
+    transform: none !important;
+    margin-top: var(--space-6);
+  }
+}
