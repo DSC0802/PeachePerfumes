@@ -2,11 +2,14 @@
  * Imágenes de producto almacenadas en Neon (bytea) — F3-C, D-F3C-IMAGENES.
  * - Las imágenes se guardan como datos binarios en la columna `imagen_datos`
  *   de la tabla `productos`, asociadas al `id` del producto.
- * - Se sirven mediante la ruta API `app/api/imagenes/[id]/route.ts`.
+ * - Se sirven mediante la ruta API `app/api/imagenes/[id]/route.ts`, con la URL
+ *   `/api/imagenes/<id>.<versión>`. La versión cambia con cada foto: así la CDN
+ *   puede guardarla un año sin enseñar una foto vieja y sin volver a leer la BD.
  * - En Vercel (serverless) el filesystem es solo lectura, por eso no usamos
  *   `node:fs/promises`; todo vive en PostgreSQL.
  */
-import { neon } from "@neondatabase/serverless";
+import { sql } from "drizzle-orm";
+import { obtenerBase } from "../auth/base";
 
 export const TAMANO_MAXIMO_IMAGEN = 4 * 1024 * 1024; // 4 MB
 
@@ -34,11 +37,30 @@ export function detectarTipoImagen(bytes: Uint8Array): ExtensionImagen | null {
   return null;
 }
 
-/** `/api/imagenes/<id>` → devuelve el id si es un UUID válido; null para URLs ajenas. */
+/** `<id>` o `<id>.<versión>` → id del producto; null si no tiene esa forma. */
+export function idDesdeSegmento(segmento: string): string | null {
+  const [, id] = /^([^.]+)(?:\.\d{1,15})?$/.exec(segmento) ?? [];
+  return id !== undefined && PATRON_ID_IMAGEN.test(id) ? id : null;
+}
+
+/** `/api/imagenes/<id>[.<versión>]` → id del producto; null para URLs ajenas. */
 export function archivoDesdeUrl(src: string): string | null {
   if (!src.startsWith("/api/imagenes/")) return null;
-  const id = src.slice("/api/imagenes/".length);
-  return PATRON_ID_IMAGEN.test(id) ? id : null;
+  return idDesdeSegmento(src.slice("/api/imagenes/".length));
+}
+
+/** Lee la foto de un producto; null si no tiene. */
+export async function leerImagen(id: string): Promise<{ datos: Buffer; tipo: string } | null> {
+  // base64: por el cable, un bytea viaja en hexadecimal y ocupa el doble.
+  const { rows } = await obtenerBase().execute<{ datos: string | null; tipo: string | null }>(sql`
+    SELECT encode(imagen_datos, 'base64') AS datos, imagen_tipo AS tipo
+    FROM productos
+    WHERE id = ${id}
+    LIMIT 1
+  `);
+  const fila = rows[0];
+  if (!fila?.datos) return null;
+  return { datos: Buffer.from(fila.datos, "base64"), tipo: fila.tipo || "image/jpeg" };
 }
 
 export type ResultadoImagen =
@@ -47,7 +69,7 @@ export type ResultadoImagen =
 
 /**
  * Guarda la imagen en Neon (columna `imagen_datos` de `productos`) y devuelve
- * la URL para servirla vía `/api/imagenes/<productoId>`.
+ * la URL para servirla vía `/api/imagenes/<productoId>.<versión>`.
  * `productoId` es el UUID del producto al que pertenece la imagen.
  */
 export async function guardarImagen(
@@ -68,30 +90,24 @@ export async function guardarImagen(
     return { ok: false, error: "Formato no admitido. Usa JPG, PNG o WebP." };
   }
 
-  const sql = neon(process.env.DATABASE_URL!);
-
-  // Convertir bytes a hex para PostgreSQL
-  const hex = Buffer.from(bytes).toString("hex");
-
-  await sql`
+  await obtenerBase().execute(sql`
     UPDATE productos
-    SET imagen_datos = decode(${hex}, 'hex'),
+    SET imagen_datos = decode(${Buffer.from(bytes).toString("base64")}, 'base64'),
         imagen_tipo = ${TIPOS_CONTENIDO[extension]}
     WHERE id = ${productoId}
-  `;
+  `);
 
-  return { ok: true, src: `/api/imagenes/${productoId}` };
+  return { ok: true, src: `/api/imagenes/${productoId}.${Date.now()}` };
 }
 
 /** Borra la imagen de un producto (pone imagen_datos e imagen_tipo en null). */
 export async function borrarImagen(src: string): Promise<void> {
   const id = archivoDesdeUrl(src);
   if (!id) return;
-  const sql = neon(process.env.DATABASE_URL!);
-  await sql`
+  await obtenerBase().execute(sql`
     UPDATE productos
     SET imagen_datos = NULL,
         imagen_tipo = NULL
     WHERE id = ${id}
-  `;
+  `);
 }
