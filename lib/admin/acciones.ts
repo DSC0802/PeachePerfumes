@@ -8,7 +8,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requerirAdmin } from "@/lib/auth/acceso";
-import { archivoDesdeUrl, borrarImagen, guardarImagen } from "./imagenes";
+import { borrarImagen, guardarImagen } from "./imagenes";
 import {
   actualizarProducto,
   cambiarEstado,
@@ -94,14 +94,7 @@ export async function guardarProducto(
         const subida = await guardarImagen(archivo, existente.id);
         if (!subida.ok) return { errores: { imagen: subida.error }, valores };
         await actualizarProducto(existente.id, datos, subida.src);
-        // Borrar imagen anterior si era nuestra y es diferente
-        if (
-          existente.imagenSrc &&
-          archivoDesdeUrl(existente.imagenSrc) &&
-          existente.imagenSrc !== subida.src
-        ) {
-          await borrarImagen(existente.imagenSrc);
-        }
+        // La foto anterior no se borra aparte: guardarImagen la sobrescribe en la misma fila.
       } else if (quitarImagen) {
         await borrarImagen(existente.imagenSrc);
         await actualizarProducto(existente.id, datos, "");

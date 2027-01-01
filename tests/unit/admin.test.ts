@@ -140,6 +140,9 @@ describe("imágenes: magic bytes y nombres", () => {
   it("archivoDesdeUrl sólo reconoce imágenes propias (anti path traversal)", () => {
     const id = "0f8fad5b-d9cb-469f-a165-70867728950e";
     expect(archivoDesdeUrl(`/api/imagenes/${id}`)).toBe(id);
+    expect(archivoDesdeUrl(`/api/imagenes/${id}.1798688640000`)).toBe(id);
+    expect(archivoDesdeUrl(`/api/imagenes/${id}.png`)).toBeNull();
+    expect(archivoDesdeUrl(`/api/imagenes/${id}.1/../x`)).toBeNull();
     expect(archivoDesdeUrl("/productos/brisa-de-coco.webp")).toBeNull();
     expect(archivoDesdeUrl("/api/imagenes/../.env.local")).toBeNull();
     expect(archivoDesdeUrl("/api/imagenes/..%2F.env.local")).toBeNull();
